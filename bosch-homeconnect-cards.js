@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.6.15";
+const VERSION = "0.7.0";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -49,6 +49,13 @@ const KINDS = {
     icon: "mdi:pot-steam-outline",
     programIcon: "mdi:pot-steam-outline",
     color: "orange",
+  },
+  hood: {
+    tag: "homeconnect-hood-card",
+    models: ["Hood"],
+    icon: "mdi:fan",
+    programIcon: "mdi:fan",
+    color: "teal",
   },
 };
 
@@ -235,6 +242,18 @@ const STRINGS = {
       CleaningHeatExchanger: "Pulizia dello scambiatore di calore",
       LaundryRefreshing: "Rinfrescamento",
     },
+    hood: {
+      speed: "Velocità {n}",
+      speeds: "Velocità",
+      light_on: "Luce accesa",
+      grease_filter: "Filtro grassi",
+      carbon_filter: "Filtro ai carboni",
+      clean_grease_filter: "Pulisci il filtro grassi",
+      change_carbon_filter: "Sostituisci il filtro ai carboni",
+      interval_times: "{on} acceso, {off} spento",
+      stops_at: "Si spegne alle {t}",
+      light_off: "Spenta",
+    },
     no_device: "Scegli un elettrodomestico nell'editor della scheda",
     device_missing: "Elettrodomestico non trovato",
     error: "Comando non riuscito: {e}",
@@ -250,6 +269,7 @@ const STRINGS = {
       dishwasher: "Lavastoviglie",
       oven: "Forno",
       hob: "Piano a induzione",
+      hood: "Cappa",
       description: "Stato e comandi di un elettrodomestico Bosch Home Connect",
     },
   },
@@ -425,6 +445,18 @@ const STRINGS = {
       CleaningHeatExchanger: "Cleaning the heat exchanger",
       LaundryRefreshing: "Refreshing",
     },
+    hood: {
+      speed: "Speed {n}",
+      speeds: "Speed",
+      light_on: "Light on",
+      grease_filter: "Grease filter",
+      carbon_filter: "Carbon filter",
+      clean_grease_filter: "Clean the grease filter",
+      change_carbon_filter: "Replace the carbon filter",
+      interval_times: "{on} on, {off} off",
+      stops_at: "Turns off at {t}",
+      light_off: "Off",
+    },
     no_device: "Choose an appliance in the card editor",
     device_missing: "Appliance not found",
     error: "Command failed: {e}",
@@ -440,6 +472,7 @@ const STRINGS = {
       dishwasher: "Dishwasher",
       oven: "Oven",
       hob: "Induction hob",
+      hood: "Hood",
       description: "Status and controls for a Bosch Home Connect appliance",
     },
   },
@@ -615,6 +648,18 @@ const STRINGS = {
       CleaningHeatExchanger: "Wärmetauscher reinigen",
       LaundryRefreshing: "Auffrischen",
     },
+    hood: {
+      speed: "Stufe {n}",
+      speeds: "Lüfterstufe",
+      light_on: "Licht an",
+      grease_filter: "Fettfilter",
+      carbon_filter: "Aktivkohlefilter",
+      clean_grease_filter: "Fettfilter reinigen",
+      change_carbon_filter: "Aktivkohlefilter wechseln",
+      interval_times: "{on} an, {off} aus",
+      stops_at: "Schaltet um {t} ab",
+      light_off: "Aus",
+    },
     no_device: "Wähle im Karteneditor ein Gerät",
     device_missing: "Gerät nicht gefunden",
     error: "Befehl fehlgeschlagen: {e}",
@@ -630,6 +675,7 @@ const STRINGS = {
       dishwasher: "Geschirrspüler",
       oven: "Backofen",
       hob: "Induktionskochfeld",
+      hood: "Dunstabzugshaube",
       description: "Status und Bedienung eines Bosch Home Connect Geräts",
     },
   },
@@ -805,6 +851,18 @@ const STRINGS = {
       CleaningHeatExchanger: "Čistenie výmenníka tepla",
       LaundryRefreshing: "Osviežovanie bielizne",
     },
+    hood: {
+      speed: "Rýchlosť {n}",
+      speeds: "Rýchlosť",
+      light_on: "Svetlo zapnuté",
+      grease_filter: "Tukový filter",
+      carbon_filter: "Uhlíkový filter",
+      clean_grease_filter: "Vyčistite tukový filter",
+      change_carbon_filter: "Vymeňte uhlíkový filter",
+      interval_times: "{on} zapnuté, {off} vypnuté",
+      stops_at: "Vypne sa o {t}",
+      light_off: "Vypnuté",
+    },
     no_device: "Vyberte spotrebič v editore karty",
     device_missing: "Spotrebič sa nenašiel",
     error: "Príkaz zlyhal: {e}",
@@ -820,6 +878,7 @@ const STRINGS = {
       dishwasher: "Umývačka riadu",
       oven: "Rúra",
       hob: "Indukčná varná doska",
+      hood: "Digestor",
       description: "Stav a ovládanie spotrebiča Bosch Home Connect",
     },
   },
@@ -995,6 +1054,18 @@ const STRINGS = {
       CleaningHeatExchanger: "Warmtewisselaar reinigen",
       LaundryRefreshing: "Opfrissen",
     },
+    hood: {
+      speed: "Stand {n}",
+      speeds: "Ventilatorstand",
+      light_on: "Licht aan",
+      grease_filter: "Vetfilter",
+      carbon_filter: "Koolstoffilter",
+      clean_grease_filter: "Reinig het vetfilter",
+      change_carbon_filter: "Vervang het koolstoffilter",
+      interval_times: "{on} aan, {off} uit",
+      stops_at: "Schakelt uit om {t}",
+      light_off: "Uit",
+    },
     no_device: "Kies een apparaat in de kaarteditor",
     device_missing: "Apparaat niet gevonden",
     error: "Opdracht mislukt: {e}",
@@ -1010,6 +1081,7 @@ const STRINGS = {
       dishwasher: "Vaatwasser",
       oven: "Oven",
       hob: "Inductiekookplaat",
+      hood: "Afzuigkap",
       description: "Status en bediening van een Bosch Home Connect apparaat",
     },
   },
@@ -1150,6 +1222,11 @@ const PROGRAM_LABELS = {
     wholebakedpotatoes: "Patate intere al forno",
     // Hob
     powerlevelmode: "Livello di potenza",
+    // Hood
+    hood_venting: "Ventilazione",
+    hood_interval: "Intervallo",
+    hood_delayedshutoff: "Spegnimento ritardato",
+    hood_automatic: "Automatico",
   },
   en: {
     cotton: "Cotton",
@@ -1274,6 +1351,11 @@ const PROGRAM_LABELS = {
     turkeycrownbritishstyle: "Turkey crown",
     wholebakedpotatoes: "Whole baked potatoes",
     powerlevelmode: "Power level",
+    // Hood
+    hood_venting: "Venting",
+    hood_interval: "Interval",
+    hood_delayedshutoff: "Delayed shut-off",
+    hood_automatic: "Automatic",
   },
   de: {
     cotton: "Baumwolle",
@@ -1398,6 +1480,11 @@ const PROGRAM_LABELS = {
     turkeycrownbritishstyle: "Putenkrone",
     wholebakedpotatoes: "Backkartoffeln, ganz",
     powerlevelmode: "Leistungsstufe",
+    // Hood
+    hood_venting: "Lüftung",
+    hood_interval: "Intervall-Lüftung",
+    hood_delayedshutoff: "Lüfternachlauf",
+    hood_automatic: "Automatikbetrieb",
   },
   sk: {
     cotton: "Bavlna",
@@ -1522,6 +1609,11 @@ const PROGRAM_LABELS = {
     turkeycrownbritishstyle: "Morčacie prsia s kosťou",
     wholebakedpotatoes: "Celé pečené zemiaky",
     powerlevelmode: "Stupeň výkonu",
+    // Hood
+    hood_venting: "Vetranie",
+    hood_interval: "Intervalové vetranie",
+    hood_delayedshutoff: "Dobeh ventilátora",
+    hood_automatic: "Automatický režim",
   },
   nl: {
     cotton: "Katoen",
@@ -1646,6 +1738,11 @@ const PROGRAM_LABELS = {
     turkeycrownbritishstyle: "Kalkoenborststuk met bot",
     wholebakedpotatoes: "Hele gepofte aardappelen",
     powerlevelmode: "Vermogensstand",
+    // Hood
+    hood_venting: "Ventilatie",
+    hood_interval: "Intervalventilatie",
+    hood_delayedshutoff: "Nalooptijd",
+    hood_automatic: "Automatisch",
   },
 };
 
@@ -1701,6 +1798,11 @@ const OPTION_META = {
   switch_oven_steam_boost: { icon: "mdi:weather-fog", it: "Getto di vapore", en: "Steam boost", de: "Dampfstoß", sk: "Parný impulz", nl: "Extra stoom" },
   switch_oven_cavity_light: { icon: "mdi:lightbulb-outline", it: "Luce interna", en: "Oven light", de: "Backofenlicht", sk: "Osvetlenie rúry", nl: "Ovenverlichting", live: true },
   switch_child_lock: { icon: "mdi:lock-outline", it: "Blocco bambini", en: "Child lock", de: "Kindersicherung", sk: "Detský zámok", nl: "Kinderbeveiliging", live: true },
+  // Hood: lights and settings that change while the fan runs
+  light_cooking_lighting: { icon: "mdi:lightbulb-outline", it: "Luce", en: "Light", de: "Licht", sk: "Svetlo", nl: "Licht", live: true },
+  light_cooking_ambient_lighting: { icon: "mdi:lightbulb-night-outline", it: "Luce d'ambiente", en: "Ambient light", de: "Umgebungslicht", sk: "Okolité svetlo", nl: "Sfeerverlichting", live: true },
+  switch_hood_silence_mode: { icon: "mdi:volume-low", it: "Silenzioso", en: "Silence mode", de: "Leisemodus", sk: "Tichý režim", nl: "Stille modus", live: true },
+  switch_hood_boost: { icon: "mdi:fan-plus", it: "Boost", en: "Boost", de: "Boost", sk: "Boost", nl: "Boost", live: true },
 };
 
 // Switches that are not program options
@@ -2365,6 +2467,16 @@ const STYLES = `
   .zone-hero .big { justify-content: flex-start; }
   .zone-hero .muted { color: var(--secondary-text-color); font-size: 14px; }
   .section-label { font-size: 14px; font-weight: 500; color: var(--secondary-text-color); margin-bottom: -8px; }
+  /* Hood speeds: off and one button for each speed */
+  .speeds { display: grid; grid-template-columns: repeat(var(--count, 4), 1fr); gap: 8px; }
+  .speeds button { height: 48px; border-radius: var(--radius); background: var(--control); font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; transition: background-color 180ms, color 180ms; --mdc-icon-size: 22px; }
+  .speeds button:hover:not(.sel) { background: var(--control-hover); }
+  .speeds button.sel { background: var(--accent); color: var(--on-accent); }
+  /* Hood lights: the round button turns the light on and off, in the color of lights that are on */
+  .light-btn { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--secondary-text-color); background: var(--control); transition: background-color 180ms, color 180ms; --mdc-icon-size: 20px; --light-color: var(--state-light-active-color, var(--amber-color, #ffc107)); }
+  .light-btn:hover { background: var(--control-hover); }
+  .light-btn.on { color: var(--light-color); background: color-mix(in srgb, var(--light-color) 20%, transparent); }
+  .light-btn.on:hover { background: color-mix(in srgb, var(--light-color) 35%, transparent); }
   .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .levels button { height: 40px; border-radius: 10px; background: var(--control); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; transition: background-color 150ms, color 150ms; }
   .levels button:hover:not(.sel) { background: var(--control-hover); }
@@ -4548,6 +4660,267 @@ class HobCard extends HomeConnectCard {
 }
 
 // ---------------------------------------------------------------------------
+// Hood
+// ---------------------------------------------------------------------------
+
+// Hood programs other than Venting, which the speeds already start
+const HOOD_PROGRAM_ICONS = {
+  hood_delayedshutoff: "mdi:fan-clock",
+  hood_interval: "mdi:fan-auto",
+  hood_automatic: "mdi:fan-auto",
+};
+
+class HoodCard extends HomeConnectCard {
+  static kind = "hood";
+
+  getCardSize() {
+    return 5;
+  }
+
+  // The fan reports a percentage: its step gives the number of speeds, 20 % for a hood
+  // with three normal and two intensive ones. The card numbers them, as it can't tell
+  // which are intensive.
+  _fan() {
+    const stateObj = this.st("fan_hood");
+    if (!stateObj || UNAVAILABLE.has(stateObj.state)) return null;
+    const step = Number(stateObj.attributes.percentage_step) || 100 / 3;
+    const count = Math.max(1, Math.round(100 / step));
+    let pct = stateObj.state === "on" ? Number(stateObj.attributes.percentage) || 0 : 0;
+    const pending = this._fanPending;
+    if (pending && (pending.pct === pct || Date.now() - pending.time > 8000)) this._fanPending = null;
+    else if (pending) pct = pending.pct;
+    const speed = pct > 0 ? clamp(Math.round((pct * count) / 100), 1, count) : 0;
+    const presets = stateObj.attributes.preset_modes || [];
+    const preset = this._pendingVal(`${stateObj.entity_id}#preset`) ?? stateObj.attributes.preset_mode;
+    return { id: stateObj.entity_id, count, speed, presets, boost: presets.includes("Boost") ? preset === "Boost" : null };
+  }
+
+  // The program the hood runs, other than Venting
+  _timedProgram(d) {
+    const pending = this._pendingVal(this.eid("select_program"));
+    const program = pending ?? (d.running ? d.program : null);
+    if (!program) return null;
+    const id = programInfo(program).id;
+    return id === "hood_venting" ? null : { key: program, id };
+  }
+
+  _lightOn() {
+    return ["light_cooking_lighting", "light_cooking_ambient_lighting"].some(
+      (key) => (this._pendingVal(this.eid(key)) ?? this.val(key)) === "on",
+    );
+  }
+
+  _statusText(d) {
+    if (d.offline) return this._t("offline");
+    const fan = this._fan();
+    const timed = this._timedProgram(d);
+    const parts = [];
+    if (timed) parts.push(this._programLabel(timed.key));
+    if (fan?.speed) parts.push(this._t("hood.speed", { n: fan.speed }));
+    if (!parts.length) parts.push(this._lightOn() ? this._t("hood.light_on") : this._t("off"));
+    return parts.join(" · ");
+  }
+
+  // The light works with the fan off too: the controls stay when the hood is off
+  _offBody(d) {
+    return d.offline ? super._offBody(d) : this._body(d);
+  }
+
+  _body(d) {
+    return `<div class="controls">${[this._timer(d), this._speeds(), this._programChips(d), this._lightRows(), this._settingChips(d)].join("")}</div>`;
+  }
+
+  // Delayed shut-off: when the fan stops. Interval: how long it runs and pauses.
+  _timer(d) {
+    const timed = this._timedProgram(d);
+    if (!timed) return "";
+    let right = "";
+    let bar = "";
+    if (timed.id === "hood_interval") {
+      const seconds = (key) => toSeconds(this.st(`sensor_${key}`)) ?? toSeconds(this.st(`number_hood_${key.replace("_time", "")}`));
+      const on = seconds("interval_time_on");
+      const off = seconds("interval_time_off");
+      if (on && off) right = this._t("hood.interval_times", { on: durationText(on), off: durationText(off) });
+    } else {
+      const remaining = toSeconds(this.st("sensor_remaining_program_time"));
+      const progress = this.numVal("sensor_program_progress");
+      if (remaining) right = this._t("hood.stops_at", { t: this._clock(remaining) });
+      if (progress != null) bar = `<div class="bar"><div style="width:${clamp(progress, 0, 100)}%"></div></div>`;
+    }
+    return `
+      <div class="compact">
+        <div class="compact-line"><span class="strong">${esc(this._programLabel(timed.key))}</span><span class="muted">${esc(right)}</span></div>
+        ${bar}
+      </div>`;
+  }
+
+  _speeds() {
+    const fan = this._fan();
+    if (!fan) return "";
+    const buttons = Array.from({ length: fan.count + 1 }, (_, n) => {
+      const label = n === 0 ? this._t("off") : this._t("hood.speed", { n });
+      const content = n === 0 ? '<ha-icon icon="mdi:fan-off"></ha-icon>' : n;
+      return `<button class="${n === fan.speed ? "sel" : ""}" data-action="fan-speed" data-speed="${n}" aria-pressed="${n === fan.speed}"
+        title="${esc(label)}" aria-label="${esc(label)}">${content}</button>`;
+    });
+    return `<div class="speeds" role="group" aria-label="${esc(this._t("hood.speeds"))}" style="--count:${fan.count + 1}">${buttons.join("")}</div>`;
+  }
+
+  // Programs that run on a timer, as buttons: picking one starts it
+  _programChips(d) {
+    const timed = this._timedProgram(d);
+    const programs = (this.st("select_program")?.attributes.options || [])
+      .filter((option) => programInfo(option).id !== "hood_venting")
+      .map((option) => {
+        const id = programInfo(option).id;
+        const active = timed?.key === option;
+        return `
+          <button class="ctrl opt ${active ? "active" : ""}" data-action="hood-program" data-option="${esc(option)}" aria-pressed="${active}">
+            <ha-icon icon="${esc(HOOD_PROGRAM_ICONS[id] || "mdi:fan")}"></ha-icon><span>${esc(this._programLabel(option))}</span>
+          </button>`;
+      });
+    return programs.length ? `<div class="options">${programs.join("")}</div>` : "";
+  }
+
+  // Silence mode and Boost, below the lights
+  _settingChips(d) {
+    // The fork has Boost as a preset of the fan, the original integration as a switch
+    const fan = this._fan();
+    const boost = [];
+    if (fan?.boost != null && !this.eid("switch_hood_boost")) {
+      const meta = OPTION_META.switch_hood_boost;
+      boost.push(`
+          <button class="ctrl opt ${fan.boost ? "active" : ""}" data-action="fan-boost" aria-pressed="${fan.boost}">
+            <ha-icon icon="${esc(meta.icon)}"></ha-icon><span>${esc(meta[this._lang] || meta.en)}</span>
+          </button>`);
+    }
+    const keys = ["switch_hood_silence_mode", "switch_hood_boost"].filter((key) => this.eid(key));
+    const html = this._options(d, keys);
+    if (!boost.length) return html;
+    return html ? html.replace(/<\/div>$/, `${boost.join("")}</div>`) : `<div class="options">${boost.join("")}</div>`;
+  }
+
+  // One row for each light: the icon turns it on and off, the stepper sets the brightness
+  // from off to 100 % in steps of 10 %
+  _lightRows() {
+    return ["light_cooking_lighting", "light_cooking_ambient_lighting"]
+      .map((key) => {
+        const stateObj = this.st(key);
+        if (!stateObj || UNAVAILABLE.has(stateObj.state)) return "";
+        const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
+        const meta = OPTION_META[key];
+        const label = meta[this._lang] || meta.en;
+        const toggle = `<button class="light-btn ${on ? "on" : ""}" data-action="toggle" data-key="${esc(key)}" aria-pressed="${on}"
+          title="${esc(label)}" aria-label="${esc(label)}"><ha-icon icon="${esc(meta.icon)}"></ha-icon></button>`;
+        let stepper = "";
+        if ((stateObj.attributes.supported_color_modes || []).some((mode) => mode !== "onoff")) {
+          const pending = on ? this._pendingBrightness(stateObj) : undefined;
+          const pct = on ? (pending ?? this._brightness(stateObj, true)) : 0;
+          stepper = `
+            <div class="stepper ${pending !== undefined ? "pending" : ""}">
+              <button data-action="brightness" data-key="${esc(key)}" data-delta="-10" ${pct <= 0 ? "disabled" : ""} aria-label="-">
+                <ha-icon icon="mdi:minus"></ha-icon></button>
+              <span class="num">${esc(pct > 0 ? `${pct} %` : this._t("hood.light_off"))}</span>
+              <button data-action="brightness" data-key="${esc(key)}" data-delta="10" ${pct >= 100 ? "disabled" : ""} aria-label="+">
+                <ha-icon icon="mdi:plus"></ha-icon></button>
+            </div>`;
+        }
+        return `<div class="row"><div class="row-label">${toggle}<span>${esc(label)}</span></div>${stepper}</div>`;
+      })
+      .join("");
+  }
+
+  _brightness(stateObj, on) {
+    return on ? Math.round((Number(stateObj.attributes.brightness) || 255) / 2.55) : 0;
+  }
+
+  // The brightness being set, until the light reports it
+  _pendingBrightness(stateObj) {
+    const key = `${stateObj.entity_id}#brightness`;
+    const pending = this._pendingVal(key);
+    if (pending !== undefined && stateObj.state === "on" && Math.abs(this._brightness(stateObj, true) - pending) <= 1) {
+      delete this._pending[key];
+      return undefined;
+    }
+    return pending;
+  }
+
+  _alerts() {
+    const alerts = [];
+    if (this.numVal("sensor_grease_filter_saturation") >= 100) {
+      alerts.push(this._alert("warning", "mdi:air-filter", this._t("hood.clean_grease_filter")));
+    }
+    if (this.numVal("sensor_carbon_filter_saturation") >= 100) {
+      alerts.push(this._alert("warning", "mdi:air-filter", this._t("hood.change_carbon_filter")));
+    }
+    return alerts.join("");
+  }
+
+  _badges() {
+    return [
+      ["sensor_grease_filter_saturation", "hood.grease_filter"],
+      ["sensor_carbon_filter_saturation", "hood.carbon_filter"],
+    ].map(([key, label]) => {
+      const value = this.numVal(key);
+      if (value == null) return "";
+      const color = value >= 100 ? "var(--error-color, #db4437)" : value >= 80 ? "var(--warning-color, #ffa600)" : undefined;
+      return this._badge("mdi:air-filter", `${this._num(value, 0)} %`, { key, label: this._t(label), color });
+    });
+  }
+
+  _onAction(action, el) {
+    const fan = this._fan();
+    if (action === "fan-speed" && fan) {
+      const speed = Number(el.dataset.speed);
+      const pct = speed === 0 ? 0 : Math.round((speed * 100) / fan.count);
+      this._fanPending = { pct, time: Date.now() };
+      this._render();
+      if (speed === 0) this._call("fan", "turn_off", { entity_id: fan.id });
+      else this._call("fan", "set_percentage", { entity_id: fan.id, percentage: pct });
+    } else if (action === "fan-boost" && fan) {
+      const preset = fan.boost ? "None" : "Boost";
+      this._pending[`${fan.id}#preset`] = { value: preset, time: Date.now() };
+      this._render();
+      this._call("fan", "set_preset_mode", { entity_id: fan.id, preset_mode: preset });
+    } else if (action === "hood-program") {
+      // Picking a program starts it: the hood has no Start button. Picking the running one stops the fan.
+      const option = el.dataset.option;
+      if (this._timedProgram(this._d)?.key === option && fan) {
+        this._fanPending = { pct: 0, time: Date.now() };
+        this._render();
+        this._call("fan", "turn_off", { entity_id: fan.id });
+      } else {
+        this._select("select_program", option);
+      }
+    } else if (action === "brightness") {
+      this._stepBrightness(el.dataset.key, Number(el.dataset.delta));
+    }
+  }
+
+  // Steps add up and the value is sent after a short pause, like the other steppers
+  _stepBrightness(key, delta) {
+    const stateObj = this.st(key);
+    if (!stateObj) return;
+    const pendingKey = `${stateObj.entity_id}#brightness`;
+    const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
+    const current = on ? (this._pendingBrightness(stateObj) ?? this._brightness(stateObj, true)) : 0;
+    // From off the first step turns the light on, below 10 % it turns it off
+    const next = clamp(Math.round((current + delta) / 10) * 10, 0, 100);
+    if (next === current) return;
+    this._pending[pendingKey] = { value: next, time: Date.now() };
+    this._pending[stateObj.entity_id] = { value: next > 0 ? "on" : "off", time: Date.now() };
+    this._render();
+    clearTimeout(this._timers[pendingKey]);
+    this._timers[pendingKey] = setTimeout(() => {
+      if (this._pending[pendingKey]?.value !== next) return;
+      this._pending[pendingKey].time = Date.now();
+      if (next === 0) this._call("light", "turn_off", { entity_id: stateObj.entity_id });
+      else this._call("light", "turn_on", { entity_id: stateObj.entity_id, brightness_pct: next });
+    }, 900);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Visual editor
 // ---------------------------------------------------------------------------
 
@@ -4592,7 +4965,7 @@ class HomeConnectCardEditor extends HTMLElement {
         name: "",
         schema: [
           { name: "color", selector: { ui_color: { default_color: KINDS[kind].color } } },
-          ...(kind === "hob" ? [] : [{ name: "hide_hero", selector: { boolean: {} } }]),
+          ...(["hob", "hood"].includes(kind) ? [] : [{ name: "hide_hero", selector: { boolean: {} } }]),
         ],
       },
     ];
@@ -4604,7 +4977,7 @@ class HomeConnectCardEditor extends HTMLElement {
 // Registration
 // ---------------------------------------------------------------------------
 
-const CARD_CLASSES = { washer: WasherCard, dryer: DryerCard, dishwasher: DishwasherCard, oven: OvenCard, hob: HobCard };
+const CARD_CLASSES = { washer: WasherCard, dryer: DryerCard, dishwasher: DishwasherCard, oven: OvenCard, hob: HobCard, hood: HoodCard };
 
 if (!customElements.get("homeconnect-card-editor")) {
   customElements.define("homeconnect-card-editor", HomeConnectCardEditor);

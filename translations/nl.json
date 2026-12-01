@@ -193,6 +193,18 @@
       "CleaningHeatExchanger": "Warmtewisselaar reinigen",
       "LaundryRefreshing": "Opfrissen"
     },
+    "hood": {
+      "speed": "Stand {n}",
+      "speeds": "Ventilatorstand",
+      "light_on": "Licht aan",
+      "grease_filter": "Vetfilter",
+      "carbon_filter": "Koolstoffilter",
+      "clean_grease_filter": "Reinig het vetfilter",
+      "change_carbon_filter": "Vervang het koolstoffilter",
+      "interval_times": "{on} aan, {off} uit",
+      "stops_at": "Schakelt uit om {t}",
+      "light_off": "Uit"
+    },
     "no_device": "Kies een apparaat in de kaarteditor",
     "device_missing": "Apparaat niet gevonden",
     "error": "Opdracht mislukt: {e}",
@@ -208,6 +220,7 @@
       "dishwasher": "Vaatwasser",
       "oven": "Oven",
       "hob": "Inductiekookplaat",
+      "hood": "Afzuigkap",
       "description": "Status en bediening van een Bosch Home Connect apparaat"
     }
   },
@@ -333,7 +346,11 @@
     "topsideandtoprump": "Runderbraadstuk van de bovenbil",
     "turkeycrownbritishstyle": "Kalkoenborststuk met bot",
     "wholebakedpotatoes": "Hele gepofte aardappelen",
-    "powerlevelmode": "Vermogensstand"
+    "powerlevelmode": "Vermogensstand",
+    "hood_venting": "Ventilatie",
+    "hood_interval": "Intervalventilatie",
+    "hood_delayedshutoff": "Nalooptijd",
+    "hood_automatic": "Automatisch"
   },
   "options": {
     "switch_laundry_water_plus": "Water Plus",
@@ -363,6 +380,10 @@
     "switch_oven_fast_pre_heat": "Snel voorverwarmen",
     "switch_oven_steam_boost": "Extra stoom",
     "switch_oven_cavity_light": "Ovenverlichting",
-    "switch_child_lock": "Kinderbeveiliging"
+    "switch_child_lock": "Kinderbeveiliging",
+    "light_cooking_lighting": "Licht",
+    "light_cooking_ambient_lighting": "Sfeerverlichting",
+    "switch_hood_silence_mode": "Stille modus",
+    "switch_hood_boost": "Boost"
   }
 }

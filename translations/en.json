@@ -193,6 +193,18 @@
       "CleaningHeatExchanger": "Cleaning the heat exchanger",
       "LaundryRefreshing": "Refreshing"
     },
+    "hood": {
+      "speed": "Speed {n}",
+      "speeds": "Speed",
+      "light_on": "Light on",
+      "grease_filter": "Grease filter",
+      "carbon_filter": "Carbon filter",
+      "clean_grease_filter": "Clean the grease filter",
+      "change_carbon_filter": "Replace the carbon filter",
+      "interval_times": "{on} on, {off} off",
+      "stops_at": "Turns off at {t}",
+      "light_off": "Off"
+    },
     "no_device": "Choose an appliance in the card editor",
     "device_missing": "Appliance not found",
     "error": "Command failed: {e}",
@@ -208,6 +220,7 @@
       "dishwasher": "Dishwasher",
       "oven": "Oven",
       "hob": "Induction hob",
+      "hood": "Hood",
       "description": "Status and controls for a Bosch Home Connect appliance"
     }
   },
@@ -333,7 +346,11 @@
     "topsideandtoprump": "Topside and top rump",
     "turkeycrownbritishstyle": "Turkey crown",
     "wholebakedpotatoes": "Whole baked potatoes",
-    "powerlevelmode": "Power level"
+    "powerlevelmode": "Power level",
+    "hood_venting": "Venting",
+    "hood_interval": "Interval",
+    "hood_delayedshutoff": "Delayed shut-off",
+    "hood_automatic": "Automatic"
   },
   "options": {
     "switch_laundry_water_plus": "Water Plus",
@@ -363,6 +380,10 @@
     "switch_oven_fast_pre_heat": "Fast preheat",
     "switch_oven_steam_boost": "Steam boost",
     "switch_oven_cavity_light": "Oven light",
-    "switch_child_lock": "Child lock"
+    "switch_child_lock": "Child lock",
+    "light_cooking_lighting": "Light",
+    "light_cooking_ambient_lighting": "Ambient light",
+    "switch_hood_silence_mode": "Silence mode",
+    "switch_hood_boost": "Boost"
   }
 }

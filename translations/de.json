@@ -193,6 +193,18 @@
       "CleaningHeatExchanger": "Wärmetauscher reinigen",
       "LaundryRefreshing": "Auffrischen"
     },
+    "hood": {
+      "speed": "Stufe {n}",
+      "speeds": "Lüfterstufe",
+      "light_on": "Licht an",
+      "grease_filter": "Fettfilter",
+      "carbon_filter": "Aktivkohlefilter",
+      "clean_grease_filter": "Fettfilter reinigen",
+      "change_carbon_filter": "Aktivkohlefilter wechseln",
+      "interval_times": "{on} an, {off} aus",
+      "stops_at": "Schaltet um {t} ab",
+      "light_off": "Aus"
+    },
     "no_device": "Wähle im Karteneditor ein Gerät",
     "device_missing": "Gerät nicht gefunden",
     "error": "Befehl fehlgeschlagen: {e}",
@@ -208,6 +220,7 @@
       "dishwasher": "Geschirrspüler",
       "oven": "Backofen",
       "hob": "Induktionskochfeld",
+      "hood": "Dunstabzugshaube",
       "description": "Status und Bedienung eines Bosch Home Connect Geräts"
     }
   },
@@ -333,7 +346,11 @@
     "topsideandtoprump": "Oberschale und Tafelspitz",
     "turkeycrownbritishstyle": "Putenkrone",
     "wholebakedpotatoes": "Backkartoffeln, ganz",
-    "powerlevelmode": "Leistungsstufe"
+    "powerlevelmode": "Leistungsstufe",
+    "hood_venting": "Lüftung",
+    "hood_interval": "Intervall-Lüftung",
+    "hood_delayedshutoff": "Lüfternachlauf",
+    "hood_automatic": "Automatikbetrieb"
   },
   "options": {
     "switch_laundry_water_plus": "Wasser Plus",
@@ -363,6 +380,10 @@
     "switch_oven_fast_pre_heat": "Schnellaufheizen",
     "switch_oven_steam_boost": "Dampfstoß",
     "switch_oven_cavity_light": "Backofenlicht",
-    "switch_child_lock": "Kindersicherung"
+    "switch_child_lock": "Kindersicherung",
+    "light_cooking_lighting": "Licht",
+    "light_cooking_ambient_lighting": "Umgebungslicht",
+    "switch_hood_silence_mode": "Leisemodus",
+    "switch_hood_boost": "Boost"
   }
 }

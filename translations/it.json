@@ -193,6 +193,18 @@
       "CleaningHeatExchanger": "Pulizia dello scambiatore di calore",
       "LaundryRefreshing": "Rinfrescamento"
     },
+    "hood": {
+      "speed": "Velocità {n}",
+      "speeds": "Velocità",
+      "light_on": "Luce accesa",
+      "grease_filter": "Filtro grassi",
+      "carbon_filter": "Filtro ai carboni",
+      "clean_grease_filter": "Pulisci il filtro grassi",
+      "change_carbon_filter": "Sostituisci il filtro ai carboni",
+      "interval_times": "{on} acceso, {off} spento",
+      "stops_at": "Si spegne alle {t}",
+      "light_off": "Spenta"
+    },
     "no_device": "Scegli un elettrodomestico nell'editor della scheda",
     "device_missing": "Elettrodomestico non trovato",
     "error": "Comando non riuscito: {e}",
@@ -208,6 +220,7 @@
       "dishwasher": "Lavastoviglie",
       "oven": "Forno",
       "hob": "Piano a induzione",
+      "hood": "Cappa",
       "description": "Stato e comandi di un elettrodomestico Bosch Home Connect"
     }
   },
@@ -334,7 +347,11 @@
     "topsideandtoprump": "Girello e scamone",
     "turkeycrownbritishstyle": "Petto di tacchino all'inglese",
     "wholebakedpotatoes": "Patate intere al forno",
-    "powerlevelmode": "Livello di potenza"
+    "powerlevelmode": "Livello di potenza",
+    "hood_venting": "Ventilazione",
+    "hood_interval": "Intervallo",
+    "hood_delayedshutoff": "Spegnimento ritardato",
+    "hood_automatic": "Automatico"
   },
   "options": {
     "switch_laundry_water_plus": "Water Plus",
@@ -364,6 +381,10 @@
     "switch_oven_fast_pre_heat": "Preriscaldamento rapido",
     "switch_oven_steam_boost": "Getto di vapore",
     "switch_oven_cavity_light": "Luce interna",
-    "switch_child_lock": "Blocco bambini"
+    "switch_child_lock": "Blocco bambini",
+    "light_cooking_lighting": "Luce",
+    "light_cooking_ambient_lighting": "Luce d'ambiente",
+    "switch_hood_silence_mode": "Silenzioso",
+    "switch_hood_boost": "Boost"
   }
 }

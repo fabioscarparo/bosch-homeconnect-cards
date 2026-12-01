@@ -193,6 +193,18 @@
       "CleaningHeatExchanger": "Čistenie výmenníka tepla",
       "LaundryRefreshing": "Osviežovanie bielizne"
     },
+    "hood": {
+      "speed": "Rýchlosť {n}",
+      "speeds": "Rýchlosť",
+      "light_on": "Svetlo zapnuté",
+      "grease_filter": "Tukový filter",
+      "carbon_filter": "Uhlíkový filter",
+      "clean_grease_filter": "Vyčistite tukový filter",
+      "change_carbon_filter": "Vymeňte uhlíkový filter",
+      "interval_times": "{on} zapnuté, {off} vypnuté",
+      "stops_at": "Vypne sa o {t}",
+      "light_off": "Vypnuté"
+    },
     "no_device": "Vyberte spotrebič v editore karty",
     "device_missing": "Spotrebič sa nenašiel",
     "error": "Príkaz zlyhal: {e}",
@@ -208,6 +220,7 @@
       "dishwasher": "Umývačka riadu",
       "oven": "Rúra",
       "hob": "Indukčná varná doska",
+      "hood": "Digestor",
       "description": "Stav a ovládanie spotrebiča Bosch Home Connect"
     }
   },
@@ -333,7 +346,11 @@
     "topsideandtoprump": "Hovädzie zadné mäso",
     "turkeycrownbritishstyle": "Morčacie prsia s kosťou",
     "wholebakedpotatoes": "Celé pečené zemiaky",
-    "powerlevelmode": "Stupeň výkonu"
+    "powerlevelmode": "Stupeň výkonu",
+    "hood_venting": "Vetranie",
+    "hood_interval": "Intervalové vetranie",
+    "hood_delayedshutoff": "Dobeh ventilátora",
+    "hood_automatic": "Automatický režim"
   },
   "options": {
     "switch_laundry_water_plus": "Viac vody",
@@ -363,6 +380,10 @@
     "switch_oven_fast_pre_heat": "Rýchle predhrievanie",
     "switch_oven_steam_boost": "Parný impulz",
     "switch_oven_cavity_light": "Osvetlenie rúry",
-    "switch_child_lock": "Detský zámok"
+    "switch_child_lock": "Detský zámok",
+    "light_cooking_lighting": "Svetlo",
+    "light_cooking_ambient_lighting": "Okolité svetlo",
+    "switch_hood_silence_mode": "Tichý režim",
+    "switch_hood_boost": "Boost"
   }
 }

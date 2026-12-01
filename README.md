@@ -30,6 +30,8 @@ There is one card for each type of appliance:
   cooking hints such as "time to turn the food"
 - **Induction hob** - a live map of the cooking zones with power level,
   timer and residual heat, flex zones included
+- **Hood** - fan speed, delayed shut-off and interval, light and
+  brightness, grease filter
 
 Pick the appliance and the card does the rest: **no entity ids to type**,
 and renamed entities keep working.
@@ -82,8 +84,8 @@ and renamed entities keep working.
 
 1. Open a dashboard and select **Edit dashboard** (pencil).
 2. Select **Add card** and search for **Home Connect**: you find
-   **Home Connect Washer**, **Dryer**, **Dishwasher**, **Oven** and
-   **Induction hob**.
+   **Home Connect Washer**, **Dryer**, **Dishwasher**, **Oven**,
+   **Induction hob** and **Hood**.
 3. Pick the appliance in the visual editor and save. The editor
    preselects the first appliance of the right type.
 
@@ -120,9 +122,11 @@ hide_hero: false           # optional: compact view, without the dial
 | Dishwasher | `custom:homeconnect-dishwasher-card` | `cyan` |
 | Oven | `custom:homeconnect-oven-card` | `deep-orange` |
 | Induction hob | `custom:homeconnect-hob-card` | `orange` |
+| Hood | `custom:homeconnect-hood-card` | `teal` |
 
 The compact view (`hide_hero`) is not available on the hob card, where the
-map of the zones is the card itself.
+map of the zones is the card itself, and on the hood card, which has no
+dial.
 
 ### Finding the `device_id`
 
@@ -234,6 +238,22 @@ Local can control them.
   <img alt="Induction hob card: off, residual heat, cooking, flex zone, zone details, an 80 cm hob cooking and with its flex zone, and a 90 cm hob with both flex zones" src="images/hob-light.svg">
 </picture>
 
+### Hood
+
+A row of buttons sets the fan speed, from off to the highest one: the
+card numbers the speeds, as the integration doesn't tell which ones are
+intensive. **Delayed shut-off** and **Interval** start with one tap, and
+while they run the card shows when the fan stops or how long it runs and
+pauses. The light has its own row: the round button turns it on and off,
+the stepper sets the brightness. **Silence mode** and **Boost** show up on
+hoods that have them, and the grease filter badge turns orange from 80 %,
+with a reminder to clean it when it's full.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/hood-dark.svg">
+  <img alt="Hood card: off, venting, intensive speed, delayed shut-off, interval, light only and grease filter full" src="images/hood-light.svg">
+</picture>
+
 ## Compatibility
 
 The cards work with both versions of Home Connect Local, and adapt to what
@@ -255,6 +275,8 @@ care of all of it, also after migrating from one to the other.
 | Oven light | No | Yes |
 | Oven hints and weight | No | From 2.0.0b1 |
 | Hob zone control | No | No |
+| Hood speeds, programs, light and grease filter | Yes | Yes |
+| Hood Boost | Switch | Preset of the fan |
 
 ## Optional features
 
@@ -357,7 +379,7 @@ easy to follow in the logbook and in automations:
 
 ### A card for another appliance
 
-Cards for washer-dryers, coffee makers, fridges or hoods are
+Cards for washer-dryers, coffee makers or fridges are
 welcome, but they can't be built without data from a real appliance. If you
 own one, three things are enough to get it started:
 
