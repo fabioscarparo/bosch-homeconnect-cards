@@ -23,6 +23,7 @@
     "pause": "Pause",
     "resume": "Fortsetzen",
     "stop": "Stopp",
+    "acknowledge": "Ende bestätigen",
     "power_on": "Einschalten",
     "power": "Ein/Aus",
     "settings": "Geräteeinstellungen",
@@ -118,6 +119,13 @@
       "confirm": "Bestätige die Aktion am Gerät",
       "open_door": "Öffne die Tür",
       "close_door": "Schließe die Tür",
+      "power_outage": "Es gab einen Stromausfall: Programm prüfen",
+      "warm_water": "Kein Warmwasser",
+      "pump_blocked": "Die Umwälzpumpe ist blockiert",
+      "hob_overheated": "Das Kochfeld ist überhitzt",
+      "hob_electronics_hot": "Die Elektronik des Kochfelds ist zu heiß",
+      "hob_time_limit": "Eine Kochzone wurde nach der maximalen Betriebszeit ausgeschaltet",
+      "hob_voltage": "Problem mit der Versorgungsspannung",
       "finished": "Programm beendet",
       "salt": "Salz nachfüllen",
       "rinse_aid": "Klarspüler nachfüllen",
@@ -169,7 +177,10 @@
       "dish_recommendation": "Empfohlene Gerichte",
       "cleaning": "Reinigung",
       "subsequentmode": "Nach dem Garen",
-      "other": "Programme"
+      "other": "Programme",
+      "beverage": "Klassiker",
+      "coffeeworld": "Coffee World",
+      "cleaningmodes": "Pflege"
     },
     "favorite": "Favorit {n}",
     "phase": {
@@ -205,6 +216,81 @@
       "stops_at": "Schaltet um {t} ab",
       "light_off": "Aus"
     },
+    "coffee": {
+      "strength": "Kaffeestärke",
+      "quantity": "Füllmenge",
+      "milk_ratio": "Milchanteil",
+      "beverage": "Getränk",
+      "aroma": "Aroma",
+      "size": "Größe",
+      "water_temperature": "Temperatur",
+      "water": "Wasser",
+      "tray": "Tropfschale",
+      "bean_amount_values": {
+        "mild": "Mild",
+        "normal": "Normal",
+        "strong": "Stark",
+        "verystrong": "Sehr stark"
+      },
+      "aroma_values": {
+        "fine": "Fein",
+        "balanced": "Ausgewogen",
+        "distinctive": "Markant"
+      },
+      "water_values": {
+        "full": "OK",
+        "nearly_empty": "Fast leer",
+        "empty": "Leer",
+        "not_inserted": "Nicht eingesetzt"
+      },
+      "tray_values": {
+        "ok": "OK",
+        "full": "Voll",
+        "not_inserted": "Nicht eingesetzt"
+      },
+      "phases": {
+        "startphase": "Start",
+        "preliminary": "Vorbereitung",
+        "brewingunitmovesup": "Vorbereitung",
+        "brewingunitmovesdown": "Vorbereitung",
+        "grinding": "Mahlen",
+        "coffeebrewing": "Kaffeeausgabe",
+        "milkfroth": "Milchschaum",
+        "warmmilk": "Warme Milch",
+        "hotwaterdispensing": "Heißwasserausgabe",
+        "rinsephase": "Spülen",
+        "cleanphase": "Reinigen",
+        "descalephase": "Entkalken",
+        "cleaningmilksystem": "Reinigung des Milchsystems",
+        "beverageaborting": "Abbruch"
+      },
+      "care_steps": {
+        "empty_drip_tray": "Tropfschale leeren",
+        "empty_drip_tray_remove_container": "Tropfschale leeren und Behälter entnehmen",
+        "insert_cleaning_tablet": "Reinigungstablette einlegen",
+        "fill_descaler": "Entkalker in den Wassertank füllen",
+        "empty_milk_container": "Milchbehälter leeren",
+        "place_container": "Behälter unter den Auslauf stellen",
+        "clean_milk_container": "Milchbehälter reinigen",
+        "rinse_and_fill_water_tank": "Wassertank ausspülen und füllen"
+      },
+      "alert": {
+        "beans": "Bohnenbehälter auffüllen",
+        "water_empty": "Wassertank füllen",
+        "water_missing": "Wassertank einsetzen",
+        "tray_full": "Tropfschale leeren",
+        "tray_missing": "Tropfschale einsetzen",
+        "brewing_unit_missing": "Brüheinheit einsetzen",
+        "outlet_missing": "Kaffeeauslauf einsetzen",
+        "descale_due": "Entkalken fällig",
+        "descale_overdue": "Entkalken überfällig",
+        "descale_blocked": "Gerät entkalken, um fortzufahren",
+        "calc_n_clean": "Calc'n'Clean fällig",
+        "cleaning": "Reinigung fällig",
+        "clean_brewing_unit": "Brüheinheit reinigen",
+        "water_filter": "Wasserfilter wechseln"
+      }
+    },
     "no_device": "Wähle im Karteneditor ein Gerät",
     "device_missing": "Gerät nicht gefunden",
     "error": "Befehl fehlgeschlagen: {e}",
@@ -221,6 +307,7 @@
       "oven": "Backofen",
       "hob": "Induktionskochfeld",
       "hood": "Dunstabzugshaube",
+      "coffee": "Kaffeevollautomat",
       "description": "Status und Bedienung eines Bosch Home Connect Geräts"
     }
   },
@@ -374,6 +461,7 @@
     "switch_laundry_hygiene": "Hygiene",
     "switch_laundry_wrinkle_guard_boost": "Knitterschutz Boost",
     "switch_hygiene_plus": "Hygiene Plus",
+    "switch_vario_speed": "VarioSpeed",
     "switch_vario_speed_plus": "VarioSpeed Plus",
     "switch_silence_on_demand": "Leise auf Knopfdruck",
     "switch_extra_dry": "Extra Trocken",
@@ -384,6 +472,7 @@
     "light_cooking_lighting": "Licht",
     "light_cooking_ambient_lighting": "Umgebungslicht",
     "switch_hood_silence_mode": "Leisemodus",
-    "switch_hood_boost": "Boost"
+    "switch_hood_boost": "Boost",
+    "switch_multiple_beverages": "Doppelte Tasse"
   }
 }

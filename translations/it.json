@@ -23,6 +23,7 @@
     "pause": "Pausa",
     "resume": "Riprendi",
     "stop": "Interrompi",
+    "acknowledge": "Conferma la fine",
     "power_on": "Accendi",
     "power": "Accensione",
     "settings": "Impostazioni del dispositivo",
@@ -118,6 +119,13 @@
       "confirm": "Conferma l'operazione sull'elettrodomestico",
       "open_door": "Apri la porta",
       "close_door": "Chiudi la porta",
+      "power_outage": "È mancata la corrente: controlla il programma",
+      "warm_water": "Manca l'acqua calda",
+      "pump_blocked": "La pompa di ricircolo è bloccata",
+      "hob_overheated": "Il piano cottura si è surriscaldato",
+      "hob_electronics_hot": "L'elettronica del piano cottura è troppo calda",
+      "hob_time_limit": "Una zona si è spenta dopo il tempo massimo",
+      "hob_voltage": "Problema con la tensione di alimentazione",
       "finished": "Programma terminato",
       "salt": "Ricarica il sale",
       "rinse_aid": "Ricarica il brillantante",
@@ -169,7 +177,10 @@
       "dish_recommendation": "Ricette consigliate",
       "cleaning": "Pulizia",
       "subsequentmode": "Dopo la cottura",
-      "other": "Programmi"
+      "other": "Programmi",
+      "beverage": "Classici",
+      "coffeeworld": "Coffee World",
+      "cleaningmodes": "Cura"
     },
     "favorite": "Preferito {n}",
     "phase": {
@@ -205,6 +216,81 @@
       "stops_at": "Si spegne alle {t}",
       "light_off": "Spenta"
     },
+    "coffee": {
+      "strength": "Intensità",
+      "quantity": "Quantità",
+      "milk_ratio": "Quota di latte",
+      "beverage": "Bevanda",
+      "aroma": "Aroma",
+      "size": "Dimensione",
+      "water_temperature": "Temperatura",
+      "water": "Acqua",
+      "tray": "Vaschetta",
+      "bean_amount_values": {
+        "mild": "Delicato",
+        "normal": "Normale",
+        "strong": "Forte",
+        "verystrong": "Molto forte"
+      },
+      "aroma_values": {
+        "fine": "Fine",
+        "balanced": "Equilibrato",
+        "distinctive": "Intenso"
+      },
+      "water_values": {
+        "full": "OK",
+        "nearly_empty": "Quasi vuoto",
+        "empty": "Vuoto",
+        "not_inserted": "Non inserito"
+      },
+      "tray_values": {
+        "ok": "OK",
+        "full": "Piena",
+        "not_inserted": "Non inserita"
+      },
+      "phases": {
+        "startphase": "Avvio",
+        "preliminary": "Preparazione",
+        "brewingunitmovesup": "Preparazione",
+        "brewingunitmovesdown": "Preparazione",
+        "grinding": "Macinatura",
+        "coffeebrewing": "Erogazione del caffè",
+        "milkfroth": "Schiuma di latte",
+        "warmmilk": "Latte caldo",
+        "hotwaterdispensing": "Erogazione dell'acqua",
+        "rinsephase": "Risciacquo",
+        "cleanphase": "Pulizia",
+        "descalephase": "Decalcificazione",
+        "cleaningmilksystem": "Pulizia del sistema latte",
+        "beverageaborting": "Interruzione"
+      },
+      "care_steps": {
+        "empty_drip_tray": "Svuota la vaschetta",
+        "empty_drip_tray_remove_container": "Svuota la vaschetta e togli il contenitore",
+        "insert_cleaning_tablet": "Inserisci la pastiglia di pulizia",
+        "fill_descaler": "Versa il decalcificante nel serbatoio",
+        "empty_milk_container": "Svuota il contenitore del latte",
+        "place_container": "Metti un contenitore sotto l'erogatore",
+        "clean_milk_container": "Pulisci il contenitore del latte",
+        "rinse_and_fill_water_tank": "Risciacqua e riempi il serbatoio dell'acqua"
+      },
+      "alert": {
+        "beans": "Riempi il contenitore dei chicchi",
+        "water_empty": "Riempi il serbatoio dell'acqua",
+        "water_missing": "Inserisci il serbatoio dell'acqua",
+        "tray_full": "Svuota la vaschetta",
+        "tray_missing": "Inserisci la vaschetta",
+        "brewing_unit_missing": "Inserisci l'unità di infusione",
+        "outlet_missing": "Inserisci l'erogatore",
+        "descale_due": "È ora di decalcificare",
+        "descale_overdue": "La decalcificazione è scaduta",
+        "descale_blocked": "Decalcifica la macchina per continuare",
+        "calc_n_clean": "È ora del Calc'n'Clean",
+        "cleaning": "È ora della pulizia",
+        "clean_brewing_unit": "Pulisci l'unità di infusione",
+        "water_filter": "Sostituisci il filtro dell'acqua"
+      }
+    },
     "no_device": "Scegli un elettrodomestico nell'editor della scheda",
     "device_missing": "Elettrodomestico non trovato",
     "error": "Comando non riuscito: {e}",
@@ -221,6 +307,7 @@
       "oven": "Forno",
       "hob": "Piano a induzione",
       "hood": "Cappa",
+      "coffee": "Macchina del caffè",
       "description": "Stato e comandi di un elettrodomestico Bosch Home Connect"
     }
   },
@@ -351,7 +438,30 @@
     "hood_venting": "Ventilazione",
     "hood_interval": "Intervallo",
     "hood_delayedshutoff": "Spegnimento ritardato",
-    "hood_automatic": "Automatico"
+    "hood_automatic": "Automatico",
+    "beverage:caffegrande": "Caffè grande",
+    "beverage:caffelatte": "Caffellatte",
+    "beverage:cappuccino": "Cappuccino",
+    "beverage:coffee": "Caffè",
+    "beverage:espresso": "Espresso",
+    "beverage:espressodoppio": "Espresso doppio",
+    "beverage:espressomacchiato": "Espresso macchiato",
+    "beverage:hotwater": "Acqua calda",
+    "beverage:lattemacchiato": "Latte macchiato",
+    "beverage:milkfroth": "Schiuma di latte",
+    "beverage:ristretto": "Ristretto",
+    "beverage:warmmilk": "Latte caldo",
+    "beverage:xlcoffee": "Caffè XL",
+    "cleaningmodes:calcnclean": "Calc'n'Clean",
+    "cleaningmodes:clean": "Pulizia",
+    "cleaningmodes:cleanbrewingunitmanually": "Pulizia dell'unità di infusione",
+    "cleaningmodes:cleanbrewingunitmanuallydetailed": "Pulizia guidata dell'unità di infusione",
+    "cleaningmodes:cleanoutletmanually": "Pulizia dell'erogatore",
+    "cleaningmodes:descale": "Decalcificazione",
+    "cleaningmodes:frostprotection": "Protezione antigelo",
+    "cleaningmodes:removewaterfilter": "Rimozione del filtro dell'acqua",
+    "cleaningmodes:replacewaterfilter": "Sostituzione del filtro dell'acqua",
+    "cleaningmodes:rinsemilksystem": "Risciacquo del sistema latte"
   },
   "options": {
     "switch_laundry_water_plus": "Water Plus",
@@ -375,6 +485,7 @@
     "switch_laundry_hygiene": "Igiene",
     "switch_laundry_wrinkle_guard_boost": "Antipiega boost",
     "switch_hygiene_plus": "Hygiene Plus",
+    "switch_vario_speed": "VarioSpeed",
     "switch_vario_speed_plus": "VarioSpeed Plus",
     "switch_silence_on_demand": "Silenzio su richiesta",
     "switch_extra_dry": "Asciugatura extra",
@@ -385,6 +496,7 @@
     "light_cooking_lighting": "Luce",
     "light_cooking_ambient_lighting": "Luce d'ambiente",
     "switch_hood_silence_mode": "Silenzioso",
-    "switch_hood_boost": "Boost"
+    "switch_hood_boost": "Boost",
+    "switch_multiple_beverages": "Doppia tazza"
   }
 }

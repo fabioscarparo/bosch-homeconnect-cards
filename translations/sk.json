@@ -23,6 +23,7 @@
     "pause": "Pozastaviť",
     "resume": "Pokračovať",
     "stop": "Zastaviť",
+    "acknowledge": "Potvrdiť koniec",
     "power_on": "Zapnúť",
     "power": "Napájanie",
     "settings": "Nastavenia spotrebiča",
@@ -118,6 +119,13 @@
       "confirm": "Potvrďte úkon na spotrebiči",
       "open_door": "Otvorte dvierka",
       "close_door": "Zatvorte dvierka",
+      "power_outage": "Nastal výpadok prúdu: skontrolujte program",
+      "warm_water": "Chýba teplá voda",
+      "pump_blocked": "Obehové čerpadlo je zablokované",
+      "hob_overheated": "Varná doska sa prehriala",
+      "hob_electronics_hot": "Elektronika varnej dosky je príliš horúca",
+      "hob_time_limit": "Varná zóna sa vypla po maximálnom čase",
+      "hob_voltage": "Problém s napájacím napätím",
       "finished": "Program dokončený",
       "salt": "Doplňte soľ",
       "rinse_aid": "Doplňte leštidlo",
@@ -169,7 +177,10 @@
       "dish_recommendation": "Odporúčané jedlá",
       "cleaning": "Čistenie",
       "subsequentmode": "Po varení",
-      "other": "Programy"
+      "other": "Programy",
+      "beverage": "Klasika",
+      "coffeeworld": "Coffee World",
+      "cleaningmodes": "Starostlivosť"
     },
     "favorite": "Obľúbené {n}",
     "phase": {
@@ -205,6 +216,81 @@
       "stops_at": "Vypne sa o {t}",
       "light_off": "Vypnuté"
     },
+    "coffee": {
+      "strength": "Intenzita",
+      "quantity": "Množstvo",
+      "milk_ratio": "Podiel mlieka",
+      "beverage": "Nápoj",
+      "aroma": "Aróma",
+      "size": "Veľkosť",
+      "water_temperature": "Teplota",
+      "water": "Voda",
+      "tray": "Odkvapkávacia miska",
+      "bean_amount_values": {
+        "mild": "Jemná",
+        "normal": "Normálna",
+        "strong": "Silná",
+        "verystrong": "Veľmi silná"
+      },
+      "aroma_values": {
+        "fine": "Jemná",
+        "balanced": "Vyvážená",
+        "distinctive": "Výrazná"
+      },
+      "water_values": {
+        "full": "OK",
+        "nearly_empty": "Takmer prázdna",
+        "empty": "Prázdna",
+        "not_inserted": "Nevložená"
+      },
+      "tray_values": {
+        "ok": "OK",
+        "full": "Plná",
+        "not_inserted": "Nevložená"
+      },
+      "phases": {
+        "startphase": "Spúšťanie",
+        "preliminary": "Príprava",
+        "brewingunitmovesup": "Príprava",
+        "brewingunitmovesdown": "Príprava",
+        "grinding": "Mletie",
+        "coffeebrewing": "Príprava kávy",
+        "milkfroth": "Napeňovanie mlieka",
+        "warmmilk": "Ohrev mlieka",
+        "hotwaterdispensing": "Výdaj horúcej vody",
+        "rinsephase": "Preplachovanie",
+        "cleanphase": "Čistenie",
+        "descalephase": "Odvápňovanie",
+        "cleaningmilksystem": "Čistenie mliečneho systému",
+        "beverageaborting": "Prerušenie"
+      },
+      "care_steps": {
+        "empty_drip_tray": "Vyprázdnite odkvapkávaciu misku",
+        "empty_drip_tray_remove_container": "Vyprázdnite odkvapkávaciu misku a vyberte nádobu",
+        "insert_cleaning_tablet": "Vložte čistiacu tabletu",
+        "fill_descaler": "Nalejte odvápňovač do nádržky na vodu",
+        "empty_milk_container": "Vyprázdnite nádobu na mlieko",
+        "place_container": "Postavte nádobu pod výpust",
+        "clean_milk_container": "Vyčistite nádobu na mlieko",
+        "rinse_and_fill_water_tank": "Vypláchnite a naplňte nádržku na vodu"
+      },
+      "alert": {
+        "beans": "Doplňte zásobník na zrnká",
+        "water_empty": "Naplňte nádržku na vodu",
+        "water_missing": "Vložte nádržku na vodu",
+        "tray_full": "Vyprázdnite odkvapkávaciu misku",
+        "tray_missing": "Vložte odkvapkávaciu misku",
+        "brewing_unit_missing": "Vložte spárovaciu jednotku",
+        "outlet_missing": "Vložte výpust kávy",
+        "descale_due": "Je čas na odvápnenie",
+        "descale_overdue": "Odvápnenie je po termíne",
+        "descale_blocked": "Odvápnite kávovar, aby ste mohli pokračovať",
+        "calc_n_clean": "Je čas na Calc'n'Clean",
+        "cleaning": "Je čas na čistenie",
+        "clean_brewing_unit": "Vyčistite spárovaciu jednotku",
+        "water_filter": "Vymeňte vodný filter"
+      }
+    },
     "no_device": "Vyberte spotrebič v editore karty",
     "device_missing": "Spotrebič sa nenašiel",
     "error": "Príkaz zlyhal: {e}",
@@ -221,6 +307,7 @@
       "oven": "Rúra",
       "hob": "Indukčná varná doska",
       "hood": "Digestor",
+      "coffee": "Kávovar",
       "description": "Stav a ovládanie spotrebiča Bosch Home Connect"
     }
   },
@@ -374,6 +461,7 @@
     "switch_laundry_hygiene": "Hygiena",
     "switch_laundry_wrinkle_guard_boost": "Zvýšená ochrana proti pokrčeniu",
     "switch_hygiene_plus": "Hygiena plus",
+    "switch_vario_speed": "VarioSpeed",
     "switch_vario_speed_plus": "VarioSpeed Plus",
     "switch_silence_on_demand": "Tichý režim na požiadanie",
     "switch_extra_dry": "Extra suché",
@@ -384,6 +472,7 @@
     "light_cooking_lighting": "Svetlo",
     "light_cooking_ambient_lighting": "Okolité svetlo",
     "switch_hood_silence_mode": "Tichý režim",
-    "switch_hood_boost": "Boost"
+    "switch_hood_boost": "Boost",
+    "switch_multiple_beverages": "Dvojitá šálka"
   }
 }

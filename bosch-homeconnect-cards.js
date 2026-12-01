@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.7.0";
+const VERSION = "0.8.0";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -57,6 +57,13 @@ const KINDS = {
     programIcon: "mdi:fan",
     color: "teal",
   },
+  coffee: {
+    tag: "homeconnect-coffee-card",
+    models: ["CoffeeMaker"],
+    icon: "mdi:coffee-maker-outline",
+    programIcon: "mdi:coffee",
+    color: "brown",
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -94,6 +101,7 @@ const STRINGS = {
     pause: "Pausa",
     resume: "Riprendi",
     stop: "Interrompi",
+    acknowledge: "Conferma la fine",
     power_on: "Accendi",
     power: "Accensione",
     settings: "Impostazioni del dispositivo",
@@ -170,6 +178,13 @@ const STRINGS = {
       confirm: "Conferma l'operazione sull'elettrodomestico",
       open_door: "Apri la porta",
       close_door: "Chiudi la porta",
+      power_outage: "È mancata la corrente: controlla il programma",
+      warm_water: "Manca l'acqua calda",
+      pump_blocked: "La pompa di ricircolo è bloccata",
+      hob_overheated: "Il piano cottura si è surriscaldato",
+      hob_electronics_hot: "L'elettronica del piano cottura è troppo calda",
+      hob_time_limit: "Una zona si è spenta dopo il tempo massimo",
+      hob_voltage: "Problema con la tensione di alimentazione",
       finished: "Programma terminato",
       salt: "Ricarica il sale",
       rinse_aid: "Ricarica il brillantante",
@@ -218,6 +233,9 @@ const STRINGS = {
       cleaning: "Pulizia",
       subsequentmode: "Dopo la cottura",
       other: "Programmi",
+      beverage: "Classici",
+      coffeeworld: "Coffee World",
+      cleaningmodes: "Cura",
     },
     favorite: "Preferito {n}",
     phase: {
@@ -254,6 +272,81 @@ const STRINGS = {
       stops_at: "Si spegne alle {t}",
       light_off: "Spenta",
     },
+    coffee: {
+      strength: "Intensità",
+      quantity: "Quantità",
+      milk_ratio: "Quota di latte",
+      beverage: "Bevanda",
+      aroma: "Aroma",
+      size: "Dimensione",
+      water_temperature: "Temperatura",
+      water: "Acqua",
+      tray: "Vaschetta",
+      bean_amount_values: {
+        mild: "Delicato",
+        normal: "Normale",
+        strong: "Forte",
+        verystrong: "Molto forte",
+      },
+      aroma_values: {
+        fine: "Fine",
+        balanced: "Equilibrato",
+        distinctive: "Intenso",
+      },
+      water_values: {
+        full: "OK",
+        nearly_empty: "Quasi vuoto",
+        empty: "Vuoto",
+        not_inserted: "Non inserito",
+      },
+      tray_values: {
+        ok: "OK",
+        full: "Piena",
+        not_inserted: "Non inserita",
+      },
+      phases: {
+        startphase: "Avvio",
+        preliminary: "Preparazione",
+        brewingunitmovesup: "Preparazione",
+        brewingunitmovesdown: "Preparazione",
+        grinding: "Macinatura",
+        coffeebrewing: "Erogazione del caffè",
+        milkfroth: "Schiuma di latte",
+        warmmilk: "Latte caldo",
+        hotwaterdispensing: "Erogazione dell'acqua",
+        rinsephase: "Risciacquo",
+        cleanphase: "Pulizia",
+        descalephase: "Decalcificazione",
+        cleaningmilksystem: "Pulizia del sistema latte",
+        beverageaborting: "Interruzione",
+      },
+      care_steps: {
+        empty_drip_tray: "Svuota la vaschetta",
+        empty_drip_tray_remove_container: "Svuota la vaschetta e togli il contenitore",
+        insert_cleaning_tablet: "Inserisci la pastiglia di pulizia",
+        fill_descaler: "Versa il decalcificante nel serbatoio",
+        empty_milk_container: "Svuota il contenitore del latte",
+        place_container: "Metti un contenitore sotto l'erogatore",
+        clean_milk_container: "Pulisci il contenitore del latte",
+        rinse_and_fill_water_tank: "Risciacqua e riempi il serbatoio dell'acqua",
+      },
+      alert: {
+        beans: "Riempi il contenitore dei chicchi",
+        water_empty: "Riempi il serbatoio dell'acqua",
+        water_missing: "Inserisci il serbatoio dell'acqua",
+        tray_full: "Svuota la vaschetta",
+        tray_missing: "Inserisci la vaschetta",
+        brewing_unit_missing: "Inserisci l'unità di infusione",
+        outlet_missing: "Inserisci l'erogatore",
+        descale_due: "È ora di decalcificare",
+        descale_overdue: "La decalcificazione è scaduta",
+        descale_blocked: "Decalcifica la macchina per continuare",
+        calc_n_clean: "È ora del Calc'n'Clean",
+        cleaning: "È ora della pulizia",
+        clean_brewing_unit: "Pulisci l'unità di infusione",
+        water_filter: "Sostituisci il filtro dell'acqua",
+      },
+    },
     no_device: "Scegli un elettrodomestico nell'editor della scheda",
     device_missing: "Elettrodomestico non trovato",
     error: "Comando non riuscito: {e}",
@@ -270,6 +363,7 @@ const STRINGS = {
       oven: "Forno",
       hob: "Piano a induzione",
       hood: "Cappa",
+      coffee: "Macchina del caffè",
       description: "Stato e comandi di un elettrodomestico Bosch Home Connect",
     },
   },
@@ -297,6 +391,7 @@ const STRINGS = {
     pause: "Pause",
     resume: "Resume",
     stop: "Stop",
+    acknowledge: "Confirm the end",
     power_on: "Turn on",
     power: "Power",
     settings: "Device settings",
@@ -373,6 +468,13 @@ const STRINGS = {
       confirm: "Confirm the action on the appliance",
       open_door: "Open the door",
       close_door: "Close the door",
+      power_outage: "There was a power cut: check the program",
+      warm_water: "No warm water supply",
+      pump_blocked: "The circulation pump is blocked",
+      hob_overheated: "The hob has overheated",
+      hob_electronics_hot: "The hob's electronics are too hot",
+      hob_time_limit: "A zone switched off after its maximum time",
+      hob_voltage: "Problem with the supply voltage",
       finished: "Program finished",
       salt: "Refill the salt",
       rinse_aid: "Refill the rinse aid",
@@ -421,6 +523,9 @@ const STRINGS = {
       cleaning: "Cleaning",
       subsequentmode: "After cooking",
       other: "Programs",
+      beverage: "Classics",
+      coffeeworld: "Coffee World",
+      cleaningmodes: "Care",
     },
     favorite: "Favorite {n}",
     phase: {
@@ -457,6 +562,81 @@ const STRINGS = {
       stops_at: "Turns off at {t}",
       light_off: "Off",
     },
+    coffee: {
+      strength: "Strength",
+      quantity: "Quantity",
+      milk_ratio: "Milk",
+      beverage: "Beverage",
+      aroma: "Aroma",
+      size: "Size",
+      water_temperature: "Temperature",
+      water: "Water",
+      tray: "Drip tray",
+      bean_amount_values: {
+        mild: "Mild",
+        normal: "Normal",
+        strong: "Strong",
+        verystrong: "Very strong",
+      },
+      aroma_values: {
+        fine: "Fine",
+        balanced: "Balanced",
+        distinctive: "Distinctive",
+      },
+      water_values: {
+        full: "OK",
+        nearly_empty: "Low",
+        empty: "Empty",
+        not_inserted: "Not inserted",
+      },
+      tray_values: {
+        ok: "OK",
+        full: "Full",
+        not_inserted: "Not inserted",
+      },
+      phases: {
+        startphase: "Starting",
+        preliminary: "Getting ready",
+        brewingunitmovesup: "Getting ready",
+        brewingunitmovesdown: "Getting ready",
+        grinding: "Grinding",
+        coffeebrewing: "Brewing the coffee",
+        milkfroth: "Frothing the milk",
+        warmmilk: "Warming the milk",
+        hotwaterdispensing: "Pouring hot water",
+        rinsephase: "Rinsing",
+        cleanphase: "Cleaning",
+        descalephase: "Descaling",
+        cleaningmilksystem: "Cleaning the milk system",
+        beverageaborting: "Stopping",
+      },
+      care_steps: {
+        empty_drip_tray: "Empty the drip tray",
+        empty_drip_tray_remove_container: "Empty the drip tray and remove the container",
+        insert_cleaning_tablet: "Insert the cleaning tablet",
+        fill_descaler: "Pour the descaler into the water tank",
+        empty_milk_container: "Empty the milk container",
+        place_container: "Place a container under the outlet",
+        clean_milk_container: "Clean the milk container",
+        rinse_and_fill_water_tank: "Rinse and fill the water tank",
+      },
+      alert: {
+        beans: "Refill the bean container",
+        water_empty: "Fill the water tank",
+        water_missing: "Insert the water tank",
+        tray_full: "Empty the drip tray",
+        tray_missing: "Insert the drip tray",
+        brewing_unit_missing: "Insert the brewing unit",
+        outlet_missing: "Insert the coffee outlet",
+        descale_due: "Time to descale",
+        descale_overdue: "Descaling is overdue",
+        descale_blocked: "Descale the machine to go on",
+        calc_n_clean: "Time for Calc'n'Clean",
+        cleaning: "Time to clean the machine",
+        clean_brewing_unit: "Clean the brewing unit",
+        water_filter: "Replace the water filter",
+      },
+    },
     no_device: "Choose an appliance in the card editor",
     device_missing: "Appliance not found",
     error: "Command failed: {e}",
@@ -473,6 +653,7 @@ const STRINGS = {
       oven: "Oven",
       hob: "Induction hob",
       hood: "Hood",
+      coffee: "Coffee machine",
       description: "Status and controls for a Bosch Home Connect appliance",
     },
   },
@@ -500,6 +681,7 @@ const STRINGS = {
     pause: "Pause",
     resume: "Fortsetzen",
     stop: "Stopp",
+    acknowledge: "Ende bestätigen",
     power_on: "Einschalten",
     power: "Ein/Aus",
     settings: "Geräteeinstellungen",
@@ -576,6 +758,13 @@ const STRINGS = {
       confirm: "Bestätige die Aktion am Gerät",
       open_door: "Öffne die Tür",
       close_door: "Schließe die Tür",
+      power_outage: "Es gab einen Stromausfall: Programm prüfen",
+      warm_water: "Kein Warmwasser",
+      pump_blocked: "Die Umwälzpumpe ist blockiert",
+      hob_overheated: "Das Kochfeld ist überhitzt",
+      hob_electronics_hot: "Die Elektronik des Kochfelds ist zu heiß",
+      hob_time_limit: "Eine Kochzone wurde nach der maximalen Betriebszeit ausgeschaltet",
+      hob_voltage: "Problem mit der Versorgungsspannung",
       finished: "Programm beendet",
       salt: "Salz nachfüllen",
       rinse_aid: "Klarspüler nachfüllen",
@@ -624,6 +813,9 @@ const STRINGS = {
       cleaning: "Reinigung",
       subsequentmode: "Nach dem Garen",
       other: "Programme",
+      beverage: "Klassiker",
+      coffeeworld: "Coffee World",
+      cleaningmodes: "Pflege",
     },
     favorite: "Favorit {n}",
     phase: {
@@ -660,6 +852,81 @@ const STRINGS = {
       stops_at: "Schaltet um {t} ab",
       light_off: "Aus",
     },
+    coffee: {
+      strength: "Kaffeestärke",
+      quantity: "Füllmenge",
+      milk_ratio: "Milchanteil",
+      beverage: "Getränk",
+      aroma: "Aroma",
+      size: "Größe",
+      water_temperature: "Temperatur",
+      water: "Wasser",
+      tray: "Tropfschale",
+      bean_amount_values: {
+        mild: "Mild",
+        normal: "Normal",
+        strong: "Stark",
+        verystrong: "Sehr stark",
+      },
+      aroma_values: {
+        fine: "Fein",
+        balanced: "Ausgewogen",
+        distinctive: "Markant",
+      },
+      water_values: {
+        full: "OK",
+        nearly_empty: "Fast leer",
+        empty: "Leer",
+        not_inserted: "Nicht eingesetzt",
+      },
+      tray_values: {
+        ok: "OK",
+        full: "Voll",
+        not_inserted: "Nicht eingesetzt",
+      },
+      phases: {
+        startphase: "Start",
+        preliminary: "Vorbereitung",
+        brewingunitmovesup: "Vorbereitung",
+        brewingunitmovesdown: "Vorbereitung",
+        grinding: "Mahlen",
+        coffeebrewing: "Kaffeeausgabe",
+        milkfroth: "Milchschaum",
+        warmmilk: "Warme Milch",
+        hotwaterdispensing: "Heißwasserausgabe",
+        rinsephase: "Spülen",
+        cleanphase: "Reinigen",
+        descalephase: "Entkalken",
+        cleaningmilksystem: "Reinigung des Milchsystems",
+        beverageaborting: "Abbruch",
+      },
+      care_steps: {
+        empty_drip_tray: "Tropfschale leeren",
+        empty_drip_tray_remove_container: "Tropfschale leeren und Behälter entnehmen",
+        insert_cleaning_tablet: "Reinigungstablette einlegen",
+        fill_descaler: "Entkalker in den Wassertank füllen",
+        empty_milk_container: "Milchbehälter leeren",
+        place_container: "Behälter unter den Auslauf stellen",
+        clean_milk_container: "Milchbehälter reinigen",
+        rinse_and_fill_water_tank: "Wassertank ausspülen und füllen",
+      },
+      alert: {
+        beans: "Bohnenbehälter auffüllen",
+        water_empty: "Wassertank füllen",
+        water_missing: "Wassertank einsetzen",
+        tray_full: "Tropfschale leeren",
+        tray_missing: "Tropfschale einsetzen",
+        brewing_unit_missing: "Brüheinheit einsetzen",
+        outlet_missing: "Kaffeeauslauf einsetzen",
+        descale_due: "Entkalken fällig",
+        descale_overdue: "Entkalken überfällig",
+        descale_blocked: "Gerät entkalken, um fortzufahren",
+        calc_n_clean: "Calc'n'Clean fällig",
+        cleaning: "Reinigung fällig",
+        clean_brewing_unit: "Brüheinheit reinigen",
+        water_filter: "Wasserfilter wechseln",
+      },
+    },
     no_device: "Wähle im Karteneditor ein Gerät",
     device_missing: "Gerät nicht gefunden",
     error: "Befehl fehlgeschlagen: {e}",
@@ -676,6 +943,7 @@ const STRINGS = {
       oven: "Backofen",
       hob: "Induktionskochfeld",
       hood: "Dunstabzugshaube",
+      coffee: "Kaffeevollautomat",
       description: "Status und Bedienung eines Bosch Home Connect Geräts",
     },
   },
@@ -703,6 +971,7 @@ const STRINGS = {
     pause: "Pozastaviť",
     resume: "Pokračovať",
     stop: "Zastaviť",
+    acknowledge: "Potvrdiť koniec",
     power_on: "Zapnúť",
     power: "Napájanie",
     settings: "Nastavenia spotrebiča",
@@ -779,6 +1048,13 @@ const STRINGS = {
       confirm: "Potvrďte úkon na spotrebiči",
       open_door: "Otvorte dvierka",
       close_door: "Zatvorte dvierka",
+      power_outage: "Nastal výpadok prúdu: skontrolujte program",
+      warm_water: "Chýba teplá voda",
+      pump_blocked: "Obehové čerpadlo je zablokované",
+      hob_overheated: "Varná doska sa prehriala",
+      hob_electronics_hot: "Elektronika varnej dosky je príliš horúca",
+      hob_time_limit: "Varná zóna sa vypla po maximálnom čase",
+      hob_voltage: "Problém s napájacím napätím",
       finished: "Program dokončený",
       salt: "Doplňte soľ",
       rinse_aid: "Doplňte leštidlo",
@@ -827,6 +1103,9 @@ const STRINGS = {
       cleaning: "Čistenie",
       subsequentmode: "Po varení",
       other: "Programy",
+      beverage: "Klasika",
+      coffeeworld: "Coffee World",
+      cleaningmodes: "Starostlivosť",
     },
     favorite: "Obľúbené {n}",
     phase: {
@@ -863,6 +1142,81 @@ const STRINGS = {
       stops_at: "Vypne sa o {t}",
       light_off: "Vypnuté",
     },
+    coffee: {
+      strength: "Intenzita",
+      quantity: "Množstvo",
+      milk_ratio: "Podiel mlieka",
+      beverage: "Nápoj",
+      aroma: "Aróma",
+      size: "Veľkosť",
+      water_temperature: "Teplota",
+      water: "Voda",
+      tray: "Odkvapkávacia miska",
+      bean_amount_values: {
+        mild: "Jemná",
+        normal: "Normálna",
+        strong: "Silná",
+        verystrong: "Veľmi silná",
+      },
+      aroma_values: {
+        fine: "Jemná",
+        balanced: "Vyvážená",
+        distinctive: "Výrazná",
+      },
+      water_values: {
+        full: "OK",
+        nearly_empty: "Takmer prázdna",
+        empty: "Prázdna",
+        not_inserted: "Nevložená",
+      },
+      tray_values: {
+        ok: "OK",
+        full: "Plná",
+        not_inserted: "Nevložená",
+      },
+      phases: {
+        startphase: "Spúšťanie",
+        preliminary: "Príprava",
+        brewingunitmovesup: "Príprava",
+        brewingunitmovesdown: "Príprava",
+        grinding: "Mletie",
+        coffeebrewing: "Príprava kávy",
+        milkfroth: "Napeňovanie mlieka",
+        warmmilk: "Ohrev mlieka",
+        hotwaterdispensing: "Výdaj horúcej vody",
+        rinsephase: "Preplachovanie",
+        cleanphase: "Čistenie",
+        descalephase: "Odvápňovanie",
+        cleaningmilksystem: "Čistenie mliečneho systému",
+        beverageaborting: "Prerušenie",
+      },
+      care_steps: {
+        empty_drip_tray: "Vyprázdnite odkvapkávaciu misku",
+        empty_drip_tray_remove_container: "Vyprázdnite odkvapkávaciu misku a vyberte nádobu",
+        insert_cleaning_tablet: "Vložte čistiacu tabletu",
+        fill_descaler: "Nalejte odvápňovač do nádržky na vodu",
+        empty_milk_container: "Vyprázdnite nádobu na mlieko",
+        place_container: "Postavte nádobu pod výpust",
+        clean_milk_container: "Vyčistite nádobu na mlieko",
+        rinse_and_fill_water_tank: "Vypláchnite a naplňte nádržku na vodu",
+      },
+      alert: {
+        beans: "Doplňte zásobník na zrnká",
+        water_empty: "Naplňte nádržku na vodu",
+        water_missing: "Vložte nádržku na vodu",
+        tray_full: "Vyprázdnite odkvapkávaciu misku",
+        tray_missing: "Vložte odkvapkávaciu misku",
+        brewing_unit_missing: "Vložte spárovaciu jednotku",
+        outlet_missing: "Vložte výpust kávy",
+        descale_due: "Je čas na odvápnenie",
+        descale_overdue: "Odvápnenie je po termíne",
+        descale_blocked: "Odvápnite kávovar, aby ste mohli pokračovať",
+        calc_n_clean: "Je čas na Calc'n'Clean",
+        cleaning: "Je čas na čistenie",
+        clean_brewing_unit: "Vyčistite spárovaciu jednotku",
+        water_filter: "Vymeňte vodný filter",
+      },
+    },
     no_device: "Vyberte spotrebič v editore karty",
     device_missing: "Spotrebič sa nenašiel",
     error: "Príkaz zlyhal: {e}",
@@ -879,6 +1233,7 @@ const STRINGS = {
       oven: "Rúra",
       hob: "Indukčná varná doska",
       hood: "Digestor",
+      coffee: "Kávovar",
       description: "Stav a ovládanie spotrebiča Bosch Home Connect",
     },
   },
@@ -906,6 +1261,7 @@ const STRINGS = {
     pause: "Pauze",
     resume: "Hervatten",
     stop: "Stop",
+    acknowledge: "Einde bevestigen",
     power_on: "Aanzetten",
     power: "Aan / uit",
     settings: "Apparaatinstellingen",
@@ -982,6 +1338,13 @@ const STRINGS = {
       confirm: "Bevestig de actie op het apparaat",
       open_door: "Open de deur",
       close_door: "Sluit de deur",
+      power_outage: "Er was een stroomstoring: controleer het programma",
+      warm_water: "Geen warm water",
+      pump_blocked: "De circulatiepomp zit vast",
+      hob_overheated: "De kookplaat is oververhit",
+      hob_electronics_hot: "De elektronica van de kookplaat is te heet",
+      hob_time_limit: "Een kookzone is uitgeschakeld na de maximale tijd",
+      hob_voltage: "Probleem met de netspanning",
       finished: "Programma voltooid",
       salt: "Vul het zout bij",
       rinse_aid: "Vul het glansspoelmiddel bij",
@@ -1030,6 +1393,9 @@ const STRINGS = {
       cleaning: "Reiniging",
       subsequentmode: "Na het koken",
       other: "Programma's",
+      beverage: "Klassiekers",
+      coffeeworld: "Coffee World",
+      cleaningmodes: "Onderhoud",
     },
     favorite: "Favoriet {n}",
     phase: {
@@ -1066,6 +1432,81 @@ const STRINGS = {
       stops_at: "Schakelt uit om {t}",
       light_off: "Uit",
     },
+    coffee: {
+      strength: "Sterkte",
+      quantity: "Hoeveelheid",
+      milk_ratio: "Melkaandeel",
+      beverage: "Drank",
+      aroma: "Aroma",
+      size: "Grootte",
+      water_temperature: "Temperatuur",
+      water: "Water",
+      tray: "Lekbak",
+      bean_amount_values: {
+        mild: "Mild",
+        normal: "Normaal",
+        strong: "Sterk",
+        verystrong: "Extra sterk",
+      },
+      aroma_values: {
+        fine: "Fijn",
+        balanced: "Gebalanceerd",
+        distinctive: "Uitgesproken",
+      },
+      water_values: {
+        full: "OK",
+        nearly_empty: "Bijna leeg",
+        empty: "Leeg",
+        not_inserted: "Niet geplaatst",
+      },
+      tray_values: {
+        ok: "OK",
+        full: "Vol",
+        not_inserted: "Niet geplaatst",
+      },
+      phases: {
+        startphase: "Starten",
+        preliminary: "Voorbereiden",
+        brewingunitmovesup: "Voorbereiden",
+        brewingunitmovesdown: "Voorbereiden",
+        grinding: "Malen",
+        coffeebrewing: "Koffie zetten",
+        milkfroth: "Melk opschuimen",
+        warmmilk: "Melk verwarmen",
+        hotwaterdispensing: "Heet water",
+        rinsephase: "Spoelen",
+        cleanphase: "Reinigen",
+        descalephase: "Ontkalken",
+        cleaningmilksystem: "Melksysteem reinigen",
+        beverageaborting: "Stoppen",
+      },
+      care_steps: {
+        empty_drip_tray: "Leeg de lekbak",
+        empty_drip_tray_remove_container: "Leeg de lekbak en verwijder de opvangbak",
+        insert_cleaning_tablet: "Plaats het reinigingstablet",
+        fill_descaler: "Giet de ontkalker in het waterreservoir",
+        empty_milk_container: "Leeg het melkreservoir",
+        place_container: "Zet een opvangbak onder de uitloop",
+        clean_milk_container: "Reinig het melkreservoir",
+        rinse_and_fill_water_tank: "Spoel het waterreservoir om en vul het",
+      },
+      alert: {
+        beans: "Vul het bonenreservoir bij",
+        water_empty: "Vul het waterreservoir",
+        water_missing: "Plaats het waterreservoir",
+        tray_full: "Leeg de lekbak",
+        tray_missing: "Plaats de lekbak",
+        brewing_unit_missing: "Plaats de zetgroep",
+        outlet_missing: "Plaats de koffie-uitloop",
+        descale_due: "Tijd om te ontkalken",
+        descale_overdue: "Ontkalken is te laat",
+        descale_blocked: "Ontkalk de machine om verder te gaan",
+        calc_n_clean: "Tijd voor Calc'n'Clean",
+        cleaning: "Tijd om te reinigen",
+        clean_brewing_unit: "Reinig de zetgroep",
+        water_filter: "Vervang het waterfilter",
+      },
+    },
     no_device: "Kies een apparaat in de kaarteditor",
     device_missing: "Apparaat niet gevonden",
     error: "Opdracht mislukt: {e}",
@@ -1082,6 +1523,7 @@ const STRINGS = {
       oven: "Oven",
       hob: "Inductiekookplaat",
       hood: "Afzuigkap",
+      coffee: "Koffiemachine",
       description: "Status en bediening van een Bosch Home Connect apparaat",
     },
   },
@@ -1227,6 +1669,30 @@ const PROGRAM_LABELS = {
     hood_interval: "Intervallo",
     hood_delayedshutoff: "Spegnimento ritardato",
     hood_automatic: "Automatico",
+    // Coffee machine: the names of Coffee World stay the same in every language
+    "beverage:caffegrande": "Caffè grande",
+    "beverage:caffelatte": "Caffellatte",
+    "beverage:cappuccino": "Cappuccino",
+    "beverage:coffee": "Caffè",
+    "beverage:espresso": "Espresso",
+    "beverage:espressodoppio": "Espresso doppio",
+    "beverage:espressomacchiato": "Espresso macchiato",
+    "beverage:hotwater": "Acqua calda",
+    "beverage:lattemacchiato": "Latte macchiato",
+    "beverage:milkfroth": "Schiuma di latte",
+    "beverage:ristretto": "Ristretto",
+    "beverage:warmmilk": "Latte caldo",
+    "beverage:xlcoffee": "Caffè XL",
+    "cleaningmodes:calcnclean": "Calc'n'Clean",
+    "cleaningmodes:clean": "Pulizia",
+    "cleaningmodes:cleanbrewingunitmanually": "Pulizia dell'unità di infusione",
+    "cleaningmodes:cleanbrewingunitmanuallydetailed": "Pulizia guidata dell'unità di infusione",
+    "cleaningmodes:cleanoutletmanually": "Pulizia dell'erogatore",
+    "cleaningmodes:descale": "Decalcificazione",
+    "cleaningmodes:frostprotection": "Protezione antigelo",
+    "cleaningmodes:removewaterfilter": "Rimozione del filtro dell'acqua",
+    "cleaningmodes:replacewaterfilter": "Sostituzione del filtro dell'acqua",
+    "cleaningmodes:rinsemilksystem": "Risciacquo del sistema latte",
   },
   en: {
     cotton: "Cotton",
@@ -1356,6 +1822,52 @@ const PROGRAM_LABELS = {
     hood_interval: "Interval",
     hood_delayedshutoff: "Delayed shut-off",
     hood_automatic: "Automatic",
+    // Coffee machine: the names of Coffee World stay the same in every language
+    "beverage:caffegrande": "Caffè Grande",
+    "beverage:caffelatte": "Caffè Latte",
+    "beverage:cappuccino": "Cappuccino",
+    "beverage:coffee": "Coffee",
+    "beverage:espresso": "Espresso",
+    "beverage:espressodoppio": "Espresso Doppio",
+    "beverage:espressomacchiato": "Espresso Macchiato",
+    "beverage:hotwater": "Hot Water",
+    "beverage:lattemacchiato": "Latte Macchiato",
+    "beverage:milkfroth": "Milk Froth",
+    "beverage:ristretto": "Ristretto",
+    "beverage:warmmilk": "Warm Milk",
+    "beverage:xlcoffee": "XL Coffee",
+    "coffeeworld:americano": "Americano",
+    "coffeeworld:blackeye": "Black Eye",
+    "coffeeworld:cafeaulait": "Café au Lait",
+    "coffeeworld:cafeconleche": "Café con Leche",
+    "coffeeworld:cafecortado": "Café Cortado",
+    "coffeeworld:coldbrew": "Cold Brew",
+    "coffeeworld:coldbrewmacchiato": "Cold Brew Macchiato",
+    "coffeeworld:cortado": "Cortado",
+    "coffeeworld:deadeye": "Dead Eye",
+    "coffeeworld:doppio": "Doppio",
+    "coffeeworld:flatwhite": "Flat White",
+    "coffeeworld:galao": "Galão",
+    "coffeeworld:garoto": "Garoto",
+    "coffeeworld:grosserbrauner": "Großer Brauner",
+    "coffeeworld:kaapi": "Kaapi",
+    "coffeeworld:kleinerbrauner": "Kleiner Brauner",
+    "coffeeworld:koffieverkeerd": "Koffie Verkeerd",
+    "coffeeworld:redeye": "Red Eye",
+    "coffeeworld:slowbrew": "Slow Brew",
+    "coffeeworld:verlaengerter": "Verlängerter",
+    "coffeeworld:verlaengerterbraun": "Verlängerter Braun",
+    "coffeeworld:wienermelange": "Wiener Melange",
+    "cleaningmodes:calcnclean": "Calc'n'Clean",
+    "cleaningmodes:clean": "Cleaning",
+    "cleaningmodes:cleanbrewingunitmanually": "Clean the brewing unit",
+    "cleaningmodes:cleanbrewingunitmanuallydetailed": "Clean the brewing unit, step by step",
+    "cleaningmodes:cleanoutletmanually": "Clean the outlet",
+    "cleaningmodes:descale": "Descaling",
+    "cleaningmodes:frostprotection": "Frost protection",
+    "cleaningmodes:removewaterfilter": "Remove the water filter",
+    "cleaningmodes:replacewaterfilter": "Replace the water filter",
+    "cleaningmodes:rinsemilksystem": "Rinse the milk system",
   },
   de: {
     cotton: "Baumwolle",
@@ -1752,9 +2264,12 @@ const GROUP_ORDER = [
   "dish_automatic",
   "dish_recommendation",
   "cleaning",
+  "beverage",
+  "coffeeworld",
   "other",
   "favorite",
   "subsequentmode",
+  "cleaningmodes",
 ];
 
 const GROUP_ICONS = {
@@ -1764,6 +2279,9 @@ const GROUP_ICONS = {
   dish_recommendation: "mdi:book-open-variant",
   cleaning: "mdi:spray-bottle",
   subsequentmode: "mdi:timer-sand",
+  beverage: "mdi:coffee",
+  coffeeworld: "mdi:earth",
+  cleaningmodes: "mdi:spray-bottle",
 };
 
 // Switches shown as program options
@@ -1791,6 +2309,7 @@ const OPTION_META = {
   switch_laundry_hygiene: { icon: "mdi:shield-check-outline", it: "Igiene", en: "Hygiene", de: "Hygiene", sk: "Hygiena", nl: "Hygiëne" },
   switch_laundry_wrinkle_guard_boost: { icon: "mdi:hanger", it: "Antipiega boost", en: "Wrinkle guard boost", de: "Knitterschutz Boost", sk: "Zvýšená ochrana proti pokrčeniu", nl: "Extra kreukbescherming" },
   switch_hygiene_plus: { icon: "mdi:shimmer", it: "Hygiene Plus", en: "Hygiene Plus", de: "Hygiene Plus", sk: "Hygiena plus", nl: "Hygiëne Plus" },
+  switch_vario_speed: { icon: "mdi:rabbit", it: "VarioSpeed", en: "VarioSpeed", de: "VarioSpeed", sk: "VarioSpeed", nl: "VarioSpeed" },
   switch_vario_speed_plus: { icon: "mdi:rabbit", it: "VarioSpeed Plus", en: "VarioSpeed Plus", de: "VarioSpeed Plus", sk: "VarioSpeed Plus", nl: "VarioSpeed Plus", live: true },
   switch_silence_on_demand: { icon: "mdi:volume-off", it: "Silenzio su richiesta", en: "Silence on demand", de: "Leise auf Knopfdruck", sk: "Tichý režim na požiadanie", nl: "Stil op verzoek", live: true },
   switch_extra_dry: { icon: "mdi:weather-sunny", it: "Asciugatura extra", en: "Extra dry", de: "Extra Trocken", sk: "Extra suché", nl: "Extra droog" },
@@ -1803,6 +2322,7 @@ const OPTION_META = {
   light_cooking_ambient_lighting: { icon: "mdi:lightbulb-night-outline", it: "Luce d'ambiente", en: "Ambient light", de: "Umgebungslicht", sk: "Okolité svetlo", nl: "Sfeerverlichting", live: true },
   switch_hood_silence_mode: { icon: "mdi:volume-low", it: "Silenzioso", en: "Silence mode", de: "Leisemodus", sk: "Tichý režim", nl: "Stille modus", live: true },
   switch_hood_boost: { icon: "mdi:fan-plus", it: "Boost", en: "Boost", de: "Boost", sk: "Boost", nl: "Boost", live: true },
+  switch_multiple_beverages: { icon: "mdi:coffee-outline", it: "Doppia tazza", en: "Double cup", de: "Doppelte Tasse", sk: "Dvojitá šálka", nl: "Dubbele kop" },
 };
 
 // Switches that are not program options
@@ -1962,13 +2482,20 @@ function durationText(sec) {
 const normalize = (text) =>
   String(text).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
+// Program keys start with the type of appliance. A favourite the appliance has named shows
+// with its name instead: from fork 2.0.0b7, and before when the name was known at setup.
+const PROGRAM_KEY = /^(laundrycare|dishcare|cooking|consumerproducts|refrigeration|bsh_common|favorite)_/;
+
 function programInfo(key) {
   let m = key.match(/^favorite_0*(\d+)$/);
   if (m) return { group: "favorite", id: key, n: Number(m[1]) };
+  if (!key.includes(".") && !PROGRAM_KEY.test(key)) return { group: "favorite", id: key, name: key };
   m = key.match(/^cooking_oven_program_(heatingmode|cleaning|subsequentmode)_(.+)$/);
   if (m) return { group: m[1], id: m[2] };
   m = key.match(/^cooking_oven_program_dish_(automatic|recommendation)_[a-z]+_(.+)$/);
   if (m) return { group: `dish_${m[1]}`, id: m[2] };
+  m = key.match(/^consumerproducts_coffeemaker_program_(beverage|coffeeworld|cleaningmodes)_(.+)$/);
+  if (m) return { group: m[1], id: m[2] };
   m = key.match(/^laundrycare_[a-z]+_program_(.+)$/);
   if (m) return { group: "other", id: m[1].split("_").pop() };
   m = key.match(/^dishcare_[a-z]+_program_(.+)$/);
@@ -2671,7 +3198,7 @@ class HomeConnectCard extends HTMLElement {
   _programLabel(key) {
     if (!key) return "";
     const info = programInfo(key);
-    if (info.group === "favorite") return this._t("favorite", { n: info.n });
+    if (info.group === "favorite") return info.name ?? this._t("favorite", { n: info.n });
     const labels = PROGRAM_LABELS[this._lang];
     // A dryer program can have another name than the washer one with the same id (dryer:mix)
     const appliance = key.match(/^laundrycare_(dryer)_program_/)?.[1];
@@ -2681,7 +3208,7 @@ class HomeConnectCard extends HTMLElement {
     const stateObj = this.st("select_program") || this.st("sensor_active_program");
     const translated = stateObj ? this._fmtState(stateObj, key) : key;
     if (translated && translated !== key) return translated;
-    return PROGRAM_LABELS.en[info.id] || humanize(info.id);
+    return PROGRAM_LABELS.en[`${info.group}:${info.id}`] || PROGRAM_LABELS.en[info.id] || humanize(info.id);
   }
 
   _entityName(stateObj) {
@@ -2975,6 +3502,10 @@ class HomeConnectCard extends HTMLElement {
       </div>`;
   }
 
+  _programTitle() {
+    return this._t("program");
+  }
+
   _programSelect(d) {
     if (!this.eid("select_program") || d.running) return "";
     // "unknown" only means that no program is selected yet
@@ -2985,7 +3516,7 @@ class HomeConnectCard extends HTMLElement {
       <button class="select" data-action="open-programs" ${disabled ? "disabled" : ""}>
         <ha-icon icon="${d.program ? GROUP_ICONS[programInfo(d.program).group] || this.meta.programIcon : this.meta.programIcon}"></ha-icon>
         <span class="sel-text">
-          <span class="lbl">${esc(this._t("program"))}</span>
+          <span class="lbl">${esc(this._programTitle())}</span>
           <span class="val">${esc(label)}</span>
         </span>
         <ha-icon class="chev" icon="mdi:chevron-down"></ha-icon>
@@ -3212,6 +3743,12 @@ class HomeConnectCard extends HTMLElement {
           blocked: !d.program || d.remoteStartBlocked || d.startUnavailable,
         }),
       );
+    }
+    // Some washers keep the program locked until the end message is confirmed (fork 2.0.0b7):
+    // the button is there only while the appliance shows the message
+    const acknowledge = this.eid("button_acknowledge_program_message");
+    if (acknowledge && this.val("button_acknowledge_program_message") !== "unavailable") {
+      buttons.unshift(button("press", "mdi:check", this._t("acknowledge"), { key: "button_acknowledge_program_message" }));
     }
     const html = buttons.filter(Boolean).join("");
     return html ? `<div class="actions">${html}</div>` : "";
@@ -3922,6 +4459,13 @@ class WasherCard extends CycleCard {
     const alerts = [];
     if (this.on("binary_sensor_foam_detection")) alerts.push(this._alert("warning", "mdi:chart-bubble", this._t("alert.foam")));
     if (this.on("binary_sensor_program_aborted")) alerts.push(this._alert("warning", "mdi:cancel", this._t("alert.aborted")));
+    // Problems the fork reports from 2.0.0b7, when their entities are enabled
+    if (this.on("binary_sensor_laundry_door_open")) alerts.push(this._alert("warning", "mdi:door-open", this._t("alert.close_door")));
+    if (this.on("binary_sensor_supply_power_blacked_out")) alerts.push(this._alert("warning", "mdi:flash-off-outline", this._t("alert.power_outage")));
+    if (this.on("binary_sensor_warm_water_absent")) alerts.push(this._alert("warning", "mdi:water-thermometer-outline", this._t("alert.warm_water")));
+    if (this.on("binary_sensor_circulation_pump_locked_rotor") || this.on("binary_sensor_circulation_pump_max_torque")) {
+      alerts.push(this._alert("error", "mdi:pump", this._t("alert.pump_blocked")));
+    }
     if (d.op === "Error") alerts.push(this._alert("error", "mdi:alert-circle-outline", this._t("alert.error")));
     const reload = this.val("sensor_laundry_reload");
     if (reload?.startsWith("possible")) {
@@ -4546,6 +5090,16 @@ class HobCard extends HomeConnectCard {
     if (this.val("sensor_confirm_action_at_appliance") === "confirm_action_at_appliance") {
       alerts.push(this._alert("info", "mdi:gesture-tap-button", this._t("alert.confirm")));
     }
+    // Problems the fork reports from 2.0.0b7, when their entities are enabled
+    const problems = [
+      ["binary_sensor_cooking_appliance_overheated", "error", "mdi:thermometer-alert", "alert.hob_overheated"],
+      ["binary_sensor_hob_iabo_temperature_too_high", "error", "mdi:thermometer-alert", "alert.hob_electronics_hot"],
+      ["binary_sensor_hob_operating_time_limit_reached", "info", "mdi:timer-off-outline", "alert.hob_time_limit"],
+      ["binary_sensor_hob_operating_voltage_error", "error", "mdi:flash-alert-outline", "alert.hob_voltage"],
+    ];
+    for (const [key, type, icon, text] of problems) {
+      if (this.on(key)) alerts.push(this._alert(type, icon, this._t(text)));
+    }
     if (d.op === "Error") alerts.push(this._alert("error", "mdi:alert-circle-outline", this._t("alert.error")));
     return alerts.join("");
   }
@@ -4921,6 +5475,171 @@ class HoodCard extends HomeConnectCard {
 }
 
 // ---------------------------------------------------------------------------
+// Coffee machine
+// ---------------------------------------------------------------------------
+
+const COFFEE_SIZES = { small: "S", medium: "M", large: "L", verylarge: "XL" };
+
+class CoffeeCard extends HomeConnectCard {
+  static kind = "coffee";
+
+  getCardSize() {
+    return 6;
+  }
+
+  // A value of a coffee setting in the card's words, else as the integration names it
+  _coffeeValue(group, value, key) {
+    const path = `coffee.${group}.${String(value).toLowerCase()}`;
+    const text = this._t(path);
+    if (text !== path) return text;
+    const stateObj = this.st(key);
+    return stateObj ? this._fmtState(stateObj, value) : String(value);
+  }
+
+  _percent(option) {
+    const n = String(option).match(/^(\d+)/)?.[1];
+    return n ? `${n} %` : String(option);
+  }
+
+  _programTitle() {
+    return this._t("coffee.beverage");
+  }
+
+  // While a beverage is made: what the machine is doing, with the progress when it reports it
+  _brewing(d) {
+    if (!d.running) return "";
+    const name = d.program ? this._programLabel(d.program) : "";
+    // A care program and its phase can have the same name, such as Cleaning
+    const phase = this._phase();
+    const text = phase && phase !== name ? phase : this._t(`op.${d.op}`);
+    const progress = this.numVal("sensor_program_progress");
+    const bar = progress > 0 ? `<div class="bar"><div style="width:${clamp(progress, 0, 100)}%"></div></div>` : "";
+    return `
+      <div class="compact">
+        <div class="compact-line"><span class="strong">${esc(text)}</span><span class="muted">${progress > 0 ? `${this._num(progress, 0)} %` : ""}</span></div>
+        ${bar}
+      </div>`;
+  }
+
+  _waterTemperature(option) {
+    const n = String(option).match(/^(\d+)/)?.[1];
+    return n ? `${n} °C` : String(option);
+  }
+
+  // What the machine is doing: grinding, brewing, frothing the milk
+  _phase() {
+    const value = this.val("sensor_coffeemaker_process_phase");
+    if (!value || UNAVAILABLE.has(value) || value.toLowerCase() === "none") return "";
+    return this._coffeeValue("phases", value, "sensor_coffeemaker_process_phase");
+  }
+
+  _controls(d) {
+    const parts = [this._brewing(d), this._programSelect(d)];
+    if (!d.running) {
+      const quantity = this.st("number_fill_quantity");
+      parts.push(
+        this._optionStepper("select_bean_amount", {
+          label: this._t("coffee.strength"),
+          icon: "mdi:seed-outline",
+          format: (option) => this._coffeeValue("bean_amount_values", option, "select_bean_amount"),
+        }),
+        this._stepper("number_fill_quantity", {
+          label: this._t("coffee.quantity"),
+          icon: "mdi:cup-water",
+          step: Number(quantity?.attributes.step) || 10,
+          format: (value) => `${this._num(value, 0)} ${quantity?.attributes.unit_of_measurement || "ml"}`,
+        }),
+        this._optionStepper("select_coffee_milk_ratio", {
+          label: this._t("coffee.milk_ratio"),
+          icon: "mdi:beaker-outline",
+          format: (option) => this._percent(option),
+        }),
+        this._segmented("select_aroma_select", {
+          label: this._t("coffee.aroma"),
+          icon: "mdi:scent",
+          format: (option) => this._coffeeValue("aroma_values", option, "select_aroma_select"),
+        }),
+        this._segmented("select_beverage_size", {
+          label: this._t("coffee.size"),
+          icon: "mdi:cup-outline",
+          format: (option) => COFFEE_SIZES[String(option).toLowerCase()] ?? option,
+        }),
+        this._segmented("select_hot_water_temperature", {
+          label: this._t("coffee.water_temperature"),
+          icon: "mdi:thermometer-water",
+          // Short, so the four temperatures fit next to the label
+          format: (option) => this._waterTemperature(option).replace(" °C", "°"),
+        }),
+        this._options(d, ["switch_multiple_beverages"]),
+      );
+    }
+    parts.push(this._hints(d), this._actions(d));
+    return parts.join("");
+  }
+
+  // A beverage can't be paused: while it's made there's only Stop
+  _actions(d) {
+    if (!d.running) return super._actions(d);
+    if (!this.eid("button_abort_program")) return "";
+    const disabled = !this.ok("button_abort_program") && this.val("button_abort_program") !== "unknown";
+    return `
+      <div class="actions">
+        <button class="ctrl" data-action="press" data-key="button_abort_program" ${disabled ? "disabled" : ""}>
+          <ha-icon icon="mdi:stop"></ha-icon><span>${esc(this._t("stop"))}</span>
+        </button>
+      </div>`;
+  }
+
+  _alerts(d) {
+    const alerts = [];
+    const add = (show, type, icon, path) => {
+      if (show) alerts.push(this._alert(type, icon, this._t(path)));
+    };
+    // The step of a care program, such as inserting the cleaning tablet, comes first
+    const step = this.val("sensor_coffee_care_program_step");
+    if (step && !UNAVAILABLE.has(step) && step !== "none") {
+      alerts.push(this._alert("info", "mdi:hand-back-right-outline", this._coffeeValue("care_steps", step, "sensor_coffee_care_program_step")));
+    }
+    const water = this.val("sensor_water_tank");
+    const tray = this.val("sensor_drip_tray");
+    const descaling = this.val("sensor_coffee_descaling");
+    add(this.on("binary_sensor_bean_container_empty"), "warning", "mdi:seed-outline", "coffee.alert.beans");
+    add(water === "empty", "warning", "mdi:water-outline", "coffee.alert.water_empty");
+    add(water === "not_inserted", "warning", "mdi:water-off-outline", "coffee.alert.water_missing");
+    add(tray === "full", "warning", "mdi:tray-full", "coffee.alert.tray_full");
+    add(tray === "not_inserted", "warning", "mdi:tray-alert", "coffee.alert.tray_missing");
+    add(this.on("binary_sensor_coffee_brewing_unit_missing"), "error", "mdi:alert-circle-outline", "coffee.alert.brewing_unit_missing");
+    add(this.on("binary_sensor_coffee_outlet_missing"), "error", "mdi:alert-circle-outline", "coffee.alert.outlet_missing");
+    add(this.on("binary_sensor_coffee_close_door"), "info", "mdi:door-closed", "alert.close_door");
+    add(descaling === "blocked", "error", "mdi:water-alert-outline", "coffee.alert.descale_blocked");
+    add(descaling === "overdue", "warning", "mdi:water-alert-outline", "coffee.alert.descale_overdue");
+    add(descaling === "due", "info", "mdi:water-sync", "coffee.alert.descale_due");
+    add(this.on("binary_sensor_coffee_calc_n_clean_due"), "info", "mdi:spray-bottle", "coffee.alert.calc_n_clean");
+    add(this.on("binary_sensor_coffee_cleaning_due"), "info", "mdi:spray-bottle", "coffee.alert.cleaning");
+    add(this.on("binary_sensor_coffee_clean_brewing_unit"), "info", "mdi:spray-bottle", "coffee.alert.clean_brewing_unit");
+    add(this.on("binary_sensor_coffee_water_filter_change"), "info", "mdi:filter-outline", "coffee.alert.water_filter");
+    if (d.op === "Error") alerts.push(this._alert("error", "mdi:alert-circle-outline", this._t("alert.error")));
+    return alerts.join("");
+  }
+
+  // The water tank and the drip tray stay in sight, like the salt and the rinse aid of the dishwasher
+  _badges() {
+    const ok = "var(--success-color, #43a047)";
+    const low = "var(--warning-color, #ffa600)";
+    const bad = "var(--error-color, #db4437)";
+    const supply = (key, icon, label, values, colors) => {
+      if (!this.ok(key)) return "";
+      const value = String(this.val(key)).toLowerCase();
+      return this._badge(icon, this._coffeeValue(values, value, key), { key, label: this._t(label), color: colors[value] });
+    };
+    return [
+      supply("sensor_water_tank", "mdi:water-outline", "coffee.water", "water_values", { full: ok, nearly_empty: low, empty: bad, not_inserted: bad }),
+      supply("sensor_drip_tray", "mdi:tray", "coffee.tray", "tray_values", { ok, full: bad, not_inserted: bad }),
+    ];
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Visual editor
 // ---------------------------------------------------------------------------
 
@@ -4965,7 +5684,7 @@ class HomeConnectCardEditor extends HTMLElement {
         name: "",
         schema: [
           { name: "color", selector: { ui_color: { default_color: KINDS[kind].color } } },
-          ...(["hob", "hood"].includes(kind) ? [] : [{ name: "hide_hero", selector: { boolean: {} } }]),
+          ...(["hob", "hood", "coffee"].includes(kind) ? [] : [{ name: "hide_hero", selector: { boolean: {} } }]),
         ],
       },
     ];
@@ -4977,7 +5696,7 @@ class HomeConnectCardEditor extends HTMLElement {
 // Registration
 // ---------------------------------------------------------------------------
 
-const CARD_CLASSES = { washer: WasherCard, dryer: DryerCard, dishwasher: DishwasherCard, oven: OvenCard, hob: HobCard, hood: HoodCard };
+const CARD_CLASSES = { washer: WasherCard, dryer: DryerCard, dishwasher: DishwasherCard, oven: OvenCard, hob: HobCard, hood: HoodCard, coffee: CoffeeCard };
 
 if (!customElements.get("homeconnect-card-editor")) {
   customElements.define("homeconnect-card-editor", HomeConnectCardEditor);

@@ -23,6 +23,7 @@
     "pause": "Pauze",
     "resume": "Hervatten",
     "stop": "Stop",
+    "acknowledge": "Einde bevestigen",
     "power_on": "Aanzetten",
     "power": "Aan / uit",
     "settings": "Apparaatinstellingen",
@@ -118,6 +119,13 @@
       "confirm": "Bevestig de actie op het apparaat",
       "open_door": "Open de deur",
       "close_door": "Sluit de deur",
+      "power_outage": "Er was een stroomstoring: controleer het programma",
+      "warm_water": "Geen warm water",
+      "pump_blocked": "De circulatiepomp zit vast",
+      "hob_overheated": "De kookplaat is oververhit",
+      "hob_electronics_hot": "De elektronica van de kookplaat is te heet",
+      "hob_time_limit": "Een kookzone is uitgeschakeld na de maximale tijd",
+      "hob_voltage": "Probleem met de netspanning",
       "finished": "Programma voltooid",
       "salt": "Vul het zout bij",
       "rinse_aid": "Vul het glansspoelmiddel bij",
@@ -169,7 +177,10 @@
       "dish_recommendation": "Aanbevolen gerechten",
       "cleaning": "Reiniging",
       "subsequentmode": "Na het koken",
-      "other": "Programma's"
+      "other": "Programma's",
+      "beverage": "Klassiekers",
+      "coffeeworld": "Coffee World",
+      "cleaningmodes": "Onderhoud"
     },
     "favorite": "Favoriet {n}",
     "phase": {
@@ -205,6 +216,81 @@
       "stops_at": "Schakelt uit om {t}",
       "light_off": "Uit"
     },
+    "coffee": {
+      "strength": "Sterkte",
+      "quantity": "Hoeveelheid",
+      "milk_ratio": "Melkaandeel",
+      "beverage": "Drank",
+      "aroma": "Aroma",
+      "size": "Grootte",
+      "water_temperature": "Temperatuur",
+      "water": "Water",
+      "tray": "Lekbak",
+      "bean_amount_values": {
+        "mild": "Mild",
+        "normal": "Normaal",
+        "strong": "Sterk",
+        "verystrong": "Extra sterk"
+      },
+      "aroma_values": {
+        "fine": "Fijn",
+        "balanced": "Gebalanceerd",
+        "distinctive": "Uitgesproken"
+      },
+      "water_values": {
+        "full": "OK",
+        "nearly_empty": "Bijna leeg",
+        "empty": "Leeg",
+        "not_inserted": "Niet geplaatst"
+      },
+      "tray_values": {
+        "ok": "OK",
+        "full": "Vol",
+        "not_inserted": "Niet geplaatst"
+      },
+      "phases": {
+        "startphase": "Starten",
+        "preliminary": "Voorbereiden",
+        "brewingunitmovesup": "Voorbereiden",
+        "brewingunitmovesdown": "Voorbereiden",
+        "grinding": "Malen",
+        "coffeebrewing": "Koffie zetten",
+        "milkfroth": "Melk opschuimen",
+        "warmmilk": "Melk verwarmen",
+        "hotwaterdispensing": "Heet water",
+        "rinsephase": "Spoelen",
+        "cleanphase": "Reinigen",
+        "descalephase": "Ontkalken",
+        "cleaningmilksystem": "Melksysteem reinigen",
+        "beverageaborting": "Stoppen"
+      },
+      "care_steps": {
+        "empty_drip_tray": "Leeg de lekbak",
+        "empty_drip_tray_remove_container": "Leeg de lekbak en verwijder de opvangbak",
+        "insert_cleaning_tablet": "Plaats het reinigingstablet",
+        "fill_descaler": "Giet de ontkalker in het waterreservoir",
+        "empty_milk_container": "Leeg het melkreservoir",
+        "place_container": "Zet een opvangbak onder de uitloop",
+        "clean_milk_container": "Reinig het melkreservoir",
+        "rinse_and_fill_water_tank": "Spoel het waterreservoir om en vul het"
+      },
+      "alert": {
+        "beans": "Vul het bonenreservoir bij",
+        "water_empty": "Vul het waterreservoir",
+        "water_missing": "Plaats het waterreservoir",
+        "tray_full": "Leeg de lekbak",
+        "tray_missing": "Plaats de lekbak",
+        "brewing_unit_missing": "Plaats de zetgroep",
+        "outlet_missing": "Plaats de koffie-uitloop",
+        "descale_due": "Tijd om te ontkalken",
+        "descale_overdue": "Ontkalken is te laat",
+        "descale_blocked": "Ontkalk de machine om verder te gaan",
+        "calc_n_clean": "Tijd voor Calc'n'Clean",
+        "cleaning": "Tijd om te reinigen",
+        "clean_brewing_unit": "Reinig de zetgroep",
+        "water_filter": "Vervang het waterfilter"
+      }
+    },
     "no_device": "Kies een apparaat in de kaarteditor",
     "device_missing": "Apparaat niet gevonden",
     "error": "Opdracht mislukt: {e}",
@@ -221,6 +307,7 @@
       "oven": "Oven",
       "hob": "Inductiekookplaat",
       "hood": "Afzuigkap",
+      "coffee": "Koffiemachine",
       "description": "Status en bediening van een Bosch Home Connect apparaat"
     }
   },
@@ -374,6 +461,7 @@
     "switch_laundry_hygiene": "Hygiëne",
     "switch_laundry_wrinkle_guard_boost": "Extra kreukbescherming",
     "switch_hygiene_plus": "Hygiëne Plus",
+    "switch_vario_speed": "VarioSpeed",
     "switch_vario_speed_plus": "VarioSpeed Plus",
     "switch_silence_on_demand": "Stil op verzoek",
     "switch_extra_dry": "Extra droog",
@@ -384,6 +472,7 @@
     "light_cooking_lighting": "Licht",
     "light_cooking_ambient_lighting": "Sfeerverlichting",
     "switch_hood_silence_mode": "Stille modus",
-    "switch_hood_boost": "Boost"
+    "switch_hood_boost": "Boost",
+    "switch_multiple_beverages": "Dubbele kop"
   }
 }

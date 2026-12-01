@@ -32,6 +32,8 @@ There is one card for each type of appliance:
   timer and residual heat, flex zones included
 - **Hood** - fan speed, delayed shut-off and interval, light and
   brightness, grease filter
+- **Coffee machine** - beverage, strength, quantity, milk and aroma,
+  double cup, water tank, drip tray and care reminders
 
 Pick the appliance and the card does the rest: **no entity ids to type**,
 and renamed entities keep working.
@@ -85,7 +87,7 @@ and renamed entities keep working.
 1. Open a dashboard and select **Edit dashboard** (pencil).
 2. Select **Add card** and search for **Home Connect**: you find
    **Home Connect Washer**, **Dryer**, **Dishwasher**, **Oven**,
-   **Induction hob** and **Hood**.
+   **Induction hob**, **Hood** and **Coffee machine**.
 3. Pick the appliance in the visual editor and save. The editor
    preselects the first appliance of the right type.
 
@@ -123,10 +125,11 @@ hide_hero: false           # optional: compact view, without the dial
 | Oven | `custom:homeconnect-oven-card` | `deep-orange` |
 | Induction hob | `custom:homeconnect-hob-card` | `orange` |
 | Hood | `custom:homeconnect-hood-card` | `teal` |
+| Coffee machine | `custom:homeconnect-coffee-card` | `brown` |
 
 The compact view (`hide_hero`) is not available on the hob card, where the
-map of the zones is the card itself, and on the hood card, which has no
-dial.
+map of the zones is the card itself, and on the hood and coffee machine
+cards, which have no dial.
 
 ### Finding the `device_id`
 
@@ -254,6 +257,27 @@ with a reminder to clean it when it's full.
   <img alt="Hood card: off, venting, intensive speed, delayed shut-off, interval, light only and grease filter full" src="images/hood-light.svg">
 </picture>
 
+### Coffee machine
+
+Pick the beverage from the list, grouped into the classics, the **Coffee
+World**, your favourites and the care programs, with a search field. The
+card shows only the settings of that beverage: strength, quantity, milk
+share, aroma, size or water temperature, and **Double cup**. A favourite
+keeps its own settings, so they can't be changed from the card. While a
+beverage is made the card shows what the machine is doing, such as
+grinding or frothing the milk, and lets you stop it. The water tank and
+the drip tray are always in sight, and the card tells you when to refill
+the beans, descale or clean the machine, with each step of a care program.
+
+From version 2.0.0b7 the fork by vemboy200 shows the favourites with
+their names and leaves out the empty ones; before, they show as
+**Favourite 1** to **Favourite 30**.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/coffee-dark.svg">
+  <img alt="Coffee machine card: off, espresso, milk drink, hot water, favourite, brewing, water and beans to refill, cleaning and beverage picker" src="images/coffee-light.svg">
+</picture>
+
 ## Compatibility
 
 The cards work with both versions of Home Connect Local, and adapt to what
@@ -277,6 +301,10 @@ care of all of it, also after migrating from one to the other.
 | Hob zone control | No | No |
 | Hood speeds, programs, light and grease filter | Yes | Yes |
 | Hood Boost | Switch | Preset of the fan |
+| Coffee machine beverages, settings, start and stop | Yes | Yes |
+| Favourites by name | When known at setup | When known at setup, always from 2.0.0b7 |
+| Confirm the end of a program, on washers that wait for it | No | From 2.0.0b7 |
+| Washer and hob problem alerts | No | From 2.0.0b7 |
 
 ## Optional features
 
@@ -297,6 +325,8 @@ device pages tidy and the database small.
 | Hint when remote control is off | Remote control active, on the vemboy200 fork | Yes |
 | Hint when the appliance is in use from its own controls | Local control active, on the vemboy200 fork | Yes |
 | Hint when remote start is off | Remote start allowed | With chris-mc1 |
+| Washer alerts for a power cut, missing warm water and a blocked circulation pump | The washer problem sensors, on the vemboy200 fork from 2.0.0b7 | Yes |
+| Hob alerts for overheating, the operating time limit and the supply voltage | The hob problem sensors, on the vemboy200 fork from 2.0.0b7 | Yes |
 
 ### Enabling a disabled entity
 
@@ -379,7 +409,7 @@ easy to follow in the logbook and in automations:
 
 ### A card for another appliance
 
-Cards for washer-dryers, coffee makers or fridges are
+Cards for washer-dryers or fridges are
 welcome, but they can't be built without data from a real appliance. If you
 own one, three things are enough to get it started:
 
