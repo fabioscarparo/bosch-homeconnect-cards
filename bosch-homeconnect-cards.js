@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.8.0";
+const VERSION = "0.9.0";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -228,6 +228,7 @@ const STRINGS = {
     groups: {
       favorite: "Preferiti",
       heatingmode: "Modalità di cottura",
+      microwave: "Microonde",
       dish_automatic: "Programmi automatici",
       dish_recommendation: "Ricette consigliate",
       cleaning: "Pulizia",
@@ -238,6 +239,8 @@ const STRINGS = {
       cleaningmodes: "Cura",
     },
     favorite: "Preferito {n}",
+    microwave_power: "Microonde {w} W",
+    microwave_max: "Microonde max",
     phase: {
       None: "",
       PreRinse: "Prelavaggio",
@@ -518,6 +521,7 @@ const STRINGS = {
     groups: {
       favorite: "Favorites",
       heatingmode: "Heating modes",
+      microwave: "Microwave",
       dish_automatic: "Automatic programs",
       dish_recommendation: "Recommended dishes",
       cleaning: "Cleaning",
@@ -528,6 +532,8 @@ const STRINGS = {
       cleaningmodes: "Care",
     },
     favorite: "Favorite {n}",
+    microwave_power: "Microwave {w} W",
+    microwave_max: "Microwave max",
     phase: {
       None: "",
       PreRinse: "Pre-rinse",
@@ -808,6 +814,7 @@ const STRINGS = {
     groups: {
       favorite: "Favoriten",
       heatingmode: "Heizarten",
+      microwave: "Mikrowelle",
       dish_automatic: "Automatikprogramme",
       dish_recommendation: "Empfohlene Gerichte",
       cleaning: "Reinigung",
@@ -818,6 +825,8 @@ const STRINGS = {
       cleaningmodes: "Pflege",
     },
     favorite: "Favorit {n}",
+    microwave_power: "Mikrowelle {w} W",
+    microwave_max: "Mikrowelle max",
     phase: {
       None: "",
       PreRinse: "Vorspülen",
@@ -1098,6 +1107,7 @@ const STRINGS = {
     groups: {
       favorite: "Obľúbené",
       heatingmode: "Režimy ohrevu",
+      microwave: "Mikrovlny",
       dish_automatic: "Automatické programy",
       dish_recommendation: "Odporúčané jedlá",
       cleaning: "Čistenie",
@@ -1108,6 +1118,8 @@ const STRINGS = {
       cleaningmodes: "Starostlivosť",
     },
     favorite: "Obľúbené {n}",
+    microwave_power: "Mikrovlny {w} W",
+    microwave_max: "Mikrovlny max",
     phase: {
       None: "",
       PreRinse: "Predoplach",
@@ -1388,6 +1400,7 @@ const STRINGS = {
     groups: {
       favorite: "Favorieten",
       heatingmode: "Verwarmingsmethoden",
+      microwave: "Magnetron",
       dish_automatic: "Automatische programma's",
       dish_recommendation: "Aanbevolen gerechten",
       cleaning: "Reiniging",
@@ -1398,6 +1411,8 @@ const STRINGS = {
       cleaningmodes: "Onderhoud",
     },
     favorite: "Favoriet {n}",
+    microwave_power: "Magnetron {w} W",
+    microwave_max: "Magnetron max",
     phase: {
       None: "",
       PreRinse: "Voorspoelen",
@@ -1596,6 +1611,7 @@ const PROGRAM_LABELS = {
     quickd: "Quick D",
     super60: "Super 60°",
     // Oven, heating modes
+    "2dhotair": "Aria calda 2D",
     "3dhotair": "Aria calda 3D",
     airfry: "Air Fry",
     bottomheating: "Calore inferiore",
@@ -1645,6 +1661,7 @@ const PROGRAM_LABELS = {
     vealossobuco: "Ossobuco di vitello",
     bakesavouryfreshcookedingredients: "Sformato salato",
     bonlessrolledshoulder: "Spalla arrotolata disossata",
+    rolledshoulderwithoutbone: "Spalla arrotolata disossata",
     chickenparts: "Pezzi di pollo",
     chips: "Patatine",
     freshlasagne: "Lasagne fresche",
@@ -1662,6 +1679,16 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Girello e scamone",
     turkeycrownbritishstyle: "Petto di tacchino all'inglese",
     wholebakedpotatoes: "Patate intere al forno",
+    // Oven with microwave, dishes
+    boiledpotatoes: "Patate lesse",
+    defrostfishfillet: "Scongelare filetti di pesce",
+    lasagnefrozen: "Lasagne surgelate",
+    longgrainrice: "Riso a chicco lungo",
+    pizzawiththinbaseonepizza: "Pizza sottile",
+    roastjoint: "Arrosto",
+    unstuffedchicken: "Pollo non farcito",
+    vegetablesfresh: "Verdure fresche",
+    vegetablesfrozen: "Verdure surgelate",
     // Hob
     powerlevelmode: "Livello di potenza",
     // Hood
@@ -1753,6 +1780,7 @@ const PROGRAM_LABELS = {
     quick65: "Quick 65°",
     quickd: "Quick D",
     super60: "Super 60°",
+    "2dhotair": "2D hot air",
     "3dhotair": "3D hot air",
     airfry: "Air fry",
     bottomheating: "Bottom heat",
@@ -1799,6 +1827,7 @@ const PROGRAM_LABELS = {
     vealossobuco: "Veal ossobuco",
     bakesavouryfreshcookedingredients: "Savoury bake",
     bonlessrolledshoulder: "Boneless rolled shoulder",
+    rolledshoulderwithoutbone: "Boneless rolled shoulder",
     chickenparts: "Chicken pieces",
     chips: "Chips",
     freshlasagne: "Fresh lasagne",
@@ -1816,6 +1845,16 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Topside and top rump",
     turkeycrownbritishstyle: "Turkey crown",
     wholebakedpotatoes: "Whole baked potatoes",
+    // Oven with microwave, dishes
+    boiledpotatoes: "Boiled potatoes",
+    defrostfishfillet: "Defrost fish fillets",
+    lasagnefrozen: "Frozen lasagne",
+    longgrainrice: "Long-grain rice",
+    pizzawiththinbaseonepizza: "Thin-crust pizza",
+    roastjoint: "Roast joint",
+    unstuffedchicken: "Unstuffed chicken",
+    vegetablesfresh: "Fresh vegetables",
+    vegetablesfrozen: "Frozen vegetables",
     powerlevelmode: "Power level",
     // Hood
     hood_venting: "Venting",
@@ -1928,6 +1967,7 @@ const PROGRAM_LABELS = {
     quick65: "Schnell 65°",
     quickd: "Quick D",
     super60: "Super 60°",
+    "2dhotair": "2D-Heißluft",
     "3dhotair": "3D-Heißluft",
     airfry: "Air Fry",
     bottomheating: "Unterhitze",
@@ -1974,6 +2014,7 @@ const PROGRAM_LABELS = {
     vealossobuco: "Kalbs-Ossobuco",
     bakesavouryfreshcookedingredients: "Herzhafter Auflauf",
     bonlessrolledshoulder: "Schweinerollbraten",
+    rolledshoulderwithoutbone: "Schweinerollbraten",
     chickenparts: "Hähnchenteile",
     chips: "Pommes frites",
     freshlasagne: "Lasagne, frisch",
@@ -1991,6 +2032,16 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Oberschale und Tafelspitz",
     turkeycrownbritishstyle: "Putenkrone",
     wholebakedpotatoes: "Backkartoffeln, ganz",
+    // Oven with microwave, dishes
+    boiledpotatoes: "Salzkartoffeln",
+    defrostfishfillet: "Fischfilet auftauen",
+    lasagnefrozen: "Lasagne, tiefgekühlt",
+    longgrainrice: "Langkornreis",
+    pizzawiththinbaseonepizza: "Pizza mit dünnem Boden",
+    roastjoint: "Braten",
+    unstuffedchicken: "Hähnchen, ungefüllt",
+    vegetablesfresh: "Gemüse, frisch",
+    vegetablesfrozen: "Gemüse, tiefgekühlt",
     powerlevelmode: "Leistungsstufe",
     // Hood
     hood_venting: "Lüftung",
@@ -2057,6 +2108,7 @@ const PROGRAM_LABELS = {
     quick65: "Rýchly 65 °C",
     quickd: "Quick D",
     super60: "Super 60 °C",
+    "2dhotair": "2D horúci vzduch",
     "3dhotair": "3D horúci vzduch",
     airfry: "Air Fry",
     bottomheating: "Spodný ohrev",
@@ -2103,6 +2155,7 @@ const PROGRAM_LABELS = {
     vealossobuco: "Teľacie ossobuco",
     bakesavouryfreshcookedingredients: "Slaný zapekaný pokrm",
     bonlessrolledshoulder: "Rolované plece bez kosti",
+    rolledshoulderwithoutbone: "Rolované plece bez kosti",
     chickenparts: "Porcie kurčaťa",
     chips: "Hranolčeky",
     freshlasagne: "Čerstvé lasagne",
@@ -2120,6 +2173,16 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Hovädzie zadné mäso",
     turkeycrownbritishstyle: "Morčacie prsia s kosťou",
     wholebakedpotatoes: "Celé pečené zemiaky",
+    // Oven with microwave, dishes
+    boiledpotatoes: "Varené zemiaky",
+    defrostfishfillet: "Rozmrazenie rybieho filé",
+    lasagnefrozen: "Mrazené lasagne",
+    longgrainrice: "Dlhozrnná ryža",
+    pizzawiththinbaseonepizza: "Pizza s tenkým cestom",
+    roastjoint: "Pečené mäso",
+    unstuffedchicken: "Kura bez plnky",
+    vegetablesfresh: "Čerstvá zelenina",
+    vegetablesfrozen: "Mrazená zelenina",
     powerlevelmode: "Stupeň výkonu",
     // Hood
     hood_venting: "Vetranie",
@@ -2186,6 +2249,7 @@ const PROGRAM_LABELS = {
     quick65: "Snel 65 °C",
     quickd: "Snel D",
     super60: "Super 60 °C",
+    "2dhotair": "2D-hetelucht",
     "3dhotair": "3D-hetelucht",
     airfry: "Air Fry",
     bottomheating: "Onderwarmte",
@@ -2232,6 +2296,7 @@ const PROGRAM_LABELS = {
     vealossobuco: "Ossobuco van kalfsvlees",
     bakesavouryfreshcookedingredients: "Hartige ovenschotel",
     bonlessrolledshoulder: "Opgerolde schouder zonder bot",
+    rolledshoulderwithoutbone: "Opgerolde schouder zonder bot",
     chickenparts: "Kipdelen",
     chips: "Friet",
     freshlasagne: "Verse lasagne",
@@ -2249,6 +2314,16 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Runderbraadstuk van de bovenbil",
     turkeycrownbritishstyle: "Kalkoenborststuk met bot",
     wholebakedpotatoes: "Hele gepofte aardappelen",
+    // Oven with microwave, dishes
+    boiledpotatoes: "Gekookte aardappelen",
+    defrostfishfillet: "Visfilet ontdooien",
+    lasagnefrozen: "Diepvrieslasagne",
+    longgrainrice: "Langkorrelige rijst",
+    pizzawiththinbaseonepizza: "Pizza met dunne bodem",
+    roastjoint: "Gebraden vlees",
+    unstuffedchicken: "Kip zonder vulling",
+    vegetablesfresh: "Verse groenten",
+    vegetablesfrozen: "Diepvriesgroenten",
     powerlevelmode: "Vermogensstand",
     // Hood
     hood_venting: "Ventilatie",
@@ -2261,6 +2336,7 @@ const PROGRAM_LABELS = {
 // Unnamed favorites go last, after the real programs
 const GROUP_ORDER = [
   "heatingmode",
+  "microwave",
   "dish_automatic",
   "dish_recommendation",
   "cleaning",
@@ -2275,6 +2351,7 @@ const GROUP_ORDER = [
 const GROUP_ICONS = {
   favorite: "mdi:heart-outline",
   heatingmode: "mdi:heat-wave",
+  microwave: "mdi:microwave",
   dish_automatic: "mdi:chef-hat",
   dish_recommendation: "mdi:book-open-variant",
   cleaning: "mdi:spray-bottle",
@@ -2479,6 +2556,20 @@ function durationText(sec) {
   return d ? `${d.value} ${d.unit}` : "";
 }
 
+// Microwave times with the seconds, as on its display: 0:45 min, 12:00 min
+function clockDuration(sec) {
+  if (sec == null) return null;
+  const s = Math.max(0, Math.round(sec));
+  if (s >= 3600) return splitDuration(s);
+  return { value: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`, unit: "min" };
+}
+
+// The microwave takes finer steps: 10 s up to a minute, 30 s up to five, then minutes
+function microwaveStep(sec, direction) {
+  const s = direction > 0 ? sec : sec - 1;
+  return s < 60 ? 10 : s < 300 ? 30 : 60;
+}
+
 const normalize = (text) =>
   String(text).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
@@ -2492,8 +2583,12 @@ function programInfo(key) {
   if (!key.includes(".") && !PROGRAM_KEY.test(key)) return { group: "favorite", id: key, name: key };
   m = key.match(/^cooking_oven_program_(heatingmode|cleaning|subsequentmode)_(.+)$/);
   if (m) return { group: m[1], id: m[2] };
-  m = key.match(/^cooking_oven_program_dish_(automatic|recommendation)_[a-z]+_(.+)$/);
+  // A dish cooked with the microwave has the same name as in the oven: Conv.Microwave.SirloinMedium
+  m = key.match(/^cooking_oven_program_dish_(automatic|recommendation)_[a-z]+_(?:microwave_)?(.+)$/);
   if (m) return { group: `dish_${m[1]}`, id: m[2] };
+  // The power of the microwave is the program: Microwave.600Watt, Microwave.Max
+  m = key.match(/^cooking_oven_program_microwave_(.+)$/);
+  if (m) return { group: "microwave", id: m[1] };
   m = key.match(/^consumerproducts_coffeemaker_program_(beverage|coffeeworld|cleaningmodes)_(.+)$/);
   if (m) return { group: m[1], id: m[2] };
   m = key.match(/^laundrycare_[a-z]+_program_(.+)$/);
@@ -3199,6 +3294,11 @@ class HomeConnectCard extends HTMLElement {
     if (!key) return "";
     const info = programInfo(key);
     if (info.group === "favorite") return info.name ?? this._t("favorite", { n: info.n });
+    if (info.group === "microwave") {
+      const watt = info.id.match(/^(\d+)watt$/)?.[1];
+      if (watt) return this._t("microwave_power", { w: watt });
+      if (info.id === "max") return this._t("microwave_max");
+    }
     const labels = PROGRAM_LABELS[this._lang];
     // A dryer program can have another name than the washer one with the same id (dryer:mix)
     const appliance = key.match(/^laundrycare_(dryer)_program_/)?.[1];
@@ -3558,6 +3658,8 @@ class HomeConnectCard extends HTMLElement {
     const lo = min ?? attrs.min ?? 0;
     const hi = max ?? attrs.max ?? 100;
     const off = disabled || this._d.remoteControlOff || this.locked(key);
+    // The step can depend on the value and the direction, as for the microwave times
+    const sized = typeof step === "function";
     return this._stepperRow({
       label,
       icon: icon || attrs.icon || "mdi:numeric",
@@ -3565,18 +3667,19 @@ class HomeConnectCard extends HTMLElement {
       pending: pending !== undefined,
       action: "step",
       key,
-      step,
+      step: sized ? step(value, 1) : step,
+      down: sized ? step(value, -1) : step,
       minus: off || value <= lo,
       plus: off || value >= hi,
     });
   }
 
-  _stepperRow({ label, icon, text, pending, action, key, step, minus, plus }) {
+  _stepperRow({ label, icon, text, pending, action, key, step, down, minus, plus }) {
     return `
       <div class="row">
         <div class="row-label"><ha-icon icon="${esc(icon)}"></ha-icon><span>${esc(label)}</span></div>
         <div class="stepper ${pending ? "pending" : ""}">
-          <button data-action="${action}" data-key="${esc(key)}" data-delta="${-step}" ${minus ? "disabled" : ""} aria-label="-">
+          <button data-action="${action}" data-key="${esc(key)}" data-delta="${-(down ?? step)}" ${minus ? "disabled" : ""} aria-label="-">
             <ha-icon icon="mdi:minus"></ha-icon></button>
           <span class="num">${esc(text)}</span>
           <button data-action="${action}" data-key="${esc(key)}" data-delta="${step}" ${plus ? "disabled" : ""} aria-label="+">
@@ -4767,10 +4870,11 @@ class OvenCard extends HomeConnectCard {
   }
 
   _hero(d) {
+    const group = this._programGroup(d);
+    if (group === "microwave") return this._microwaveHero(d);
     const current = this.numVal("sensor_oven_current_temperature");
     const setpoint = this._setpoint();
     const remaining = toSeconds(this.st("sensor_remaining_program_time"));
-    const group = this._programGroup(d);
     const editable = setpoint && !["cleaning", "dish_automatic"].includes(group);
 
     let sub = "";
@@ -4809,6 +4913,48 @@ class OvenCard extends HomeConnectCard {
       ${d.running ? this._stats() : ""}`;
   }
 
+  // With the microwave the time is what counts: the duration before the start, then what is left
+  _microwaveHero(d) {
+    if (d.running) {
+      const remaining = toSeconds(this.st("sensor_remaining_program_time"));
+      const progress = this.numVal("sensor_program_progress");
+      const time = clockDuration(remaining);
+      let sub = "";
+      if (d.op === "DelayedStart") sub = `${this._t("starts_in")} ${durationText(toSeconds(this.st("sensor_start_in")))}`;
+      else if (d.op === "Pause") sub = this._t("op.Pause");
+      else if (remaining) sub = this._t("ends_at", { t: this._clock(remaining) });
+      return dial({
+        pct: (progress ?? 0) / 100,
+        color: d.op === "Pause" ? "var(--inactive)" : "var(--accent)",
+        label: esc(this._t("remaining")),
+        big: time ? time.value : "-",
+        unit: time ? time.unit : "",
+        sub: esc(sub),
+      });
+    }
+    const stateObj = this.st("number_duration");
+    if (!stateObj || UNAVAILABLE.has(stateObj.state)) return dial({ label: esc(this._t("duration")), big: "-" });
+    const pending = this._pendingVal(stateObj.entity_id);
+    const value = pending ?? Number(stateObj.state);
+    const time = clockDuration(value);
+    const fixed = d.remoteControlOff || this.locked("number_duration");
+    const minus = value <= 10 || fixed;
+    const plus = value >= (stateObj.attributes.max ?? 1800) || fixed;
+    return dial({
+      // Most microwave programs stop at 30 minutes
+      pct: value / 1800,
+      knob: true,
+      label: esc(this._t("duration")),
+      big: time.value,
+      unit: time.unit,
+      gap: `
+          <button class="round-btn" data-action="step" data-key="number_duration" data-delta="${-microwaveStep(value, -1)}" ${minus ? "disabled" : ""} aria-label="-">
+            <ha-icon icon="mdi:minus"></ha-icon></button>
+          <button class="round-btn" data-action="step" data-key="number_duration" data-delta="${microwaveStep(value, 1)}" ${plus ? "disabled" : ""} aria-label="+">
+            <ha-icon icon="mdi:plus"></ha-icon></button>`,
+    }).replace('class="big"', `class="big ${pending !== undefined ? "pending" : ""}"`);
+  }
+
   _stats() {
     const elapsed = toSeconds(this.st("sensor_elapsed_program_time"));
     const remaining = toSeconds(this.st("sensor_remaining_program_time"));
@@ -4823,6 +4969,20 @@ class OvenCard extends HomeConnectCard {
   }
 
   _compactHero(d) {
+    if (this._programGroup(d) === "microwave") {
+      const remaining = toSeconds(this.st("sensor_remaining_program_time"));
+      const progress = this.numVal("sensor_program_progress");
+      const duration = this.st("number_duration");
+      const pending = duration ? this._pendingVal(duration.entity_id) : undefined;
+      const time = clockDuration(d.running ? remaining : (pending ?? toSeconds(duration)));
+      const right = d.running && remaining ? this._t("ends_at", { t: this._clock(remaining) }) : "";
+      const bar = d.running && progress != null ? `<div class="bar"><div style="width:${clamp(progress, 0, 100)}%"></div></div>` : "";
+      return `
+      <div class="compact">
+        <div class="compact-line"><span class="strong">${esc(time ? `${time.value} ${time.unit}` : "")}</span><span class="muted">${esc(right)}</span></div>
+        ${bar}
+      </div>`;
+    }
     const current = this.numVal("sensor_oven_current_temperature");
     const setpoint = this._setpoint();
     const remaining = toSeconds(this.st("sensor_remaining_program_time"));
@@ -4844,7 +5004,7 @@ class OvenCard extends HomeConnectCard {
     const idle = !d.running;
     const parts = [this._programSelect(d)];
     if (idle) {
-      if (this._config.hide_hero && this._setpoint() && !["cleaning", "dish_automatic"].includes(group)) {
+      if (this._config.hide_hero && this._setpoint() && !["cleaning", "dish_automatic", "microwave"].includes(group)) {
         parts.push(
           this._stepper("number_oven_setpoint_temperature", {
             label: this._t("temperature"),
@@ -4875,7 +5035,23 @@ class OvenCard extends HomeConnectCard {
           }),
         );
       }
-      if (!["cleaning", "dish_automatic"].includes(group)) {
+      if (group === "microwave") {
+        // In the dial, unless the card is compact
+        if (this._config.hide_hero) {
+          parts.push(
+            this._stepper("number_duration", {
+              label: this._t("duration"),
+              icon: "mdi:timer-outline",
+              step: microwaveStep,
+              min: 10,
+              format: (v) => {
+                const time = clockDuration(v);
+                return `${time.value} ${time.unit}`;
+              },
+            }),
+          );
+        }
+      } else if (!["cleaning", "dish_automatic"].includes(group)) {
         parts.push(
           this._stepper("number_duration", {
             label: this._t("duration"),

@@ -27,7 +27,7 @@ There is one card for each type of appliance:
   time and phase, condensate and lint filter reminders
 - **Dishwasher** - program and options, delayed start, salt and rinse aid
 - **Oven** - heating mode, temperature, duration, automatic recipes and
-  cooking hints such as "time to turn the food"
+  cooking hints such as "time to turn the food", microwave included
 - **Induction hob** - a live map of the cooking zones with power level,
   timer and residual heat, flex zones included
 - **Hood** - fan speed, delayed shut-off and interval, light and
@@ -40,7 +40,7 @@ and renamed entities keep working.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/wall-dark.svg">
-  <img alt="Washer, dryer, dishwasher, oven and induction hob cards on a Home Assistant dashboard, with demo data" src="images/wall-light.svg">
+  <img alt="Washer, dryer, dishwasher, oven, microwave, induction hob, hood and coffee machine cards on a Home Assistant dashboard, with demo data" src="images/wall-light.svg">
 </picture>
 
 ---
@@ -222,9 +222,14 @@ programs, recommended dishes and cleaning, with a search field. Controls
 follow the program: weight and level for automatic recipes, pyrolysis
 level for cleaning, duration and delayed start for heating modes.
 
+Ovens with a microwave list the microwave power levels in their own
+group. With one of them the dial counts time instead of temperature: the
+duration before the start, in steps of 10 seconds up to a minute, 30
+seconds up to five and then minutes, and the time left while it runs.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/oven-dark.svg">
-  <img alt="Oven card: off, ready, preheating, insert food, cooking, automatic recipe, finished, program picker and compact view" src="images/oven-light.svg">
+  <img alt="Oven card: off, ready, preheating, insert food, cooking, automatic recipe, finished, microwave, microwave running, program picker and compact view" src="images/oven-light.svg">
 </picture>
 
 ### Induction hob
