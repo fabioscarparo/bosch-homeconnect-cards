@@ -26,10 +26,11 @@ There is one card for each type of appliance:
 - **Dryer** - program, drying level, wrinkle guard and options, remaining
   time and phase, condensate and lint filter reminders
 - **Dishwasher** - program and options, delayed start, salt and rinse aid
-- **Oven** - heating mode, temperature, duration, automatic recipes and
-  cooking hints such as "time to turn the food", microwave included
+- **Oven** - heating mode, temperature, duration, automatic recipes,
+  kitchen timer and cooking hints such as "time to turn the food",
+  microwave included
 - **Induction hob** - a live map of the cooking zones with power level,
-  timer and residual heat, flex zones included
+  timer and residual heat, flex zones included, and the kitchen timer
 - **Hood** - fan speed, delayed shut-off and interval, light and
   brightness, grease filter
 - **Coffee machine** - beverage, strength, quantity, milk and aroma,
@@ -225,11 +226,18 @@ level for cleaning, duration and delayed start for heating modes.
 Ovens with a microwave list the microwave power levels in their own
 group. With one of them the dial counts time instead of temperature: the
 duration before the start, in steps of 10 seconds up to a minute, 30
-seconds up to five and then minutes, and the time left while it runs.
+seconds up to five and then minutes, and the time left while it runs. A
+microwave doesn't count that time down, so the card works it out from the
+progress.
+
+The kitchen timer has its own row: set it with minus and plus, in steps of
+a minute up to 10, five minutes up to an hour and then a quarter of an
+hour, and start it with the play button. While it runs it counts down to
+the second and the cross cancels it. When it ends, the card says so.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/oven-dark.svg">
-  <img alt="Oven card: off, ready, preheating, insert food, cooking, automatic recipe, finished, microwave, microwave running, program picker and compact view" src="images/oven-light.svg">
+  <img alt="Oven card: off, ready, preheating, insert food, cooking, automatic recipe, finished, microwave, microwave running, kitchen timer, program picker and compact view" src="images/oven-light.svg">
 </picture>
 
 ### Induction hob
@@ -239,11 +247,11 @@ heat at a glance, and the **flex zone** drawn as one surface when it is in
 use. 80 and 90 cm hobs with a large zone in the middle, such as the Bosch
 PXV875DV1E and the Neff T69YYV4C0, get their own map. Select a zone to see its details. Zones are
 switched on and adjusted at the hob itself: no version of Home Connect
-Local can control them.
+Local can control them. The kitchen timer works as on the oven card.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hob-dark.svg">
-  <img alt="Induction hob card: off, residual heat, cooking, flex zone, zone details, an 80 cm hob cooking and with its flex zone, and a 90 cm hob with both flex zones" src="images/hob-light.svg">
+  <img alt="Induction hob card: off, residual heat, cooking, flex zone with the kitchen timer, zone details, an 80 cm hob cooking and with its flex zone, and a 90 cm hob with both flex zones" src="images/hob-light.svg">
 </picture>
 
 ### Hood
@@ -303,6 +311,7 @@ care of all of it, also after migrating from one to the other.
 | Consumption by month | No | From 2.0.0b1 |
 | Oven light | No | Yes |
 | Oven hints and weight | No | From 2.0.0b1 |
+| Kitchen timer on ovens and hobs | Yes | Yes |
 | Hob zone control | No | No |
 | Hood speeds, programs, light and grease filter | Yes | Yes |
 | Hood Boost | Switch | Preset of the fan |
@@ -406,6 +415,7 @@ easy to follow in the logbook and in automations:
 |---|---|
 | Program, levels, washer temperature and spin speed, drying level and wrinkle guard | `select.select_option` |
 | Oven temperature, duration, weight | `number.set_value`, sent after a short pause so repeated taps add up |
+| Kitchen timer | `number.set_value` when you press start, 0 to cancel |
 | Delayed start | `select.select_option` or `number.set_value` on the vemboy200 fork. With chris-mc1, `number.set_value` and then `homeconnect_ws.start_program` to start |
 | Options, power, oven light | `switch.toggle`, or `light.toggle` when the light is a light entity |
 | Start, pause, resume, stop | `button.press` |

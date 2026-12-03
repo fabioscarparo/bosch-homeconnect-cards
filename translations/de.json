@@ -127,6 +127,7 @@
       "hob_time_limit": "Eine Kochzone wurde nach der maximalen Betriebszeit ausgeschaltet",
       "hob_voltage": "Problem mit der Versorgungsspannung",
       "finished": "Programm beendet",
+      "timer_done": "Kurzzeitwecker abgelaufen",
       "salt": "Salz nachfüllen",
       "rinse_aid": "Klarspüler nachfüllen",
       "reload": "Wäsche nachlegen möglich: pausiere und öffne die Tür",
@@ -186,6 +187,9 @@
     "favorite": "Favorit {n}",
     "microwave_power": "Mikrowelle {w} W",
     "microwave_max": "Mikrowelle max",
+    "kitchen_timer": "Kurzzeitwecker",
+    "kitchen_timer_start": "Kurzzeitwecker starten",
+    "kitchen_timer_cancel": "Kurzzeitwecker abbrechen",
     "phase": {
       "None": "",
       "PreRinse": "Vorspülen",

@@ -127,6 +127,7 @@
       "hob_time_limit": "A zone switched off after its maximum time",
       "hob_voltage": "Problem with the supply voltage",
       "finished": "Program finished",
+      "timer_done": "Kitchen timer finished",
       "salt": "Refill the salt",
       "rinse_aid": "Refill the rinse aid",
       "reload": "You can add laundry: pause and open the door",
@@ -186,6 +187,9 @@
     "favorite": "Favorite {n}",
     "microwave_power": "Microwave {w} W",
     "microwave_max": "Microwave max",
+    "kitchen_timer": "Kitchen timer",
+    "kitchen_timer_start": "Start the kitchen timer",
+    "kitchen_timer_cancel": "Cancel the kitchen timer",
     "phase": {
       "None": "",
       "PreRinse": "Pre-rinse",

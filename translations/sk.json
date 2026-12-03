@@ -127,6 +127,7 @@
       "hob_time_limit": "Varná zóna sa vypla po maximálnom čase",
       "hob_voltage": "Problém s napájacím napätím",
       "finished": "Program dokončený",
+      "timer_done": "Minútka uplynula",
       "salt": "Doplňte soľ",
       "rinse_aid": "Doplňte leštidlo",
       "reload": "Môžete pridať bielizeň: pozastavte program a otvorte dvierka",
@@ -186,6 +187,9 @@
     "favorite": "Obľúbené {n}",
     "microwave_power": "Mikrovlny {w} W",
     "microwave_max": "Mikrovlny max",
+    "kitchen_timer": "Minútka",
+    "kitchen_timer_start": "Spustiť minútku",
+    "kitchen_timer_cancel": "Zrušiť minútku",
     "phase": {
       "None": "",
       "PreRinse": "Predoplach",

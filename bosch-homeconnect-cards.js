@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.9.0";
+const VERSION = "0.10.0";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -186,6 +186,7 @@ const STRINGS = {
       hob_time_limit: "Una zona si è spenta dopo il tempo massimo",
       hob_voltage: "Problema con la tensione di alimentazione",
       finished: "Programma terminato",
+      timer_done: "Contaminuti scaduto",
       salt: "Ricarica il sale",
       rinse_aid: "Ricarica il brillantante",
       reload: "Puoi aggiungere capi: metti in pausa e apri la porta",
@@ -241,6 +242,9 @@ const STRINGS = {
     favorite: "Preferito {n}",
     microwave_power: "Microonde {w} W",
     microwave_max: "Microonde max",
+    kitchen_timer: "Contaminuti",
+    kitchen_timer_start: "Avvia il contaminuti",
+    kitchen_timer_cancel: "Annulla il contaminuti",
     phase: {
       None: "",
       PreRinse: "Prelavaggio",
@@ -479,6 +483,7 @@ const STRINGS = {
       hob_time_limit: "A zone switched off after its maximum time",
       hob_voltage: "Problem with the supply voltage",
       finished: "Program finished",
+      timer_done: "Kitchen timer finished",
       salt: "Refill the salt",
       rinse_aid: "Refill the rinse aid",
       reload: "You can add laundry: pause and open the door",
@@ -534,6 +539,9 @@ const STRINGS = {
     favorite: "Favorite {n}",
     microwave_power: "Microwave {w} W",
     microwave_max: "Microwave max",
+    kitchen_timer: "Kitchen timer",
+    kitchen_timer_start: "Start the kitchen timer",
+    kitchen_timer_cancel: "Cancel the kitchen timer",
     phase: {
       None: "",
       PreRinse: "Pre-rinse",
@@ -772,6 +780,7 @@ const STRINGS = {
       hob_time_limit: "Eine Kochzone wurde nach der maximalen Betriebszeit ausgeschaltet",
       hob_voltage: "Problem mit der Versorgungsspannung",
       finished: "Programm beendet",
+      timer_done: "Kurzzeitwecker abgelaufen",
       salt: "Salz nachfüllen",
       rinse_aid: "Klarspüler nachfüllen",
       reload: "Wäsche nachlegen möglich: pausiere und öffne die Tür",
@@ -827,6 +836,9 @@ const STRINGS = {
     favorite: "Favorit {n}",
     microwave_power: "Mikrowelle {w} W",
     microwave_max: "Mikrowelle max",
+    kitchen_timer: "Kurzzeitwecker",
+    kitchen_timer_start: "Kurzzeitwecker starten",
+    kitchen_timer_cancel: "Kurzzeitwecker abbrechen",
     phase: {
       None: "",
       PreRinse: "Vorspülen",
@@ -1065,6 +1077,7 @@ const STRINGS = {
       hob_time_limit: "Varná zóna sa vypla po maximálnom čase",
       hob_voltage: "Problém s napájacím napätím",
       finished: "Program dokončený",
+      timer_done: "Minútka uplynula",
       salt: "Doplňte soľ",
       rinse_aid: "Doplňte leštidlo",
       reload: "Môžete pridať bielizeň: pozastavte program a otvorte dvierka",
@@ -1120,6 +1133,9 @@ const STRINGS = {
     favorite: "Obľúbené {n}",
     microwave_power: "Mikrovlny {w} W",
     microwave_max: "Mikrovlny max",
+    kitchen_timer: "Minútka",
+    kitchen_timer_start: "Spustiť minútku",
+    kitchen_timer_cancel: "Zrušiť minútku",
     phase: {
       None: "",
       PreRinse: "Predoplach",
@@ -1358,6 +1374,7 @@ const STRINGS = {
       hob_time_limit: "Een kookzone is uitgeschakeld na de maximale tijd",
       hob_voltage: "Probleem met de netspanning",
       finished: "Programma voltooid",
+      timer_done: "Kookwekker afgelopen",
       salt: "Vul het zout bij",
       rinse_aid: "Vul het glansspoelmiddel bij",
       reload: "Je kunt wasgoed toevoegen: pauzeer het programma en open de deur",
@@ -1413,6 +1430,9 @@ const STRINGS = {
     favorite: "Favoriet {n}",
     microwave_power: "Magnetron {w} W",
     microwave_max: "Magnetron max",
+    kitchen_timer: "Kookwekker",
+    kitchen_timer_start: "Kookwekker starten",
+    kitchen_timer_cancel: "Kookwekker annuleren",
     phase: {
       None: "",
       PreRinse: "Voorspoelen",
@@ -2570,6 +2590,26 @@ function microwaveStep(sec, direction) {
   return s < 60 ? 10 : s < 300 ? 30 : 60;
 }
 
+// The kitchen timer to the second, as the appliance shows it: 4:59 min, 1:15:00 h
+function timerClock(sec) {
+  const s = Math.max(0, Math.round(sec));
+  if (s < 3600) return clockDuration(s);
+  const pad = (n) => String(n).padStart(2, "0");
+  return { value: `${Math.floor(s / 3600)}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`, unit: "h" };
+}
+
+// Kitchen timer steps: a minute up to 10, five minutes up to an hour, then a quarter of an hour
+function timerStep(sec, direction) {
+  const s = direction > 0 ? sec : sec - 1;
+  return s < 600 ? 60 : s < 3600 ? 300 : 900;
+}
+
+// Seconds since a time in milliseconds or a state's timestamp, 0 if unknown
+function secondsSince(time) {
+  const t = typeof time === "number" ? time : Date.parse(time);
+  return Number.isFinite(t) ? Math.max(0, (Date.now() - t) / 1000) : 0;
+}
+
 const normalize = (text) =>
   String(text).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
@@ -2936,7 +2976,8 @@ const STYLES = `
   .stepper button:hover:not(:disabled) { background: var(--control); }
   .stepper button:disabled { opacity: 0.35; }
   .stepper .num { flex: 1; text-align: center; font-size: var(--ha-font-size-m, 14px); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .stepper.pending .num { color: var(--accent); }
+  .stepper.pending .num, .stepper.live .num { color: var(--accent); }
+  .row .ctrl.square { flex: none; width: 42px; padding: 0; }
   .segmented { flex: none; display: flex; height: 42px; min-width: 164px; border-radius: var(--radius); background: var(--control); overflow: hidden; }
   .segmented button { flex: 1 1 auto; min-width: 40px; padding: 0 10px; white-space: nowrap; font-size: var(--ha-font-size-m, 14px); font-weight: 500; border-radius: var(--radius); transition: background-color 180ms, color 180ms; }
   .segmented button.sel { background: var(--accent); color: var(--on-accent); }
@@ -3157,6 +3198,9 @@ const STYLES = `
   @container (max-width: 300px) {
     .options { grid-template-columns: 1fr; }
     .stepper, .segmented { width: 140px; min-width: 140px; }
+    .row.timer .row-label { flex: none; }
+    .row.timer .row-label span, .row.timer .unit { display: none; }
+    .row.timer .stepper { flex: 1 1 auto; width: auto; min-width: 0; max-width: 164px; margin-inline-start: auto; }
   }
 `;
 
@@ -3453,12 +3497,33 @@ class HomeConnectCard extends HTMLElement {
     const entities = this._entities();
     this._found = entities.found;
     this._zoneEntities = entities.zones;
+    // Set while the card shows something that counts down by itself
+    this._ticking = false;
     const html = this._template();
     if (html !== this._lastHtml) {
       morph(this._cardEl, html);
       this._lastHtml = html;
     }
     if (this._sheet) this._renderSheet();
+    this._syncTick();
+  }
+
+  // A countdown moves every second, also when no state changes
+  _syncTick() {
+    const wanted = this._ticking && this.isConnected;
+    if (wanted && !this._tick) this._tick = setInterval(() => this._render(), 1000);
+    else if (!wanted && this._tick) {
+      clearInterval(this._tick);
+      this._tick = null;
+    }
+  }
+
+  connectedCallback() {
+    this._syncTick();
+  }
+
+  disconnectedCallback() {
+    this._syncTick();
   }
 
   _template() {
@@ -3685,6 +3750,60 @@ class HomeConnectCard extends HTMLElement {
           <button data-action="${action}" data-key="${esc(key)}" data-delta="${step}" ${plus ? "disabled" : ""} aria-label="+">
             <ha-icon icon="mdi:plus"></ha-icon></button>
         </div>
+      </div>`;
+  }
+
+  // The kitchen timer of ovens and hobs, a number of seconds the appliance counts down. The
+  // versions of the integration name it after the oven cavity or after the common setting.
+  _kitchenTimer() {
+    const key = ["number_setting_alarm_clock_groupe", "number_setting_alarm_clock"].find((k) => this.ok(k));
+    if (!key) return null;
+    const stateObj = this.st(key);
+    const factor = UNIT_SECONDS[stateObj.attributes.unit_of_measurement] ?? 1;
+    const pending = this._pendingVal(stateObj.entity_id);
+    const seconds = (pending ?? Number(stateObj.state)) * factor;
+    // Counted on from when the card sent the value, or from when the appliance last reported it
+    const since = pending !== undefined ? this._pending[stateObj.entity_id].time : stateObj.last_updated;
+    return {
+      key,
+      id: stateObj.entity_id,
+      factor,
+      running: seconds > 0,
+      left: seconds > 0 ? Math.max(0, Math.ceil(seconds - secondsSince(since))) : 0,
+      // chris-mc1 sets no limit: the appliances stop at 24 hours
+      max: Math.min(Number(stateObj.attributes.max) || 86400, 86400),
+      locked: this.locked(key),
+    };
+  }
+
+  // Set and started from the card, then counted down to the second. With `idle: false` the
+  // row is there only while the timer runs.
+  _kitchenTimerRow(d, { idle = true } = {}) {
+    const timer = this._kitchenTimer();
+    if (!timer || (!idle && !timer.running)) return "";
+    const off = d.remoteControlOff || timer.locked;
+    const draft = clamp(this._timerDraft ?? 0, 0, timer.max);
+    if (timer.running) this._ticking = true;
+    const time = timerClock(timer.running ? timer.left : draft);
+    // Narrow cards drop the label and the unit
+    const text =
+      timer.running || draft > 0 ? `${esc(time.value)}<span class="unit"> ${esc(time.unit)}</span>` : esc(this._t("none"));
+    const stepButton = (delta, icon, disabled) =>
+      `<button data-action="timer-step" data-delta="${delta}" ${disabled ? "disabled" : ""} aria-label="${delta > 0 ? "+" : "-"}">
+            <ha-icon icon="${icon}"></ha-icon></button>`;
+    const [action, icon, label, tonal, disabled] = timer.running
+      ? ["timer-cancel", "mdi:close", "kitchen_timer_cancel", false, off]
+      : ["timer-start", "mdi:play", "kitchen_timer_start", true, off || draft <= 0];
+    return `
+      <div class="row timer">
+        <div class="row-label"><ha-icon icon="mdi:timer-sand"></ha-icon><span>${esc(this._t("kitchen_timer"))}</span></div>
+        <div class="stepper ${timer.running ? "live" : ""}">
+          ${timer.running ? "" : stepButton(-timerStep(draft, -1), "mdi:minus", off || draft <= 0)}
+          <span class="num">${text}</span>
+          ${timer.running ? "" : stepButton(timerStep(draft, 1), "mdi:plus", off || draft >= timer.max)}
+        </div>
+        <button class="ctrl square ${tonal ? "tonal" : ""}" data-action="${action}" ${disabled ? "disabled" : ""}
+          title="${esc(this._t(label))}" aria-label="${esc(this._t(label))}"><ha-icon icon="${icon}"></ha-icon></button>
       </div>`;
   }
 
@@ -4160,6 +4279,26 @@ class HomeConnectCard extends HTMLElement {
         if (delay?.kind !== "select") break;
         const index = clamp(delay.options.indexOf(delay.option) + Number(el.dataset.delta), 0, delay.options.length - 1);
         this._select(delay.key, delay.options[index]);
+        break;
+      }
+      case "timer-step": {
+        // Only on the card until Start: the appliance starts the timer as soon as it gets a value
+        const timer = this._kitchenTimer();
+        if (!timer) break;
+        const delta = Number(el.dataset.delta);
+        const size = Math.abs(delta);
+        this._timerDraft = clamp(Math.round(((this._timerDraft ?? 0) + delta) / size) * size, 0, timer.max);
+        this._render();
+        break;
+      }
+      case "timer-start":
+      case "timer-cancel": {
+        const timer = this._kitchenTimer();
+        if (!timer) break;
+        const value = action === "timer-start" ? (this._timerDraft ?? 0) / timer.factor : 0;
+        this._pending[timer.id] = { value, number: true, time: Date.now() };
+        this._render();
+        this._call("number", "set_value", { entity_id: timer.id, value });
         break;
       }
       case "open-programs":
@@ -4869,12 +5008,36 @@ class OvenCard extends HomeConnectCard {
     };
   }
 
+  // What the program has left and has done. A microwave doesn't count them: it leaves the time
+  // left at the duration and the elapsed time at 0 and only moves the progress, so the card
+  // works them out from the progress.
+  _times(d) {
+    const progressObj = this.st("sensor_program_progress");
+    const progress = this.numVal("sensor_program_progress");
+    let remaining = toSeconds(this.st("sensor_remaining_program_time"));
+    let elapsed = toSeconds(this.st("sensor_elapsed_program_time"));
+    const duration = toSeconds(this.st("number_duration"));
+    const counted =
+      d.running && progress > 0 && remaining > 0 && duration > 0 && !Math.round(elapsed ?? 0) && Math.round(remaining) === Math.round(duration);
+    if (counted) {
+      remaining = duration * (1 - Math.min(100, progress) / 100);
+      if (d.op === "Run") {
+        // On from the last step of the progress, but not past the next one
+        const next = duration * (1 - Math.min(100, progress + 1) / 100);
+        remaining = Math.max(next, remaining - secondsSince(progressObj.last_updated));
+        this._ticking = true;
+      }
+      elapsed = duration - remaining;
+    }
+    return { remaining, elapsed, progress };
+  }
+
   _hero(d) {
     const group = this._programGroup(d);
     if (group === "microwave") return this._microwaveHero(d);
     const current = this.numVal("sensor_oven_current_temperature");
     const setpoint = this._setpoint();
-    const remaining = toSeconds(this.st("sensor_remaining_program_time"));
+    const { remaining } = this._times(d);
     const editable = setpoint && !["cleaning", "dish_automatic"].includes(group);
 
     let sub = "";
@@ -4910,14 +5073,13 @@ class OvenCard extends HomeConnectCard {
           <button class="round-btn" data-action="step" data-key="number_oven_setpoint_temperature" data-delta="5" ${plus ? "disabled" : ""} aria-label="+5">
             <ha-icon icon="mdi:plus"></ha-icon></button>`,
       }).replace('class="big"', `class="big ${setpoint.pending ? "pending" : ""}"`)}
-      ${d.running ? this._stats() : ""}`;
+      ${d.running ? this._stats(d) : ""}`;
   }
 
   // With the microwave the time is what counts: the duration before the start, then what is left
   _microwaveHero(d) {
     if (d.running) {
-      const remaining = toSeconds(this.st("sensor_remaining_program_time"));
-      const progress = this.numVal("sensor_program_progress");
+      const { remaining, progress } = this._times(d);
       const time = clockDuration(remaining);
       let sub = "";
       if (d.op === "DelayedStart") sub = `${this._t("starts_in")} ${durationText(toSeconds(this.st("sensor_start_in")))}`;
@@ -4955,9 +5117,8 @@ class OvenCard extends HomeConnectCard {
     }).replace('class="big"', `class="big ${pending !== undefined ? "pending" : ""}"`);
   }
 
-  _stats() {
-    const elapsed = toSeconds(this.st("sensor_elapsed_program_time"));
-    const remaining = toSeconds(this.st("sensor_remaining_program_time"));
+  _stats(d) {
+    const { elapsed, remaining } = this._times(d);
     const cells = [
       [this._t("elapsed"), elapsed != null ? durationText(elapsed) : "-"],
       [this._t("remaining"), remaining ? durationText(remaining) : "-"],
@@ -4970,8 +5131,7 @@ class OvenCard extends HomeConnectCard {
 
   _compactHero(d) {
     if (this._programGroup(d) === "microwave") {
-      const remaining = toSeconds(this.st("sensor_remaining_program_time"));
-      const progress = this.numVal("sensor_program_progress");
+      const { remaining, progress } = this._times(d);
       const duration = this.st("number_duration");
       const pending = duration ? this._pendingVal(duration.entity_id) : undefined;
       const time = clockDuration(d.running ? remaining : (pending ?? toSeconds(duration)));
@@ -4985,8 +5145,7 @@ class OvenCard extends HomeConnectCard {
     }
     const current = this.numVal("sensor_oven_current_temperature");
     const setpoint = this._setpoint();
-    const remaining = toSeconds(this.st("sensor_remaining_program_time"));
-    const progress = this.numVal("sensor_program_progress");
+    const { remaining, progress } = this._times(d);
     const temps = [current != null ? `${this._num(current, 0)} °C` : null, setpoint ? `${this._num(setpoint.value, 0)} °C` : null]
       .filter(Boolean)
       .join(" → ");
@@ -5066,8 +5225,13 @@ class OvenCard extends HomeConnectCard {
       }
       parts.push(this._delayControl(900));
     }
-    parts.push(this._options(d), this._hints(d), this._actions(d));
+    parts.push(this._kitchenTimerRow(d), this._options(d), this._hints(d), this._actions(d));
     return parts.join("");
+  }
+
+  // A kitchen timer still running when the oven is off
+  _offBody(d) {
+    return (d.offline ? "" : this._kitchenTimerRow(d, { idle: false })) + super._offBody(d);
   }
 
   _alerts(d) {
@@ -5088,6 +5252,8 @@ class OvenCard extends HomeConnectCard {
     add("binary_sensor_oven_program_finished", "success", "mdi:check-circle-outline", this._t("alert.finished"));
     add("binary_sensor_oven_program_aborted", "warning", "mdi:cancel", this._t("alert.aborted"));
     add("binary_sensor_program_aborted", "warning", "mdi:cancel", this._t("alert.aborted"));
+    add("binary_sensor_oven_alarm_clock_elapsed", "success", "mdi:timer-sand-complete", this._t("alert.timer_done"));
+    add("binary_sensor_alarm_clock_elapsed", "success", "mdi:timer-sand-complete", this._t("alert.timer_done"));
     if (this.val("sensor_confirm_action_at_appliance") === "confirm_action_at_appliance") {
       alerts.push(this._alert("info", "mdi:gesture-tap-button", this._t("alert.confirm")));
     }
@@ -5253,12 +5419,15 @@ class HobCard extends HomeConnectCard {
 
   _offBody(d) {
     if (d.offline) return super._offBody(d);
-    // The same Turn on button as the other cards, below the map
-    return this._hobMap() + super._offBody(d);
+    // The same Turn on button as the other cards, below the map, after a kitchen timer still running
+    return this._hobMap() + this._kitchenTimerRow(d, { idle: false }) + super._offBody(d);
   }
 
   _body(d) {
-    return [this._hobMap(), `<div class="controls">${this._options(d, ["switch_child_lock"])}${this._hints(d, { start: false })}</div>`].join("");
+    return [
+      this._hobMap(),
+      `<div class="controls">${this._kitchenTimerRow(d)}${this._options(d, ["switch_child_lock"])}${this._hints(d, { start: false })}</div>`,
+    ].join("");
   }
 
   _alerts(d) {
@@ -5275,6 +5444,9 @@ class HobCard extends HomeConnectCard {
     ];
     for (const [key, type, icon, text] of problems) {
       if (this.on(key)) alerts.push(this._alert(type, icon, this._t(text)));
+    }
+    if (this.on("binary_sensor_alarm_clock_elapsed")) {
+      alerts.push(this._alert("success", "mdi:timer-sand-complete", this._t("alert.timer_done")));
     }
     if (d.op === "Error") alerts.push(this._alert("error", "mdi:alert-circle-outline", this._t("alert.error")));
     return alerts.join("");

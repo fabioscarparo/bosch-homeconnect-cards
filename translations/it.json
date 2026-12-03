@@ -127,6 +127,7 @@
       "hob_time_limit": "Una zona si è spenta dopo il tempo massimo",
       "hob_voltage": "Problema con la tensione di alimentazione",
       "finished": "Programma terminato",
+      "timer_done": "Contaminuti scaduto",
       "salt": "Ricarica il sale",
       "rinse_aid": "Ricarica il brillantante",
       "reload": "Puoi aggiungere capi: metti in pausa e apri la porta",
@@ -186,6 +187,9 @@
     "favorite": "Preferito {n}",
     "microwave_power": "Microonde {w} W",
     "microwave_max": "Microonde max",
+    "kitchen_timer": "Contaminuti",
+    "kitchen_timer_start": "Avvia il contaminuti",
+    "kitchen_timer_cancel": "Annulla il contaminuti",
     "phase": {
       "None": "",
       "PreRinse": "Prelavaggio",

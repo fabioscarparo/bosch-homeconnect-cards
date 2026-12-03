@@ -127,6 +127,7 @@
       "hob_time_limit": "Een kookzone is uitgeschakeld na de maximale tijd",
       "hob_voltage": "Probleem met de netspanning",
       "finished": "Programma voltooid",
+      "timer_done": "Kookwekker afgelopen",
       "salt": "Vul het zout bij",
       "rinse_aid": "Vul het glansspoelmiddel bij",
       "reload": "Je kunt wasgoed toevoegen: pauzeer het programma en open de deur",
@@ -186,6 +187,9 @@
     "favorite": "Favoriet {n}",
     "microwave_power": "Magnetron {w} W",
     "microwave_max": "Magnetron max",
+    "kitchen_timer": "Kookwekker",
+    "kitchen_timer_start": "Kookwekker starten",
+    "kitchen_timer_cancel": "Kookwekker annuleren",
     "phase": {
       "None": "",
       "PreRinse": "Voorspoelen",
