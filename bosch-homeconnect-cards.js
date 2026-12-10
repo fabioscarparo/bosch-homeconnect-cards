@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.10.1";
+const VERSION = "0.10.2";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -1618,23 +1618,22 @@ const PROGRAM_LABELS = {
     auto2: "Auto 45-65°",
     auto3: "Auto 65-75°",
     eco50: "Eco 50°",
-    glas40: "Delicato 40°",
+    glas40: "Bicchieri 40°",
     intensiv70: "Intensivo 70°",
-    intensivpower: "Intensive Power",
-    kurz60: "Breve 60°",
-    machinecare: "Cura macchina",
+    intensivpower: "Intensivo Plus 70°",
+    kurz60: "Express 60°",
+    machinecare: "Manutenzione",
     mixedload: "Carico misto",
-    nightwash: "Notte",
-    prerinse: "Prerisciacquo",
-    quick45: "Veloce 45°",
-    quick65: "Veloce 65°",
-    quickd: "Quick D",
+    nightwash: "Silenzioso 50°",
+    prerinse: "Prelavaggio",
+    quick45: "Rapido 45°",
+    quick65: "Rapido 65°",
+    quickd: "Lavaggio e asciugatura rapidi",
     super60: "Super 60°",
     // Neff calls some of them otherwise
     "neff:glas40": "Glass 40°",
     "neff:intensivpower": "Chef 70°",
     "neff:kurz60": "Classic 60°",
-    "neff:quickd": "Lavaggio e asciugatura rapidi",
     // Oven, heating modes
     "2dhotair": "Aria calda 2D",
     "3dhotair": "Aria calda 3D",
