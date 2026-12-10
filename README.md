@@ -390,7 +390,8 @@ file per language:
 
 Keep the words in braces, such as `{t}` or `{n}`: the card fills them in.
 For programs and options, use the names the Home Connect app shows in your
-language. Then send the file with the
+language. If your brand names a program its own way, add it with the brand
+before the key, such as `neff:intensivpower`. Then send the file with the
 [Translation form](https://github.com/fabioscarparo/bosch-homeconnect-cards/issues/new?template=translation.yml),
 or open a pull request.
 

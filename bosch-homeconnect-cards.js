@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.10.0";
+const VERSION = "0.10.1";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -1630,6 +1630,11 @@ const PROGRAM_LABELS = {
     quick65: "Veloce 65°",
     quickd: "Quick D",
     super60: "Super 60°",
+    // Neff calls some of them otherwise
+    "neff:glas40": "Glass 40°",
+    "neff:intensivpower": "Chef 70°",
+    "neff:kurz60": "Classic 60°",
+    "neff:quickd": "Lavaggio e asciugatura rapidi",
     // Oven, heating modes
     "2dhotair": "Aria calda 2D",
     "3dhotair": "Aria calda 3D",
@@ -3344,9 +3349,15 @@ class HomeConnectCard extends HTMLElement {
       if (info.id === "max") return this._t("microwave_max");
     }
     const labels = PROGRAM_LABELS[this._lang];
+    // A brand can name a program its own way (neff:intensivpower)
+    const brand = this._hass.devices?.[this._config.device_id]?.manufacturer?.toLowerCase();
     // A dryer program can have another name than the washer one with the same id (dryer:mix)
     const appliance = key.match(/^laundrycare_(dryer)_program_/)?.[1];
-    const own = (appliance && labels[`${appliance}:${info.id}`]) || labels[`${info.group}:${info.id}`] || labels[info.id];
+    const own =
+      (brand && labels[`${brand}:${info.id}`]) ||
+      (appliance && labels[`${appliance}:${info.id}`]) ||
+      labels[`${info.group}:${info.id}`] ||
+      labels[info.id];
     if (own) return own;
     // Newer versions of the integration translate many more programs
     const stateObj = this.st("select_program") || this.st("sensor_active_program");
