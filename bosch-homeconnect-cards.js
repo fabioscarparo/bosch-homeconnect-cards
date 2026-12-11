@@ -2438,6 +2438,10 @@ const OPTION_EXCLUDE = new Set([
   "switch_drum_light",
 ]);
 
+// Home Connect Direct categorizes these dishwasher program options as config entities,
+// but they are still runtime controls and belong in the option button row.
+const OPTION_CONFIG_ALLOW = new Set(["switch_extra_dry_option", "switch_zeolite_dry"]);
+
 const HOB_ZONES = [
   { id: "200", name: "RearLeft" },
   { id: "100", name: "FrontLeft" },
@@ -3702,7 +3706,10 @@ class HomeConnectCard extends HTMLElement {
 
   _optionKeys() {
     return Object.entries(this._found)
-      .filter(([key, candidates]) => key.startsWith("switch_") && !candidates[0].category && !OPTION_EXCLUDE.has(key))
+      .filter(
+        ([key, candidates]) =>
+          key.startsWith("switch_") && (!candidates[0].category || OPTION_CONFIG_ALLOW.has(key)) && !OPTION_EXCLUDE.has(key),
+      )
       .map(([key]) => key);
   }
 
