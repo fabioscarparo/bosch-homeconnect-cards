@@ -305,7 +305,8 @@
       "device_id": "Spotrebič",
       "name": "Názov",
       "color": "Farba",
-      "hide_hero": "Kompaktné zobrazenie"
+      "hide_hero": "Kompaktné zobrazenie",
+      "hide_settings": "Skryť nastavenia spotrebiča"
     },
     "card": {
       "washer": "Práčka",

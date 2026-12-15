@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.10.2";
+const VERSION = "0.11.0";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -362,6 +362,7 @@ const STRINGS = {
       name: "Nome",
       color: "Colore",
       hide_hero: "Vista compatta",
+      hide_settings: "Nascondi le impostazioni del dispositivo",
     },
     card: {
       washer: "Lavatrice",
@@ -659,6 +660,7 @@ const STRINGS = {
       name: "Name",
       color: "Color",
       hide_hero: "Compact view",
+      hide_settings: "Hide the device settings",
     },
     card: {
       washer: "Washer",
@@ -956,6 +958,7 @@ const STRINGS = {
       name: "Name",
       color: "Farbe",
       hide_hero: "Kompakte Ansicht",
+      hide_settings: "Geräteeinstellungen ausblenden",
     },
     card: {
       washer: "Waschmaschine",
@@ -1253,6 +1256,7 @@ const STRINGS = {
       name: "Názov",
       color: "Farba",
       hide_hero: "Kompaktné zobrazenie",
+      hide_settings: "Skryť nastavenia spotrebiča",
     },
     card: {
       washer: "Práčka",
@@ -1550,6 +1554,7 @@ const STRINGS = {
       name: "Naam",
       color: "Kleur",
       hide_hero: "Compacte weergave",
+      hide_settings: "Apparaatinstellingen verbergen",
     },
     card: {
       washer: "Wasmachine",
@@ -3571,6 +3576,13 @@ class HomeConnectCard extends HTMLElement {
            title="${esc(this._t("power"))}" aria-label="${esc(this._t("power"))}" aria-pressed="${power.on}">
            <ha-icon icon="mdi:power"></ha-icon></button>`
       : "";
+    // The device page is in the settings, which only administrators can open
+    const settingsBtn =
+      this._config.hide_settings || this._hass.user?.is_admin === false
+        ? ""
+        : `<button class="icon-btn" data-action="device" title="${esc(this._t("settings"))}" aria-label="${esc(this._t("settings"))}">
+          <ha-icon icon="mdi:dots-vertical"></ha-icon>
+        </button>`;
     return `
       <div class="header">
         <div class="tile-icon" style="--tile-color:${color}" data-action="more-info" data-key="${infoKey}" role="button" tabindex="0">
@@ -3581,9 +3593,7 @@ class HomeConnectCard extends HTMLElement {
           <div class="secondary">${esc(this._statusText(d))}</div>
         </div>
         ${powerBtn}
-        <button class="icon-btn" data-action="device" title="${esc(this._t("settings"))}" aria-label="${esc(this._t("settings"))}">
-          <ha-icon icon="mdi:dots-vertical"></ha-icon>
-        </button>
+        ${settingsBtn}
       </div>`;
   }
 
@@ -6045,6 +6055,7 @@ class HomeConnectCardEditor extends HTMLElement {
           ...(["hob", "hood", "coffee"].includes(kind) ? [] : [{ name: "hide_hero", selector: { boolean: {} } }]),
         ],
       },
+      { name: "hide_settings", selector: { boolean: {} } },
     ];
     this._form.computeLabel = (schema) => STRINGS[lang].editor[schema.name] ?? schema.name;
   }

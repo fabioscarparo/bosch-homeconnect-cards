@@ -305,7 +305,8 @@
       "device_id": "Appliance",
       "name": "Name",
       "color": "Color",
-      "hide_hero": "Compact view"
+      "hide_hero": "Compact view",
+      "hide_settings": "Hide the device settings"
     },
     "card": {
       "washer": "Washer",

@@ -305,7 +305,8 @@
       "device_id": "Elettrodomestico",
       "name": "Nome",
       "color": "Colore",
-      "hide_hero": "Vista compatta"
+      "hide_hero": "Vista compatta",
+      "hide_settings": "Nascondi le impostazioni del dispositivo"
     },
     "card": {
       "washer": "Lavatrice",

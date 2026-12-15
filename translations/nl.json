@@ -305,7 +305,8 @@
       "device_id": "Apparaat",
       "name": "Naam",
       "color": "Kleur",
-      "hide_hero": "Compacte weergave"
+      "hide_hero": "Compacte weergave",
+      "hide_settings": "Apparaatinstellingen verbergen"
     },
     "card": {
       "washer": "Wasmachine",

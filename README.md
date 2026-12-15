@@ -116,6 +116,7 @@ name: Washer               # optional: defaults to the device name
 icon: mdi:washing-machine  # optional
 color: blue                # optional: a Home Assistant color name or any CSS color
 hide_hero: false           # optional: compact view, without the dial
+hide_settings: false       # optional: hide the device settings button
 ```
 
 | Card | Type | Default color |
@@ -131,6 +132,10 @@ hide_hero: false           # optional: compact view, without the dial
 The compact view (`hide_hero`) is not available on the hob card, where the
 map of the zones is the card itself, and on the hood and coffee machine
 cards, which have no dial.
+
+The ⋮ button opens the device page in the Home Assistant settings.
+`hide_settings` hides it, and it's always hidden for users who aren't
+administrators, since they can't open that page.
 
 ### Finding the `device_id`
 

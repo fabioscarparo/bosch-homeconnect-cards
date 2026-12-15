@@ -305,7 +305,8 @@
       "device_id": "Gerät",
       "name": "Name",
       "color": "Farbe",
-      "hide_hero": "Kompakte Ansicht"
+      "hide_hero": "Kompakte Ansicht",
+      "hide_settings": "Geräteeinstellungen ausblenden"
     },
     "card": {
       "washer": "Waschmaschine",
