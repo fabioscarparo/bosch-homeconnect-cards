@@ -2415,10 +2415,11 @@ const OPTION_META = {
   switch_laundry_hygiene: { icon: "mdi:shield-check-outline", it: "Igiene", en: "Hygiene", de: "Hygiene", sk: "Hygiena", nl: "Hygiëne" },
   switch_laundry_wrinkle_guard_boost: { icon: "mdi:hanger", it: "Antipiega boost", en: "Wrinkle guard boost", de: "Knitterschutz Boost", sk: "Zvýšená ochrana proti pokrčeniu", nl: "Extra kreukbescherming" },
   switch_hygiene_plus: { icon: "mdi:shimmer", it: "Hygiene Plus", en: "Hygiene Plus", de: "Hygiene Plus", sk: "Hygiena plus", nl: "Hygiëne Plus" },
+  switch_zeolite_dry: { icon: "mdi:glass-wine", it: "CrystalDry", en: "CrystalDry", de: "CrystalDry", sk: "CrystalDry", nl: "CrystalDry" },
   switch_vario_speed: { icon: "mdi:rabbit", it: "VarioSpeed", en: "VarioSpeed", de: "VarioSpeed", sk: "VarioSpeed", nl: "VarioSpeed" },
   switch_vario_speed_plus: { icon: "mdi:rabbit", it: "VarioSpeed Plus", en: "VarioSpeed Plus", de: "VarioSpeed Plus", sk: "VarioSpeed Plus", nl: "VarioSpeed Plus", live: true },
   switch_silence_on_demand: { icon: "mdi:volume-off", it: "Silenzio su richiesta", en: "Silence on demand", de: "Leise auf Knopfdruck", sk: "Tichý režim na požiadanie", nl: "Stil op verzoek", live: true },
-  switch_extra_dry: { icon: "mdi:weather-sunny", it: "Asciugatura extra", en: "Extra dry", de: "Extra Trocken", sk: "Extra suché", nl: "Extra droog" },
+  switch_extra_dry: { icon: "mdi:heat-wave", it: "Asciugatura extra", en: "Extra dry", de: "Extra Trocken", sk: "Extra suché", nl: "Extra droog" },
   switch_oven_fast_pre_heat: { icon: "mdi:fast-forward", it: "Preriscaldamento rapido", en: "Fast preheat", de: "Schnellaufheizen", sk: "Rýchle predhrievanie", nl: "Snel voorverwarmen" },
   switch_oven_steam_boost: { icon: "mdi:weather-fog", it: "Getto di vapore", en: "Steam boost", de: "Dampfstoß", sk: "Parný impulz", nl: "Extra stoom" },
   switch_oven_cavity_light: { icon: "mdi:lightbulb-outline", it: "Luce interna", en: "Oven light", de: "Backofenlicht", sk: "Osvetlenie rúry", nl: "Ovenverlichting", live: true },
@@ -2440,6 +2441,10 @@ const OPTION_EXCLUDE = new Set([
   "switch_door_light_ring",
   "switch_drum_light",
 ]);
+
+// Both integrations categorize these dishwasher program options as config entities,
+// but they are still runtime controls and belong in the option button row.
+const OPTION_CONFIG_ALLOW = new Set(["switch_extra_dry", "switch_zeolite_dry"]);
 
 const HOB_ZONES = [
   { id: "200", name: "RearLeft" },
@@ -3710,7 +3715,12 @@ class HomeConnectCard extends HTMLElement {
 
   _optionKeys() {
     return Object.entries(this._found)
-      .filter(([key, candidates]) => key.startsWith("switch_") && !candidates[0].category && !OPTION_EXCLUDE.has(key))
+      .filter(
+        ([key, candidates]) =>
+          key.startsWith("switch_") && (!candidates[0].category || OPTION_CONFIG_ALLOW.has(key)) && !OPTION_EXCLUDE.has(key),
+      )
+      // Extra dry is a setting: show it only on dishwashers without the Extra dry option
+      .filter(([key]) => key !== "switch_extra_dry" || !this._found.switch_extra_dry_option)
       .map(([key]) => key);
   }
 
