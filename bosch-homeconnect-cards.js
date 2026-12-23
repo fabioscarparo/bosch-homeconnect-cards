@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.11.1";
+const VERSION = "0.11.2";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -3839,6 +3839,18 @@ const STYLES = `
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  /* The arc closes in at the top: a long phase takes two lines instead of touching it */
+  .dial-label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    max-width: min(100%, max(76%, 134px));
+    padding: 2px 0;
+    line-height: 16px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .dial-label:empty { padding: 0; }
   .big {
     display: flex;
     align-items: flex-start;
