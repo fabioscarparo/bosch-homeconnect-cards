@@ -306,7 +306,8 @@
       "name": "Nome",
       "color": "Colore",
       "hide_hero": "Vista compatta",
-      "hide_settings": "Nascondi le impostazioni del dispositivo"
+      "hide_settings": "Nascondi le impostazioni del dispositivo",
+      "show_when_off": "Mostra i controlli anche da spento"
     },
     "card": {
       "washer": "Lavatrice",

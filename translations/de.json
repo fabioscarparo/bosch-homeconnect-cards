@@ -306,7 +306,8 @@
       "name": "Name",
       "color": "Farbe",
       "hide_hero": "Kompakte Ansicht",
-      "hide_settings": "Geräteeinstellungen ausblenden"
+      "hide_settings": "Geräteeinstellungen ausblenden",
+      "show_when_off": "Bedienelemente auch im ausgeschalteten Zustand anzeigen"
     },
     "card": {
       "washer": "Waschmaschine",

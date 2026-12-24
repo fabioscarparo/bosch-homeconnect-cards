@@ -306,7 +306,8 @@
       "name": "Názov",
       "color": "Farba",
       "hide_hero": "Kompaktné zobrazenie",
-      "hide_settings": "Skryť nastavenia spotrebiča"
+      "hide_settings": "Skryť nastavenia spotrebiča",
+      "show_when_off": "Zobraziť ovládanie aj vo vypnutom stave"
     },
     "card": {
       "washer": "Práčka",

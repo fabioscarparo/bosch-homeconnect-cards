@@ -306,7 +306,8 @@
       "name": "Naam",
       "color": "Kleur",
       "hide_hero": "Compacte weergave",
-      "hide_settings": "Apparaatinstellingen verbergen"
+      "hide_settings": "Apparaatinstellingen verbergen",
+      "show_when_off": "Bediening ook tonen als het apparaat uit is"
     },
     "card": {
       "washer": "Wasmachine",

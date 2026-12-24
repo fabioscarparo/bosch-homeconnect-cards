@@ -306,7 +306,8 @@
       "name": "Nom",
       "color": "Couleur",
       "hide_hero": "Vue compacte",
-      "hide_settings": "Masquer les paramètres de l'appareil"
+      "hide_settings": "Masquer les paramètres de l'appareil",
+      "show_when_off": "Afficher les commandes même à l'arrêt"
     },
     "card": {
       "washer": "Lave-linge",

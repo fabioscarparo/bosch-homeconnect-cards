@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.11.2";
+const VERSION = "0.12.0";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -363,6 +363,7 @@ const STRINGS = {
       color: "Colore",
       hide_hero: "Vista compatta",
       hide_settings: "Nascondi le impostazioni del dispositivo",
+      show_when_off: "Mostra i controlli anche da spento",
     },
     card: {
       washer: "Lavatrice",
@@ -661,6 +662,7 @@ const STRINGS = {
       color: "Color",
       hide_hero: "Compact view",
       hide_settings: "Hide the device settings",
+      show_when_off: "Show the controls when off",
     },
     card: {
       washer: "Washer",
@@ -959,6 +961,7 @@ const STRINGS = {
       color: "Farbe",
       hide_hero: "Kompakte Ansicht",
       hide_settings: "Geräteeinstellungen ausblenden",
+      show_when_off: "Bedienelemente auch im ausgeschalteten Zustand anzeigen",
     },
     card: {
       washer: "Waschmaschine",
@@ -1257,6 +1260,7 @@ const STRINGS = {
       color: "Farba",
       hide_hero: "Kompaktné zobrazenie",
       hide_settings: "Skryť nastavenia spotrebiča",
+      show_when_off: "Zobraziť ovládanie aj vo vypnutom stave",
     },
     card: {
       washer: "Práčka",
@@ -1555,6 +1559,7 @@ const STRINGS = {
       color: "Kleur",
       hide_hero: "Compacte weergave",
       hide_settings: "Apparaatinstellingen verbergen",
+      show_when_off: "Bediening ook tonen als het apparaat uit is",
     },
     card: {
       washer: "Wasmachine",
@@ -1853,6 +1858,7 @@ const STRINGS = {
       color: "Couleur",
       hide_hero: "Vue compacte",
       hide_settings: "Masquer les paramètres de l'appareil",
+      show_when_off: "Afficher les commandes même à l'arrêt",
     },
     card: {
       washer: "Lave-linge",
@@ -2151,6 +2157,7 @@ const STRINGS = {
       color: "Barva",
       hide_hero: "Kompaktní zobrazení",
       hide_settings: "Skrýt nastavení spotřebiče",
+      show_when_off: "Zobrazit ovládání i ve vypnutém stavu",
     },
     card: {
       washer: "Pračka",
@@ -4479,15 +4486,21 @@ class HomeConnectCard extends HTMLElement {
     const remoteStart = this.st("binary_remote_start_allowed");
     const remoteStartBlocked = remoteStart?.state === "off";
     const startUnavailable = !off && !running && !!selected && this.val("button_start_program") === "unavailable";
+    const remoteControlOff = this.val("binary_sensor_remote_control_active") === "off";
+    // Off, a card shows only the Turn on button. With show_when_off it keeps its layout, but
+    // locked: the appliance takes no settings while it's off. The hood's controls work anyway.
+    const showOff = off && !offline && !!this._config.show_when_off && this.kind !== "hood";
     return {
       offline,
       off,
+      collapsed: off && !showOff,
       op,
       running,
       program: running ? active || selected : selected || active,
       remoteStartBlocked,
       startUnavailable,
-      remoteControlOff: this.val("binary_sensor_remote_control_active") === "off",
+      remoteControlOff,
+      blocked: remoteControlOff || showOff,
       localControl: this.on("binary_sensor_local_control_active"),
     };
   }
@@ -4534,7 +4547,7 @@ class HomeConnectCard extends HTMLElement {
     const d = this._derive();
     this._d = d;
     const parts = [this._header(d), this._alerts(d)];
-    parts.push(d.offline || d.off ? this._offBody(d) : this._body(d));
+    parts.push(d.collapsed ? this._offBody(d) : this._body(d));
     const badges = this._badges(d).filter(Boolean);
     if (badges.length) parts.push(`<div class="badges">${badges.join("")}</div>`);
     return parts.filter(Boolean).join("");
@@ -4620,6 +4633,10 @@ class HomeConnectCard extends HTMLElement {
     if (d.offline) {
       return `<div class="empty"><ha-icon icon="mdi:lan-disconnect"></ha-icon><span>${esc(this._t("offline_hint"))}</span></div>`;
     }
+    return this._powerOn();
+  }
+
+  _powerOn() {
     const power = this._power();
     if (!power) return "";
     return `
@@ -4681,7 +4698,7 @@ class HomeConnectCard extends HTMLElement {
   _programSelect(d) {
     if (!this.eid("select_program") || d.running) return "";
     // "unknown" only means that no program is selected yet
-    const disabled = this.val("select_program") === "unavailable" || d.remoteControlOff;
+    const disabled = this.val("select_program") === "unavailable" || d.blocked;
     // programHint: a card can name a program the integration doesn't know
     const label = d.program ? this._programLabel(d.program) : d.programHint || this._t("choose_program");
     return `
@@ -4716,7 +4733,7 @@ class HomeConnectCard extends HTMLElement {
         const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
         const label = meta[this._lang] || this._entityName(stateObj);
         const icon = meta.icon || stateObj.attributes.icon || "mdi:tune-variant";
-        const disabled = (d.running && !meta.live) || d.remoteControlOff || this.locked(key);
+        const disabled = (d.running && !meta.live) || d.blocked || this.locked(key);
         return `
           <button class="ctrl opt ${on ? "active" : ""}" data-action="toggle" data-key="${esc(key)}" aria-pressed="${on}" ${disabled ? "disabled" : ""}>
             <ha-icon icon="${esc(icon)}"></ha-icon><span>${esc(label)}</span>
@@ -4734,7 +4751,7 @@ class HomeConnectCard extends HTMLElement {
     const value = pending ?? Number(stateObj.state);
     const lo = min ?? attrs.min ?? 0;
     const hi = max ?? attrs.max ?? 100;
-    const off = disabled || this._d.remoteControlOff || this.locked(key);
+    const off = disabled || this._d.blocked || this.locked(key);
     // The step can depend on the value and the direction, as for the microwave times
     const sized = typeof step === "function";
     return this._stepperRow({
@@ -4793,7 +4810,8 @@ class HomeConnectCard extends HTMLElement {
   _kitchenTimerRow(d, { idle = true } = {}) {
     const timer = this._kitchenTimer();
     if (!timer || (!idle && !timer.running)) return "";
-    const off = d.remoteControlOff || timer.locked;
+    // One still running can be cancelled with the appliance off too
+    const off = (timer.running ? d.remoteControlOff : d.blocked) || timer.locked;
     const draft = clamp(this._timerDraft ?? 0, 0, timer.max);
     if (timer.running) this._ticking = true;
     const time = timerClock(timer.running ? timer.left : draft);
@@ -4825,7 +4843,7 @@ class HomeConnectCard extends HTMLElement {
     const options = stepOptions(key, stateObj.attributes.options);
     const current = this._pendingVal(stateObj.entity_id) ?? stateObj.state;
     const index = options.indexOf(current);
-    const off = this._d.running || this._d.remoteControlOff || this.locked(key);
+    const off = this._d.running || this._d.blocked || this.locked(key);
     return this._stepperRow({
       label,
       icon,
@@ -4849,7 +4867,7 @@ class HomeConnectCard extends HTMLElement {
     const stateObj = this.st(key);
     if (!stateObj || UNAVAILABLE.has(stateObj.state)) return "";
     const current = this._pendingVal(stateObj.entity_id) ?? stateObj.state;
-    const disabled = this._d.running || this._d.remoteControlOff || this.locked(key);
+    const disabled = this._d.running || this._d.blocked || this.locked(key);
     return `
       <button class="select" data-action="open-select" data-key="${esc(key)}" ${disabled ? "disabled" : ""}>
         <ha-icon icon="${esc(icon)}"></ha-icon>
@@ -4867,7 +4885,7 @@ class HomeConnectCard extends HTMLElement {
     const options = stateObj.attributes.options || [];
     if (options.length < 2 || options.length > 6) return "";
     const current = this._pendingVal(stateObj.entity_id) ?? stateObj.state;
-    const disabled = this._d.running || this._d.remoteControlOff || this.locked(key);
+    const disabled = this._d.running || this._d.blocked || this.locked(key);
     return `
       <div class="row">
         <div class="row-label"><ha-icon icon="${esc(icon || stateObj.attributes.icon || "mdi:format-list-numbered")}"></ha-icon><span>${esc(label)}</span></div>
@@ -4920,7 +4938,7 @@ class HomeConnectCard extends HTMLElement {
     const icon = "mdi:timer-plus-outline";
     if (delay.kind === "select") {
       const index = delay.options.indexOf(delay.option);
-      const off = this._d.remoteControlOff || this.locked(delay.key);
+      const off = this._d.blocked || this.locked(delay.key);
       return this._stepperRow({
         label,
         icon,
@@ -4942,6 +4960,7 @@ class HomeConnectCard extends HTMLElement {
   }
 
   _actions(d) {
+    if (d.off) return this._powerOn();
     const buttons = [];
     const button = (action, icon, text, { key, primary = false, iconOnly = false, blocked = false } = {}) => {
       const disabled = blocked || d.remoteControlOff || (key && (!this.st(key) || this.val(key) === "unavailable"));
@@ -4990,6 +5009,7 @@ class HomeConnectCard extends HTMLElement {
 
   // Shown right above the buttons they explain
   _hints(d, { start = true } = {}) {
+    if (d.off) return "";
     const hints = [];
     if (d.remoteControlOff) hints.push(["mdi:remote-off", this._t("hint_remote_off")]);
     else if (start && !d.running && d.remoteStartBlocked) hints.push(["mdi:remote-off", this._t("hint_remote_start")]);
@@ -5520,7 +5540,7 @@ class CycleCard extends HomeConnectCard {
 
   // Before the start, for the selected program
   _loadRecommendationBadge(d) {
-    if (d.off || d.running || !(this.numVal("sensor_laundry_load_recommendation") > 0)) return "";
+    if (d.collapsed || d.running || !(this.numVal("sensor_laundry_load_recommendation") > 0)) return "";
     return this._badge("mdi:weight-kilogram", this._fmtState(this.st("sensor_laundry_load_recommendation")), {
       key: "sensor_laundry_load_recommendation",
       label: this._t("load_recommendation"),
@@ -5573,13 +5593,14 @@ class CycleCard extends HomeConnectCard {
         sub: since ? esc(this._t("finished_at", { t: this._clock(0, Date.parse(since)) })) : "",
       });
     }
-    const duration = expected;
+    // Off, the last program can leave a minute behind
+    const duration = d.off && Math.round(expected) <= 60 ? null : expected;
     const time = splitDuration(duration);
     return dial({
       label: esc(this._t("estimated")),
       big: time ? time.value : "-",
       unit: time ? time.unit : "",
-      sub: duration != null && (d.program || d.programHint) ? esc(this._t("ends_at", { t: this._clock(this._delayValue() + duration) })) : "",
+      sub: duration != null && !d.off && (d.program || d.programHint) ? esc(this._t("ends_at", { t: this._clock(this._delayValue() + duration) })) : "",
     });
   }
 
@@ -5595,6 +5616,7 @@ class CycleCard extends HomeConnectCard {
     } else if (d.op === "Ready" && expected != null) {
       right = durationText(expected);
     }
+    if (d.off && d.op !== "Finished") left = this._t("estimated");
     const bar = d.running ? `<div class="bar"><div style="width:${clamp(progress ?? 0, 0, 100)}%"></div></div>` : "";
     return `
       <div class="compact">
@@ -5740,7 +5762,7 @@ class WasherCard extends CycleCard {
       );
     }
     // With a spin speed select the stepper shows it already
-    if (!d.off && this.ok("sensor_laundry_spin_speed") && (d.running || !this.ok("select_laundry_spin_speed"))) {
+    if (!d.collapsed && this.ok("sensor_laundry_spin_speed") && (d.running || !this.ok("select_laundry_spin_speed"))) {
       badges.push(
         this._badge("mdi:rotate-right", this._spinBadgeText(), {
           key: "sensor_laundry_spin_speed",
@@ -5809,7 +5831,7 @@ class DryerCard extends CycleCard {
     if (!wrinkle?.canTurnOff || !wrinkle.durations.length) return "";
     const on = wrinkle.current !== "off";
     return `
-      <button class="ctrl opt ${on ? "active" : ""}" data-action="wrinkle-toggle" aria-pressed="${on}" ${d.running || d.remoteControlOff || this.locked("select_laundry_wrinkle_guard") ? "disabled" : ""}>
+      <button class="ctrl opt ${on ? "active" : ""}" data-action="wrinkle-toggle" aria-pressed="${on}" ${d.running || d.blocked || this.locked("select_laundry_wrinkle_guard") ? "disabled" : ""}>
         <ha-icon icon="mdi:hanger"></ha-icon><span>${esc(this._t("wrinkle_guard"))}</span>
       </button>`;
   }
@@ -5966,7 +5988,7 @@ class DishwasherCard extends CycleCard {
       this._supplyBadge("sensor_rinse_aid", "mdi:water-outline", this._t("rinse_aid")),
       this._doorBadge(),
     ];
-    if (!d.off && d.op === "Ready") {
+    if (!d.collapsed && d.op === "Ready") {
       if (this.ok("sensor_energy_forecast")) {
         badges.push(
           this._badge("mdi:lightning-bolt", this._fmtState(this.st("sensor_energy_forecast")), {
@@ -6060,6 +6082,7 @@ class OvenCard extends HomeConnectCard {
     if (!editable) {
       return dial({
         pct: current != null ? (current - 30) / 270 : 0,
+        color: d.off ? "var(--inactive)" : undefined,
         label: esc(this._t("temperature")),
         big: current != null ? this._num(current, 0) : "-",
         unit: "°C",
@@ -6067,12 +6090,13 @@ class OvenCard extends HomeConnectCard {
       });
     }
     const range = setpoint.max - setpoint.min;
-    const fixed = d.remoteControlOff || this.locked("number_oven_setpoint_temperature");
+    const fixed = d.blocked || this.locked("number_oven_setpoint_temperature");
     const minus = setpoint.value <= setpoint.min || fixed;
     const plus = setpoint.value >= setpoint.max || fixed;
     return `
       ${dial({
         pct: (setpoint.value - setpoint.min) / range,
+        color: d.off ? "var(--inactive)" : undefined,
         knob: true,
         marker: current != null ? (current - setpoint.min) / range : null,
         label: current != null ? esc(this._t("current", { v: `${this._num(current, 0)} ${setpoint.unit}` })) : "",
@@ -6111,12 +6135,13 @@ class OvenCard extends HomeConnectCard {
     const pending = this._pendingVal(stateObj.entity_id);
     const value = pending ?? Number(stateObj.state);
     const time = clockDuration(value);
-    const fixed = d.remoteControlOff || this.locked("number_duration");
+    const fixed = d.blocked || this.locked("number_duration");
     const minus = value <= 10 || fixed;
     const plus = value >= (stateObj.attributes.max ?? 1800) || fixed;
     return dial({
       // Most microwave programs stop at 30 minutes
       pct: value / 1800,
+      color: d.off ? "var(--inactive)" : undefined,
       knob: true,
       label: esc(this._t("duration")),
       big: time.value,
@@ -6275,7 +6300,7 @@ class OvenCard extends HomeConnectCard {
 
   _badges(d) {
     const badges = [this._doorBadge()];
-    if (d.off && this.ok("sensor_oven_current_temperature")) {
+    if (d.collapsed && this.ok("sensor_oven_current_temperature")) {
       const current = this.numVal("sensor_oven_current_temperature");
       badges.push(
         this._badge("mdi:thermometer", `${this._num(current, 0)} °C`, {
@@ -6438,7 +6463,7 @@ class HobCard extends HomeConnectCard {
   _body(d) {
     return [
       this._hobMap(),
-      `<div class="controls">${this._kitchenTimerRow(d)}${this._options(d, ["switch_child_lock"])}${this._hints(d, { start: false })}</div>`,
+      `<div class="controls">${this._kitchenTimerRow(d)}${this._options(d, ["switch_child_lock"])}${this._hints(d, { start: false })}${d.off ? this._powerOn() : ""}</div>`,
     ].join("");
   }
 
@@ -7048,6 +7073,8 @@ class HomeConnectCardEditor extends HTMLElement {
         ],
       },
       { name: "hide_settings", selector: { boolean: {} } },
+      // The hood keeps its controls anyway
+      ...(kind === "hood" ? [] : [{ name: "show_when_off", selector: { boolean: {} } }]),
     ];
     this._form.computeLabel = (schema) => STRINGS[lang].editor[schema.name] ?? schema.name;
   }

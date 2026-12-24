@@ -306,7 +306,8 @@
       "name": "Name",
       "color": "Color",
       "hide_hero": "Compact view",
-      "hide_settings": "Hide the device settings"
+      "hide_settings": "Hide the device settings",
+      "show_when_off": "Show the controls when off"
     },
     "card": {
       "washer": "Washer",
