@@ -145,6 +145,7 @@
     "hint_remote_start": "Diaľkový štart je vypnutý. Ak chcete spustiť program odtiaľto, povoľte ho na spotrebiči",
     "hint_close_door": "Pred spustením programu zatvorte dvierka",
     "hint_start_unavailable": "Spotrebič teraz neumožňuje spustenie. Skontrolujte napríklad zatvorenie dvierok a povolenie diaľkového štartu",
+    "hint_pick_starts": "Vyberte program a rúra sa spustí",
     "hint_remote_off": "Diaľkové ovládanie nie je aktívne",
     "hint_local": "Spotrebič sa ovláda priamo na zariadení",
     "child_lock": "Detský zámok",

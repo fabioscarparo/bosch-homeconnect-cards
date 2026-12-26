@@ -145,6 +145,7 @@
     "hint_remote_start": "Fernstart ist aus: Schalte ihn am Gerät ein, um hier zu starten",
     "hint_close_door": "Schließe die Tür, um das Programm zu starten",
     "hint_start_unavailable": "Das Gerät nimmt gerade keinen Start an. Prüfe zum Beispiel, ob die Tür geschlossen und Fernstart eingeschaltet ist",
+    "hint_pick_starts": "Wähle ein Programm, um den Backofen zu starten",
     "hint_remote_off": "Fernsteuerung ist nicht aktiv",
     "hint_local": "Wird gerade am Gerät bedient",
     "child_lock": "Kindersicherung",

@@ -145,6 +145,7 @@
     "hint_remote_start": "Avvio remoto non attivo: attivalo sull'elettrodomestico per avviare da qui",
     "hint_close_door": "Chiudi la porta per avviare il programma",
     "hint_start_unavailable": "Al momento l'elettrodomestico non accetta l'avvio. Controlla, per esempio, che la porta sia chiusa e l'avvio remoto attivo",
+    "hint_pick_starts": "Scegli un programma per avviare il forno",
     "hint_remote_off": "Controllo remoto non attivo",
     "hint_local": "In uso dai comandi dell'elettrodomestico",
     "child_lock": "Blocco bambini",

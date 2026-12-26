@@ -145,6 +145,7 @@
     "hint_remote_start": "Daljinsko pokretanje je isključeno - aktivirajte ga na aparatu da biste pokrenuli program odavde",
     "hint_close_door": "Zatvorite vrata da biste pokrenuli program",
     "hint_start_unavailable": "Aparat trenutno ne prihvata zahtev za pokretanje. Proverite da li su vrata zatvorena i da li je daljinsko pokretanje uključeno",
+    "hint_pick_starts": "Izaberite program da biste pokrenuli rernu",
     "hint_remote_off": "Daljinsko upravljanje nije aktivno",
     "hint_local": "Aparatom se upravlja preko njegovih komandi",
     "child_lock": "Zaštita za decu",

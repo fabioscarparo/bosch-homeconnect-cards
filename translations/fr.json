@@ -145,6 +145,7 @@
     "hint_remote_start": "Le démarrage à distance est désactivé : activez-le sur l'appareil pour démarrer d'ici",
     "hint_close_door": "Fermez la porte pour démarrer le programme",
     "hint_start_unavailable": "L'appareil n'accepte pas de démarrage pour le moment. Vérifiez par exemple que la porte est fermée et que le démarrage à distance est activé",
+    "hint_pick_starts": "Choisissez un programme pour démarrer le four",
     "hint_remote_off": "Le contrôle à distance n'est pas actif",
     "hint_local": "En cours d'utilisation depuis les commandes de l'appareil",
     "child_lock": "Sécurité enfants",

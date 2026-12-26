@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.12.1";
+const VERSION = "0.12.2";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -207,6 +207,7 @@ const STRINGS = {
     hint_close_door: "Chiudi la porta per avviare il programma",
     hint_start_unavailable:
       "Al momento l'elettrodomestico non accetta l'avvio. Controlla, per esempio, che la porta sia chiusa e l'avvio remoto attivo",
+    hint_pick_starts: "Scegli un programma per avviare il forno",
     hint_remote_off: "Controllo remoto non attivo",
     hint_local: "In uso dai comandi dell'elettrodomestico",
     child_lock: "Blocco bambini",
@@ -506,6 +507,7 @@ const STRINGS = {
     hint_close_door: "Close the door to start the program",
     hint_start_unavailable:
       "The appliance doesn't accept a start right now. Check, for example, that the door is closed and remote start is on",
+    hint_pick_starts: "Choose a program to start the oven",
     hint_remote_off: "Remote control is not active",
     hint_local: "In use from the appliance controls",
     child_lock: "Child lock",
@@ -805,6 +807,7 @@ const STRINGS = {
     hint_close_door: "Schließe die Tür, um das Programm zu starten",
     hint_start_unavailable:
       "Das Gerät nimmt gerade keinen Start an. Prüfe zum Beispiel, ob die Tür geschlossen und Fernstart eingeschaltet ist",
+    hint_pick_starts: "Wähle ein Programm, um den Backofen zu starten",
     hint_remote_off: "Fernsteuerung ist nicht aktiv",
     hint_local: "Wird gerade am Gerät bedient",
     child_lock: "Kindersicherung",
@@ -1104,6 +1107,7 @@ const STRINGS = {
     hint_close_door: "Pred spustením programu zatvorte dvierka",
     hint_start_unavailable:
       "Spotrebič teraz neumožňuje spustenie. Skontrolujte napríklad zatvorenie dvierok a povolenie diaľkového štartu",
+    hint_pick_starts: "Vyberte program a rúra sa spustí",
     hint_remote_off: "Diaľkové ovládanie nie je aktívne",
     hint_local: "Spotrebič sa ovláda priamo na zariadení",
     child_lock: "Detský zámok",
@@ -1403,6 +1407,7 @@ const STRINGS = {
     hint_close_door: "Sluit de deur om het programma te starten",
     hint_start_unavailable:
       "Het apparaat kan momenteel niet worden gestart. Controleer bijvoorbeeld of de deur gesloten is en start op afstand is ingeschakeld",
+    hint_pick_starts: "Kies een programma om de oven te starten",
     hint_remote_off: "Bediening op afstand is niet actief",
     hint_local: "Wordt bediend via het apparaat",
     child_lock: "Kinderbeveiliging",
@@ -1702,6 +1707,7 @@ const STRINGS = {
     hint_close_door: "Fermez la porte pour démarrer le programme",
     hint_start_unavailable:
       "L'appareil n'accepte pas de démarrage pour le moment. Vérifiez par exemple que la porte est fermée et que le démarrage à distance est activé",
+    hint_pick_starts: "Choisissez un programme pour démarrer le four",
     hint_remote_off: "Le contrôle à distance n'est pas actif",
     hint_local: "En cours d'utilisation depuis les commandes de l'appareil",
     child_lock: "Sécurité enfants",
@@ -2001,6 +2007,7 @@ const STRINGS = {
     hint_close_door: "Před spuštěním programu zavřete dvířka",
     hint_start_unavailable:
       "Spotřebič teď nelze spustit. Zkontrolujte například, zda jsou zavřená dvířka a povolený vzdálený start",
+    hint_pick_starts: "Vyberte program a trouba se spustí",
     hint_remote_off: "Vzdálené ovládání není aktivní",
     hint_local: "Spotřebič se právě ovládá přímo na místě",
     child_lock: "Dětská pojistka",
@@ -2318,6 +2325,7 @@ const STRINGS = {
     hint_remote_start: "Даљинско покретање је искључено - активирајте га на апарату да бисте покренули програм одавде",
     hint_close_door: "Затворите врата да бисте покренули програм",
     hint_start_unavailable: "Апарат тренутно не прихвата захтев за покретање. Проверите да ли су врата затворена и да ли је даљинско покретање укључено",
+    hint_pick_starts: "Изаберите програм да бисте покренули рерну",
     hint_remote_off: "Даљинско управљање није активно",
     hint_local: "Апаратом се управља преко његових команди",
     child_lock: "Заштита за децу",
@@ -2639,6 +2647,7 @@ const STRINGS = {
     hint_remote_start: "Daljinsko pokretanje je isključeno - aktivirajte ga na aparatu da biste pokrenuli program odavde",
     hint_close_door: "Zatvorite vrata da biste pokrenuli program",
     hint_start_unavailable: "Aparat trenutno ne prihvata zahtev za pokretanje. Proverite da li su vrata zatvorena i da li je daljinsko pokretanje uključeno",
+    hint_pick_starts: "Izaberite program da biste pokrenuli rernu",
     hint_remote_off: "Daljinsko upravljanje nije aktivno",
     hint_local: "Aparatom se upravlja preko njegovih komandi",
     child_lock: "Zaštita za decu",
@@ -5492,13 +5501,20 @@ class HomeConnectCard extends HTMLElement {
     const selected = selectEid
       ? (this._pendingVal(selectEid) ?? (this.ok("select_program") ? this.val("select_program") : null))
       : null;
-    // Only the "Remote start allowed" entity says that remote start is off. Start can also
-    // be unavailable for other reasons, such as an open door, so that gets its own hint.
-    // The fork also keeps Start unavailable until a program is selected.
+    // Only the "Remote start allowed" entity says that remote start is off
     const remoteStart = this.st("binary_remote_start_allowed");
     const remoteStartBlocked = remoteStart?.state === "off";
-    const startUnavailable = !off && !running && !!selected && this.val("button_start_program") === "unavailable";
     const remoteControlOff = this.val("binary_sensor_remote_control_active") === "off";
+    // An oven with a function knob turns on only when a program starts: until then its power
+    // switch says off and is read-only, also with the knob on Remote Control. Remote start
+    // tells that position from 0, remote control is on in both. The fork starts a program as
+    // soon as it's selected there, so what belongs to a program stays locked until it runs.
+    const pickStarts =
+      this.kind === "oven" && off && !offline && !remoteControlOff && remoteStart?.state === "on" && this.locked("switch_power_state");
+    if (pickStarts) off = false;
+    // Start can also be unavailable for other reasons, such as an open door, so that gets its
+    // own hint. The fork also keeps Start unavailable until a program is selected.
+    const startUnavailable = !off && !running && !!selected && this.val("button_start_program") === "unavailable";
     // Off, a card shows only the Turn on button. With show_when_off it keeps its layout, but
     // locked: the appliance takes no settings while it's off. The hood's controls work anyway.
     const showOff = off && !offline && !!this._config.show_when_off && this.kind !== "hood";
@@ -5512,7 +5528,8 @@ class HomeConnectCard extends HTMLElement {
       remoteStartBlocked,
       startUnavailable,
       remoteControlOff,
-      blocked: remoteControlOff || showOff,
+      pickStarts,
+      blocked: remoteControlOff || showOff || pickStarts,
       localControl: this.on("binary_sensor_local_control_active"),
     };
   }
@@ -5710,7 +5727,7 @@ class HomeConnectCard extends HTMLElement {
   _programSelect(d) {
     if (!this.eid("select_program") || d.running) return "";
     // "unknown" only means that no program is selected yet
-    const disabled = this.val("select_program") === "unavailable" || d.blocked;
+    const disabled = this.val("select_program") === "unavailable" || (d.blocked && !d.pickStarts);
     // programHint: a card can name a program the integration doesn't know
     const label = d.program ? this._programLabel(d.program) : d.programHint || this._t("choose_program");
     return `
@@ -5745,7 +5762,7 @@ class HomeConnectCard extends HTMLElement {
         const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
         const label = meta[this._lang] || this._entityName(stateObj);
         const icon = meta.icon || stateObj.attributes.icon || "mdi:tune-variant";
-        const disabled = (d.running && !meta.live) || d.blocked || this.locked(key);
+        const disabled = (d.running && !meta.live) || (d.blocked && !(d.pickStarts && meta.live)) || this.locked(key);
         return `
           <button class="ctrl opt ${on ? "active" : ""}" data-action="toggle" data-key="${esc(key)}" aria-pressed="${on}" ${disabled ? "disabled" : ""}>
             <ha-icon icon="${esc(icon)}"></ha-icon><span>${esc(label)}</span>
@@ -5823,7 +5840,7 @@ class HomeConnectCard extends HTMLElement {
     const timer = this._kitchenTimer();
     if (!timer || (!idle && !timer.running)) return "";
     // One still running can be cancelled with the appliance off too
-    const off = (timer.running ? d.remoteControlOff : d.blocked) || timer.locked;
+    const off = (timer.running ? d.remoteControlOff : d.blocked && !d.pickStarts) || timer.locked;
     const draft = clamp(this._timerDraft ?? 0, 0, timer.max);
     if (timer.running) this._ticking = true;
     const time = timerClock(timer.running ? timer.left : draft);
@@ -6025,10 +6042,11 @@ class HomeConnectCard extends HTMLElement {
     const hints = [];
     if (d.remoteControlOff) hints.push(["mdi:remote-off", this._t("hint_remote_off")]);
     else if (start && !d.running && d.remoteStartBlocked) hints.push(["mdi:remote-off", this._t("hint_remote_start")]);
-    else if (start && !d.running && d.startUnavailable) {
+    else if (start && !d.running && d.startUnavailable && !d.pickStarts) {
       if (this._doorOpen()) hints.push(["mdi:door-open", this._t("hint_close_door")]);
       else hints.push(["mdi:information-outline", this._t("hint_start_unavailable")]);
     }
+    if (d.pickStarts) hints.push(["mdi:information-outline", this._t("hint_pick_starts")]);
     if (d.localControl) hints.push(["mdi:gesture-tap-button", this._t("hint_local")]);
     return hints
       .map(([icon, text]) => this._alert("info", icon, text))
@@ -6360,6 +6378,14 @@ class HomeConnectCard extends HTMLElement {
         this._renderSheet();
         break;
       case "pick-program":
+        if (this._d?.pickStarts) {
+          this._openSheet({ type: "confirm", option: el.dataset.option, title: this._programLabel(el.dataset.option) });
+          break;
+        }
+        this._select("select_program", el.dataset.option);
+        this._dialog.close();
+        break;
+      case "confirm-program":
         this._select("select_program", el.dataset.option);
         this._dialog.close();
         break;
@@ -6441,7 +6467,7 @@ class HomeConnectCard extends HTMLElement {
   }
 
   _sheetHead() {
-    if (this._sheet.type === "select" || this._sheet.type === "usage") {
+    if (["select", "usage", "confirm"].includes(this._sheet.type)) {
       const title = this._sheet.type === "usage" ? this._t("usage") : this._sheet.title;
       return `
         <div class="sheet-head">
@@ -6470,6 +6496,14 @@ class HomeConnectCard extends HTMLElement {
 
   _sheetBody() {
     if (this._sheet.type === "usage") return this._usageBody();
+    if (this._sheet.type === "confirm") {
+      return `
+        <div class="sheet-body">
+          <div class="actions">
+            <button class="ctrl primary" data-action="confirm-program" data-option="${esc(this._sheet.option)}"><ha-icon icon="mdi:play"></ha-icon><span>${esc(this._t("start"))}</span></button>
+          </div>
+        </div>`;
+    }
     if (this._sheet.type === "select") {
       const stateObj = this.st(this._sheet.key);
       if (!stateObj) return "";

@@ -145,6 +145,7 @@
     "hint_remote_start": "Remote start is off: turn it on at the appliance to start from here",
     "hint_close_door": "Close the door to start the program",
     "hint_start_unavailable": "The appliance doesn't accept a start right now. Check, for example, that the door is closed and remote start is on",
+    "hint_pick_starts": "Choose a program to start the oven",
     "hint_remote_off": "Remote control is not active",
     "hint_local": "In use from the appliance controls",
     "child_lock": "Child lock",

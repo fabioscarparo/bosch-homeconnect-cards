@@ -145,6 +145,7 @@
     "hint_remote_start": "Vzdálený start je vypnutý. Chcete-li program spustit odtud, povolte ho na spotřebiči",
     "hint_close_door": "Před spuštěním programu zavřete dvířka",
     "hint_start_unavailable": "Spotřebič teď nelze spustit. Zkontrolujte například, zda jsou zavřená dvířka a povolený vzdálený start",
+    "hint_pick_starts": "Vyberte program a trouba se spustí",
     "hint_remote_off": "Vzdálené ovládání není aktivní",
     "hint_local": "Spotřebič se právě ovládá přímo na místě",
     "child_lock": "Dětská pojistka",

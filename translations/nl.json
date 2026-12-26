@@ -145,6 +145,7 @@
     "hint_remote_start": "Start op afstand is uitgeschakeld. Schakel dit in op het apparaat om het vanaf hier te starten",
     "hint_close_door": "Sluit de deur om het programma te starten",
     "hint_start_unavailable": "Het apparaat kan momenteel niet worden gestart. Controleer bijvoorbeeld of de deur gesloten is en start op afstand is ingeschakeld",
+    "hint_pick_starts": "Kies een programma om de oven te starten",
     "hint_remote_off": "Bediening op afstand is niet actief",
     "hint_local": "Wordt bediend via het apparaat",
     "child_lock": "Kinderbeveiliging",
