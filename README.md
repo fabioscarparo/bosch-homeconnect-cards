@@ -488,6 +488,8 @@ encryption keys, the MAC address and the serial number from the file.
      const appliances = {};
      for (const entry of Object.values(hass.entities)) {
        if (entry.platform !== "homeconnect_ws") continue;
+       // The IP addresses stay out of the file
+       if (/^sensor_ipv[46]_address$/.test(entry.translation_key)) continue;
        const device = hass.devices[entry.device_id] || {};
        const stateObj = hass.states[entry.entity_id];
        const { friendly_name, ...attributes } = stateObj?.attributes || {};
@@ -528,7 +530,7 @@ encryption keys, the MAC address and the serial number from the file.
 
 The file says which integration and version you use. For each entity it
 holds its domain, key, category, state and attributes. Entity names and ids,
-rooms and device ids are left out.
+rooms, device ids and IP addresses are left out.
 
 ## Disclaimer
 
