@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.12.2";
+const VERSION = "0.12.3";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -7125,15 +7125,18 @@ class OvenCard extends HomeConnectCard {
     else if (d.running && remaining) sub = this._t("ends_at", { t: this._clock(remaining) });
     else if (d.running && setpoint && current != null && current < setpoint.value - 10) sub = this._t("preheating");
 
+    const stats = d.running ? this._stats(d) : "";
     if (!editable) {
-      return dial({
-        pct: current != null ? (current - 30) / 270 : 0,
-        color: d.off ? "var(--inactive)" : undefined,
-        label: esc(this._t("temperature")),
-        big: current != null ? this._num(current, 0) : "-",
-        unit: "°C",
-        sub: esc(sub),
-      });
+      return (
+        dial({
+          pct: current != null ? (current - 30) / 270 : 0,
+          color: d.off ? "var(--inactive)" : undefined,
+          label: esc(this._t("temperature")),
+          big: current != null ? this._num(current, 0) : "-",
+          unit: "°C",
+          sub: esc(sub),
+        }) + stats
+      );
     }
     const range = setpoint.max - setpoint.min;
     const fixed = d.blocked || this.locked("number_oven_setpoint_temperature");
@@ -7155,7 +7158,7 @@ class OvenCard extends HomeConnectCard {
           <button class="round-btn" data-action="step" data-key="number_oven_setpoint_temperature" data-delta="5" ${plus ? "disabled" : ""} aria-label="+5">
             <ha-icon icon="mdi:plus"></ha-icon></button>`,
       }).replace('class="big"', `class="big ${setpoint.pending ? "pending" : ""}"`)}
-      ${d.running ? this._stats(d) : ""}`;
+      ${stats}`;
   }
 
   // With the microwave the time is what counts: the duration before the start, then what is left
