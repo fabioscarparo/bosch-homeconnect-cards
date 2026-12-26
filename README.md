@@ -233,7 +233,9 @@ temperature, the dot is the current one, and the minus and plus buttons
 change it in steps of 5 °C. The program list is grouped into heating modes, automatic
 programs, recommended dishes and cleaning, with a search field. Controls
 follow the program: weight and level for automatic recipes, pyrolysis
-level for cleaning, duration and delayed start for heating modes.
+level for cleaning, duration and delayed start for heating modes. The
+duration can also be changed while a heating mode runs, if the oven counts
+it from the start.
 
 Ovens with a microwave list the microwave power levels in their own
 group. With one of them the dial counts time instead of temperature: the

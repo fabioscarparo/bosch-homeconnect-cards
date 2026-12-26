@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.12.3";
+const VERSION = "0.13.0";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -2964,6 +2964,21 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Girello e scamone",
     turkeycrownbritishstyle: "Petto di tacchino all'inglese",
     wholebakedpotatoes: "Patate intere al forno",
+    beefroulade: "Involtini di manzo",
+    bonelesslegoflambwelldone: "Cosciotto d'agnello disossato, ben cotto",
+    bonelesslegofvenison: "Cosciotto di cervo disossato",
+    frozendeeppanpizza: "Pizza alta surgelata",
+    frozenlasagne: "Lasagne surgelate",
+    frozenthincrustpizza: "Pizza sottile surgelata",
+    goulash: "Gulasch",
+    jointofporkwithcrackling: "Arrosto di maiale con cotenna",
+    pastabake: "Pasta al forno",
+    pommesfrites: "Patatine fritte",
+    porkneckjoint: "Coppa di maiale",
+    potatogratin: "Gratin di patate",
+    unstuffedgoose: "Oca non farcita",
+    wholefish: "Pesce intero",
+    wholerabbit: "Coniglio intero",
     // Oven with microwave, dishes
     boiledpotatoes: "Patate lesse",
     defrostfishfillet: "Scongelare filetti di pesce",
@@ -3130,6 +3145,21 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Topside and top rump",
     turkeycrownbritishstyle: "Turkey crown",
     wholebakedpotatoes: "Whole baked potatoes",
+    beefroulade: "Beef roulade",
+    bonelesslegoflambwelldone: "Boneless leg of lamb, well done",
+    bonelesslegofvenison: "Boneless leg of venison",
+    frozendeeppanpizza: "Frozen deep-pan pizza",
+    frozenlasagne: "Frozen lasagne",
+    frozenthincrustpizza: "Frozen thin-crust pizza",
+    goulash: "Goulash",
+    jointofporkwithcrackling: "Joint of pork with crackling",
+    pastabake: "Pasta bake",
+    pommesfrites: "French fries",
+    porkneckjoint: "Pork neck joint",
+    potatogratin: "Potato gratin",
+    unstuffedgoose: "Unstuffed goose",
+    wholefish: "Whole fish",
+    wholerabbit: "Whole rabbit",
     // Oven with microwave, dishes
     boiledpotatoes: "Boiled potatoes",
     defrostfishfillet: "Defrost fish fillets",
@@ -3317,6 +3347,21 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Oberschale und Tafelspitz",
     turkeycrownbritishstyle: "Putenkrone",
     wholebakedpotatoes: "Backkartoffeln, ganz",
+    beefroulade: "Rinderroulade",
+    bonelesslegoflambwelldone: "Lammkeule ohne Knochen, durchgegart",
+    bonelesslegofvenison: "Hirschkeule ohne Knochen",
+    frozendeeppanpizza: "Pizza mit dickem Boden, tiefgekühlt",
+    frozenlasagne: "Lasagne, tiefgekühlt",
+    frozenthincrustpizza: "Pizza mit dünnem Boden, tiefgekühlt",
+    goulash: "Gulasch",
+    jointofporkwithcrackling: "Schweinebraten mit Kruste",
+    pastabake: "Nudelauflauf",
+    pommesfrites: "Pommes frites",
+    porkneckjoint: "Schweinenacken",
+    potatogratin: "Kartoffelgratin",
+    unstuffedgoose: "Gans, ungefüllt",
+    wholefish: "Fisch, ganz",
+    wholerabbit: "Kaninchen, ganz",
     // Oven with microwave, dishes
     boiledpotatoes: "Salzkartoffeln",
     defrostfishfillet: "Fischfilet auftauen",
@@ -3458,6 +3503,21 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Hovädzie zadné mäso",
     turkeycrownbritishstyle: "Morčacie prsia s kosťou",
     wholebakedpotatoes: "Celé pečené zemiaky",
+    beefroulade: "Hovädzia roláda",
+    bonelesslegoflambwelldone: "Vykostené jahňacie stehno - dobre prepečené",
+    bonelesslegofvenison: "Vykostené jelenie stehno",
+    frozendeeppanpizza: "Mrazená pizza s hrubým cestom",
+    frozenlasagne: "Mrazené lasagne",
+    frozenthincrustpizza: "Mrazená pizza s tenkým cestom",
+    goulash: "Guláš",
+    jointofporkwithcrackling: "Bravčové pečené s chrumkavou kožou",
+    pastabake: "Zapekané cestoviny",
+    pommesfrites: "Hranolčeky",
+    porkneckjoint: "Bravčová krkovička",
+    potatogratin: "Zapekané zemiaky",
+    unstuffedgoose: "Hus bez plnky",
+    wholefish: "Celá ryba",
+    wholerabbit: "Celý králik",
     // Oven with microwave, dishes
     boiledpotatoes: "Varené zemiaky",
     defrostfishfillet: "Rozmrazenie rybieho filé",
@@ -3599,6 +3659,21 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Runderbraadstuk van de bovenbil",
     turkeycrownbritishstyle: "Kalkoenborststuk met bot",
     wholebakedpotatoes: "Hele gepofte aardappelen",
+    beefroulade: "Runderrollade",
+    bonelesslegoflambwelldone: "Lamsbout zonder bot, doorbakken",
+    bonelesslegofvenison: "Hertenbout zonder bot",
+    frozendeeppanpizza: "Diepvriespizza met dikke bodem",
+    frozenlasagne: "Diepvrieslasagne",
+    frozenthincrustpizza: "Diepvriespizza met dunne bodem",
+    goulash: "Goulash",
+    jointofporkwithcrackling: "Varkensgebraad met krokante korst",
+    pastabake: "Pastaschotel uit de oven",
+    pommesfrites: "Friet",
+    porkneckjoint: "Varkensnek",
+    potatogratin: "Aardappelgratin",
+    unstuffedgoose: "Gans zonder vulling",
+    wholefish: "Hele vis",
+    wholerabbit: "Heel konijn",
     // Oven with microwave, dishes
     boiledpotatoes: "Gekookte aardappelen",
     defrostfishfillet: "Visfilet ontdooien",
@@ -3740,6 +3815,21 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Tende de tranche et rumsteck",
     turkeycrownbritishstyle: "Blanc de dinde entier",
     wholebakedpotatoes: "Pommes de terre entières au four",
+    beefroulade: "Paupiettes de bœuf",
+    bonelesslegoflambwelldone: "Gigot d'agneau désossé, bien cuit",
+    bonelesslegofvenison: "Cuissot de cerf désossé",
+    frozendeeppanpizza: "Pizza pâte épaisse surgelée",
+    frozenlasagne: "Lasagnes surgelées",
+    frozenthincrustpizza: "Pizza pâte fine surgelée",
+    goulash: "Goulasch",
+    jointofporkwithcrackling: "Rôti de porc avec couenne",
+    pastabake: "Gratin de pâtes",
+    pommesfrites: "Frites",
+    porkneckjoint: "Échine de porc",
+    potatogratin: "Gratin dauphinois",
+    unstuffedgoose: "Oie entière non farcie",
+    wholefish: "Poisson entier",
+    wholerabbit: "Lapin entier",
     // Oven with microwave, dishes
     boiledpotatoes: "Pommes de terre à l'eau",
     defrostfishfillet: "Décongélation filets de poisson",
@@ -3927,6 +4017,21 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Hovězí zadní",
     turkeycrownbritishstyle: "Krůtí prsa s kostí",
     wholebakedpotatoes: "Celé pečené brambory",
+    beefroulade: "Hovězí roláda",
+    bonelesslegoflambwelldone: "Jehněčí kýta bez kosti, dobře propečená",
+    bonelesslegofvenison: "Jelení kýta bez kosti",
+    frozendeeppanpizza: "Mražená pizza se silným těstem",
+    frozenlasagne: "Mražené lasagne",
+    frozenthincrustpizza: "Mražená pizza s tenkým těstem",
+    goulash: "Guláš",
+    jointofporkwithcrackling: "Vepřová pečeně s křupavou kůží",
+    pastabake: "Zapečené těstoviny",
+    pommesfrites: "Hranolky",
+    porkneckjoint: "Vepřová krkovice",
+    potatogratin: "Gratinované brambory",
+    unstuffedgoose: "Husa bez nádivky",
+    wholefish: "Celá ryba",
+    wholerabbit: "Celý králík",
     // Oven with microwave, dishes
     boiledpotatoes: "Vařené brambory",
     defrostfishfillet: "Rozmrazení rybího filé",
@@ -4114,6 +4219,21 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Говеђи бут",
     turkeycrownbritishstyle: "Ћуреће груди на британски начин",
     wholebakedpotatoes: "Кромпир печен у комаду",
+    beefroulade: "Јунећа ролада",
+    bonelesslegoflambwelldone: "Јагњећи бут без кости (добро печен)",
+    bonelesslegofvenison: "Јелећи бут без кости",
+    frozendeeppanpizza: "Пица са дебелим тестом (замрзнута)",
+    frozenlasagne: "Лазање (замрзнуте)",
+    frozenthincrustpizza: "Пица са танким тестом (замрзнута)",
+    goulash: "Гулаш",
+    jointofporkwithcrackling: "Свињско печење са хрскавом корицом",
+    pastabake: "Запечена тестенина",
+    pommesfrites: "Помфрит",
+    porkneckjoint: "Свињски врат",
+    potatogratin: "Гратинирани кромпир",
+    unstuffedgoose: "Непуњена гуска",
+    wholefish: "Цела риба",
+    wholerabbit: "Цео зец",
     boiledpotatoes: "Кувани кромпир",
     defrostfishfillet: "Одмрзавање рибљег филеа",
     lasagnefrozen: "Лазање (замрзнуте)",
@@ -4298,6 +4418,21 @@ const PROGRAM_LABELS = {
     topsideandtoprump: "Goveđi but",
     turkeycrownbritishstyle: "Ćureće grudi na britanski način",
     wholebakedpotatoes: "Krompir pečen u komadu",
+    beefroulade: "Juneća rolada",
+    bonelesslegoflambwelldone: "Jagnjeći but bez kosti (dobro pečen)",
+    bonelesslegofvenison: "Jeleći but bez kosti",
+    frozendeeppanpizza: "Pica sa debelim testom (zamrznuta)",
+    frozenlasagne: "Lazanje (zamrznute)",
+    frozenthincrustpizza: "Pica sa tankim testom (zamrznuta)",
+    goulash: "Gulaš",
+    jointofporkwithcrackling: "Svinjsko pečenje sa hrskavom koricom",
+    pastabake: "Zapečena testenina",
+    pommesfrites: "Pomfrit",
+    porkneckjoint: "Svinjski vrat",
+    potatogratin: "Gratinirani krompir",
+    unstuffedgoose: "Nepunjena guska",
+    wholefish: "Cela riba",
+    wholerabbit: "Ceo zec",
     boiledpotatoes: "Kuvani krompir",
     defrostfishfillet: "Odmrzavanje ribljeg filea",
     lasagnefrozen: "Lazanje (zamrznute)",
@@ -5337,16 +5472,23 @@ class HomeConnectCard extends HTMLElement {
     }).format(value);
   }
 
-  _clock(secondsFromNow, base = Date.now()) {
-    const language = this._hass?.locale?.language || "en";
+  // The time format chosen in the Home Assistant profile: 12 or 24 hours, or the one of the
+  // language or of the system
+  _hourCycle() {
     const format = this._hass?.locale?.time_format;
-    const hour12 =
-      format === "12" ? true : format === "24" ? false : new Intl.DateTimeFormat(language, { hour: "numeric" }).resolvedOptions().hour12;
+    if (format === "12") return "h12";
+    if (format === "24") return "h23";
+    const language = format === "system" ? undefined : this._hass?.locale?.language || "en";
+    return new Intl.DateTimeFormat(language, { hour: "numeric" }).resolvedOptions().hour12 ? "h12" : "h23";
+  }
+
+  _clock(secondsFromNow, base = Date.now()) {
+    const hourCycle = this._hourCycle();
     // Same as Home Assistant: 9:40 PM with AM/PM, 09:40 without
-    return new Intl.DateTimeFormat(language, {
-      hour: hour12 ? "numeric" : "2-digit",
+    return new Intl.DateTimeFormat(this._hass?.locale?.language || "en", {
+      hour: hourCycle === "h12" ? "numeric" : "2-digit",
       minute: "2-digit",
-      hour12,
+      hourCycle,
     }).format(new Date(base + secondsFromNow * 1000));
   }
 
@@ -6232,7 +6374,14 @@ class HomeConnectCard extends HTMLElement {
     // The fork has the end of the last program on the start counter, disabled by default
     const lastEnd = new Date(this.st("sensor_count_started")?.attributes["Last End"] ?? NaN);
     const lastDate = Number.isFinite(lastEnd.getTime())
-      ? new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(lastEnd)
+      ? new Intl.DateTimeFormat(lang, {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: this._hourCycle(),
+        }).format(lastEnd)
       : "";
     if (last) rows.push(["mdi:history", this._t("last_cycle"), last, lastDate]);
     if (loaded) {
@@ -6415,15 +6564,20 @@ class HomeConnectCard extends HTMLElement {
     this._call("select", "select_option", { entity_id: entityId, option });
   }
 
+  // The lowest value the steps can reach
+  _lowest(key) {
+    return this.st(key)?.attributes.min ?? 0;
+  }
+
   // Steps add up and the value is sent after a short pause, like the thermostat card
   _step(key, delta) {
     const entityId = this.eid(key);
     const stateObj = this._hass.states[entityId];
     if (!stateObj) return;
-    const { min = 0, max = 100 } = stateObj.attributes;
+    const { max = 100 } = stateObj.attributes;
     const current = this._pendingVal(entityId) ?? Number(stateObj.state);
     const size = Math.abs(delta);
-    const next = clamp(Math.round((current + delta) / size) * size, min, max);
+    const next = clamp(Math.round((current + delta) / size) * size, this._lowest(key), max);
     if (next === current) return;
     this._pending[entityId] = { value: next, number: true, time: Date.now() };
     this._render();
@@ -7068,6 +7222,9 @@ class DishwasherCard extends CycleCard {
 // Oven
 // ---------------------------------------------------------------------------
 
+// Seconds the minus and plus buttons change the duration by
+const DURATION_STEP = 300;
+
 class OvenCard extends HomeConnectCard {
   static kind = "oven";
 
@@ -7110,6 +7267,31 @@ class OvenCard extends HomeConnectCard {
       elapsed = duration - remaining;
     }
     return { remaining, elapsed, progress };
+  }
+
+  // While a heating mode runs, the duration counts from its start: 20 min with 5 gone by leave
+  // 15. Some ovens may report the time left there instead, so the card lets you change it only
+  // after seeing that the time gone by agrees with it.
+  _canExtend(d) {
+    const heating = ["Run", "Pause"].includes(d.op) && this._programGroup(d) === "heatingmode";
+    if (!heating || !this.ok("number_duration") || this.locked("number_duration")) return false;
+    const device = this._config.device_id;
+    if (this._fromStart !== device) {
+      const elapsed = toSeconds(this.st("sensor_elapsed_program_time"));
+      const remaining = toSeconds(this.st("sensor_remaining_program_time"));
+      const gone = toSeconds(this.st("number_duration")) - remaining;
+      // They don't change at the same moment, so some difference is fine
+      if (remaining > 0 && elapsed >= 5 && Math.abs(gone - elapsed) <= elapsed / 4) this._fromStart = device;
+    }
+    return this._fromStart === device;
+  }
+
+  // A running program can't get shorter than the time gone by, plus a minute to be safe
+  _lowest(key) {
+    const lowest = super._lowest(key);
+    if (key !== "number_duration" || !this._d.running) return lowest;
+    const elapsed = toSeconds(this.st("sensor_elapsed_program_time")) ?? 0;
+    return Math.max(lowest, Math.ceil((elapsed + 60) / DURATION_STEP) * DURATION_STEP);
   }
 
   _hero(d) {
@@ -7301,7 +7483,7 @@ class OvenCard extends HomeConnectCard {
           this._stepper("number_duration", {
             label: this._t("duration"),
             icon: "mdi:timer-outline",
-            step: 300,
+            step: DURATION_STEP,
             min: 0,
             format: (v) => (v > 60 ? durationText(v) : this._t("none")),
             // The duration belongs to the program: the appliance takes it only once one is selected
@@ -7310,6 +7492,16 @@ class OvenCard extends HomeConnectCard {
         );
       }
       parts.push(this._delayControl(900));
+    } else if (this._canExtend(d)) {
+      parts.push(
+        this._stepper("number_duration", {
+          label: this._t("duration"),
+          icon: "mdi:timer-outline",
+          step: DURATION_STEP,
+          min: this._lowest("number_duration"),
+          format: durationText,
+        }),
+      );
     }
     parts.push(this._kitchenTimerRow(d), this._options(d), this._hints(d), this._actions(d));
     return parts.join("");
