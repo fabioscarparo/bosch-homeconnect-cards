@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.13.0";
+const VERSION = "0.13.1";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -5781,9 +5781,11 @@ class HomeConnectCard extends HTMLElement {
     const options = select.attributes.options || [];
     const option = (name) => options.find((o) => String(o).toLowerCase() === name);
     // Off or MainsOff, like the power switch: an appliance can list Standby among the
-    // options but refuse it, as a Bosch WAV28E41 washer does (#3)
+    // options but refuse it, as a Bosch WAV28E41 washer does (#3). Ovens turn off with
+    // Standby, and can refuse the Off they list (#19)
     const onOption = option("on");
-    const offOption = option("off") ?? option("mainsoff") ?? option("standby");
+    const offStates = this.kind === "oven" ? ["standby", "off", "mainsoff"] : ["off", "mainsoff", "standby"];
+    const offOption = offStates.map((name) => option(name)).find(Boolean);
     if (!onOption || !offOption) return null;
     const state = this._pendingVal(select.entity_id) ?? select.state;
     const on = String(state).toLowerCase() === "on";
