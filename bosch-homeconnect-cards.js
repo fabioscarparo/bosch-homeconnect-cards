@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.13.1";
+const VERSION = "0.13.2";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -359,7 +359,6 @@ const STRINGS = {
     },
     no_device: "Scegli un elettrodomestico nell'editor della scheda",
     device_missing: "Elettrodomestico non trovato",
-    error: "Comando non riuscito: {e}",
     editor: {
       device_id: "Elettrodomestico",
       name: "Nome",
@@ -659,7 +658,6 @@ const STRINGS = {
     },
     no_device: "Choose an appliance in the card editor",
     device_missing: "Appliance not found",
-    error: "Command failed: {e}",
     editor: {
       device_id: "Appliance",
       name: "Name",
@@ -959,7 +957,6 @@ const STRINGS = {
     },
     no_device: "Wähle im Karteneditor ein Gerät",
     device_missing: "Gerät nicht gefunden",
-    error: "Befehl fehlgeschlagen: {e}",
     editor: {
       device_id: "Gerät",
       name: "Name",
@@ -1259,7 +1256,6 @@ const STRINGS = {
     },
     no_device: "Vyberte spotrebič v editore karty",
     device_missing: "Spotrebič sa nenašiel",
-    error: "Príkaz zlyhal: {e}",
     editor: {
       device_id: "Spotrebič",
       name: "Názov",
@@ -1559,7 +1555,6 @@ const STRINGS = {
     },
     no_device: "Kies een apparaat in de kaarteditor",
     device_missing: "Apparaat niet gevonden",
-    error: "Opdracht mislukt: {e}",
     editor: {
       device_id: "Apparaat",
       name: "Naam",
@@ -1859,7 +1854,6 @@ const STRINGS = {
     },
     no_device: "Choisissez un appareil dans l'éditeur de la carte",
     device_missing: "Appareil introuvable",
-    error: "Échec de la commande : {e}",
     editor: {
       device_id: "Appareil",
       name: "Nom",
@@ -2159,7 +2153,6 @@ const STRINGS = {
     },
     no_device: "Vyberte spotřebič v editoru karty",
     device_missing: "Spotřebič nebyl nalezen",
-    error: "Příkaz selhal: {e}",
     editor: {
       device_id: "Spotřebič",
       name: "Název",
@@ -2481,7 +2474,6 @@ const STRINGS = {
     },
     no_device: "Изаберите апарат у уређивачу картице",
     device_missing: "Апарат није пронађен",
-    error: "Извршавање команде није успело: {e}",
     editor: {
       device_id: "Апарат",
       name: "Назив",
@@ -2803,7 +2795,6 @@ const STRINGS = {
     },
     no_device: "Izaberite aparat u uređivaču kartice",
     device_missing: "Aparat nije pronađen",
-    error: "Izvršavanje komande nije uspelo: {e}",
     editor: {
       device_id: "Aparat",
       name: "Naziv",
@@ -6553,8 +6544,8 @@ class HomeConnectCard extends HTMLElement {
   async _call(domain, service, data) {
     try {
       await this._hass.callService(domain, service, data);
-    } catch (err) {
-      fire(this, "hass-notification", { message: this._t("error", { e: err?.message || err }) });
+    } catch {
+      // Home Assistant already shows the error
     }
   }
 

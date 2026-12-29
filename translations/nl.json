@@ -301,7 +301,6 @@
     },
     "no_device": "Kies een apparaat in de kaarteditor",
     "device_missing": "Apparaat niet gevonden",
-    "error": "Opdracht mislukt: {e}",
     "editor": {
       "device_id": "Apparaat",
       "name": "Naam",

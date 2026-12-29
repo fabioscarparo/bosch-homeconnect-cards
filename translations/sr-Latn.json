@@ -301,7 +301,6 @@
     },
     "no_device": "Izaberite aparat u uređivaču kartice",
     "device_missing": "Aparat nije pronađen",
-    "error": "Izvršavanje komande nije uspelo: {e}",
     "editor": {
       "device_id": "Aparat",
       "name": "Naziv",

@@ -301,7 +301,6 @@
     },
     "no_device": "Choisissez un appareil dans l'éditeur de la carte",
     "device_missing": "Appareil introuvable",
-    "error": "Échec de la commande : {e}",
     "editor": {
       "device_id": "Appareil",
       "name": "Nom",

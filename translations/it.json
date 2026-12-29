@@ -301,7 +301,6 @@
     },
     "no_device": "Scegli un elettrodomestico nell'editor della scheda",
     "device_missing": "Elettrodomestico non trovato",
-    "error": "Comando non riuscito: {e}",
     "editor": {
       "device_id": "Elettrodomestico",
       "name": "Nome",
