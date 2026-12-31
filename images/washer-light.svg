@@ -647,9 +647,9 @@
 <path transform="translate(173.81 1106) scale(0.75)" d="M12,20A6,6 0 0,1 6,14C6,10 12,3.25 12,3.25C12,3.25 18,10 18,14A6,6 0 0,1 12,20Z" fill="#2196f3"/>
 <text x="197.81" y="1119" font-size="12" font-weight="500" fill="#212121">36 L</text>
 </g></g>
-<g transform="translate(832 1192)"><rect x="0" y="0" width="400" height="408" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="399" height="407" rx="11.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<clipPath id="c6-clip0"><rect x="0" y="0" width="400" height="408" rx="12"/></clipPath>
+<g transform="translate(832 1192)"><rect x="0" y="0" width="400" height="562" rx="12" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="399" height="561" rx="11.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+<clipPath id="c6-clip0"><rect x="0" y="0" width="400" height="562" rx="12"/></clipPath>
 <g clip-path="url(#c6-clip0)">
 <rect x="13" y="15" width="36" height="36" rx="18" fill="#2196f3" fill-opacity="0.2"/>
 <path transform="translate(19 21) scale(1)" d="M14.83,11.17C16.39,12.73 16.39,15.27 14.83,16.83C13.27,18.39 10.73,18.39 9.17,16.83L14.83,11.17M6,2H18A2,2 0 0,1 20,4V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2M7,4A1,1 0 0,0 6,5A1,1 0 0,0 7,6A1,1 0 0,0 8,5A1,1 0 0,0 7,4M10,4A1,1 0 0,0 9,5A1,1 0 0,0 10,6A1,1 0 0,0 11,5A1,1 0 0,0 10,4M12,8A6,6 0 0,0 6,14A6,6 0 0,0 12,20A6,6 0 0,0 18,14A6,6 0 0,0 12,8Z" fill="#2196f3"/>
@@ -678,25 +678,56 @@
 <text x="149.26" y="226.79" font-size="14" font-weight="400" fill="#727272">Ends at 8:06 PM</text>
 </g>
 <text x="186.89" y="298.31" font-size="14" font-weight="500" fill="#727272">62%</text>
-<rect x="13" y="309" width="310" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
-<path transform="translate(134.55 320) scale(0.83)" d="M14,19H18V5H14M6,19H10V5H6V19Z" fill="#212121"/>
-<clipPath id="c6-clip5"><rect x="162.55" y="320" width="38.91" height="20"/></clipPath>
+<path transform="translate(13 319) scale(1)" d="M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z" fill="#727272"/>
+<clipPath id="c6-clip5"><rect x="49" y="320" width="27.31" height="20"/></clipPath>
 <g clip-path="url(#c6-clip5)">
-<text x="162.55" y="334.75" font-size="14" font-weight="500" fill="#212121">Pause</text>
+<text x="49" y="334.75" font-size="14" font-weight="400" fill="#212121">Spin</text>
 </g>
-<rect x="331" y="309" width="56" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
-<path transform="translate(349 320) scale(0.83)" d="M18,18H6V6H18V18Z" fill="#212121"/>
-<rect x="13.5" y="363.5" width="109.14" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<path transform="translate(22 370) scale(0.75)" d="M16 11H18V13H16V11M12 3H19A2 2 0 0 1 21 5V19H22V21H2V19H10V5A2 2 0 0 1 12 3M12 5V19H19V5M6.2 5H2.8V4.5A1.7 1.7 0 0 1 6.2 4.5M7 5V4.5A2.5 2.5 0 0 0 2 4.5V5A1 1 0 0 0 1 6V10A1 1 0 0 0 2 11H7A1 1 0 0 0 8 10V6A1 1 0 0 0 7 5" fill="#727272"/>
-<text x="46" y="383" font-size="12" font-weight="500" fill="#212121">Door locked</text>
-<rect x="131.64" y="363.5" width="126.13" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<path transform="translate(140.14 370) scale(0.75)" d="M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z" fill="#727272"/>
-<text x="164.14" y="383" font-size="12" font-weight="400" fill="#727272">Spin</text>
-<text x="193.55" y="383" font-size="12" font-weight="500" fill="#212121">1400 rpm</text>
+<rect x="223" y="309" width="164" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(234 320) scale(0.83)" d="M19,13H5V11H19V13Z" fill="#212121"/>
+<text x="274.84" y="335" font-size="14" font-weight="500" fill="#212121">1400 rpm</text>
+<g opacity="0.35">
+<path transform="translate(356 320) scale(0.83)" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="#212121"/>
+</g>
+<rect x="13" y="359" width="183" height="44" rx="12" fill="#2196f3" fill-opacity="0.2"/>
+<path transform="translate(25 371) scale(0.83)" d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z" fill="#2196f3"/>
+<clipPath id="c6-clip6"><rect x="53" y="371" width="34.86" height="20"/></clipPath>
+<g clip-path="url(#c6-clip6)">
+<text x="53" y="385.75" font-size="14" font-weight="400" fill="#212121">Silent</text>
+</g>
+<rect x="204" y="359" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(216 371) scale(0.83)" d="M12 18C12 18.7 12.12 19.36 12.34 20C12.23 20 12.12 20 12 20C8.69 20 6 17.31 6 14C6 10 12 3.25 12 3.25S16.31 8.1 17.62 12C14.5 12.22 12 14.82 12 18M19 17V14H17V17H14V19H17V22H19V19H22V17H19Z" fill="#727272"/>
+<clipPath id="c6-clip7"><rect x="244" y="371" width="67.21" height="20"/></clipPath>
+<g clip-path="url(#c6-clip7)">
+<text x="244" y="385.75" font-size="14" font-weight="400" fill="#212121">Water Plus</text>
+</g>
+<rect x="13" y="411" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(25 423) scale(0.83)" d="M20,12H22V14H20C18.62,14 17.26,13.65 16,13C13.5,14.3 10.5,14.3 8,13C6.74,13.65 5.37,14 4,14H2V12H4C5.39,12 6.78,11.53 8,10.67C10.44,12.38 13.56,12.38 16,10.67C17.22,11.53 18.61,12 20,12M20,6H22V8H20C18.62,8 17.26,7.65 16,7C13.5,8.3 10.5,8.3 8,7C6.74,7.65 5.37,8 4,8H2V6H4C5.39,6 6.78,5.53 8,4.67C10.44,6.38 13.56,6.38 16,4.67C17.22,5.53 18.61,6 20,6M20,18H22V20H20C18.62,20 17.26,19.65 16,19C13.5,20.3 10.5,20.3 8,19C6.74,19.65 5.37,20 4,20H2V18H4C5.39,18 6.78,17.53 8,16.67C10.44,18.38 13.56,18.38 16,16.67C17.22,17.53 18.61,18 20,18Z" fill="#727272"/>
+<clipPath id="c6-clip8"><rect x="53" y="423" width="64.88" height="20"/></clipPath>
+<g clip-path="url(#c6-clip8)">
+<text x="53" y="437.75" font-size="14" font-weight="400" fill="#212121">Rinse hold</text>
+</g>
+<rect x="204" y="411" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(216 423) scale(0.83)" d="M21 6C19.34 6 18 7.34 18 9V13C18 13.55 17.55 14 17 14V10C17 8.34 15.66 7 14 7H10C8.34 7 7 8.34 7 10H9C9 9.45 9.45 9 10 9H14C14.55 9 15 9.45 15 10V11H6C3.79 11 2 12.79 2 15V18H17V16C18.66 16 20 14.66 20 13V9C20 8.45 20.45 8 21 8H22V6H21M15 16H4V15C4 13.9 4.9 13 6 13H15V16Z" fill="#727272"/>
+<clipPath id="c6-clip9"><rect x="244" y="423" width="75.62" height="20"/></clipPath>
+<g clip-path="url(#c6-clip9)">
+<text x="244" y="437.75" font-size="14" font-weight="400" fill="#212121">Less ironing</text>
+</g>
+<rect x="13" y="463" width="310" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(134.55 474) scale(0.83)" d="M14,19H18V5H14M6,19H10V5H6V19Z" fill="#212121"/>
+<clipPath id="c6-clip10"><rect x="162.55" y="474" width="38.91" height="20"/></clipPath>
+<g clip-path="url(#c6-clip10)">
+<text x="162.55" y="488.75" font-size="14" font-weight="500" fill="#212121">Pause</text>
+</g>
+<rect x="331" y="463" width="56" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(349 474) scale(0.83)" d="M18,18H6V6H18V18Z" fill="#212121"/>
+<rect x="13.5" y="517.5" width="109.14" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+<path transform="translate(22 524) scale(0.75)" d="M16 11H18V13H16V11M12 3H19A2 2 0 0 1 21 5V19H22V21H2V19H10V5A2 2 0 0 1 12 3M12 5V19H19V5M6.2 5H2.8V4.5A1.7 1.7 0 0 1 6.2 4.5M7 5V4.5A2.5 2.5 0 0 0 2 4.5V5A1 1 0 0 0 1 6V10A1 1 0 0 0 2 11H7A1 1 0 0 0 8 10V6A1 1 0 0 0 7 5" fill="#727272"/>
+<text x="46" y="537" font-size="12" font-weight="500" fill="#212121">Door locked</text>
 </g></g>
-<g transform="translate(1248 1192)"><rect x="0" y="0" width="400" height="462" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="399" height="461" rx="11.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<clipPath id="c7-clip0"><rect x="0" y="0" width="400" height="462" rx="12"/></clipPath>
+<g transform="translate(1248 1192)"><rect x="0" y="0" width="400" height="616" rx="12" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="399" height="615" rx="11.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+<clipPath id="c7-clip0"><rect x="0" y="0" width="400" height="616" rx="12"/></clipPath>
 <g clip-path="url(#c7-clip0)">
 <rect x="13" y="15" width="36" height="36" rx="18" fill="#2196f3" fill-opacity="0.2"/>
 <path transform="translate(19 21) scale(1)" d="M14.83,11.17C16.39,12.73 16.39,15.27 14.83,16.83C13.27,18.39 10.73,18.39 9.17,16.83L14.83,11.17M6,2H18A2,2 0 0,1 20,4V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2M7,4A1,1 0 0,0 6,5A1,1 0 0,0 7,6A1,1 0 0,0 8,5A1,1 0 0,0 7,4M10,4A1,1 0 0,0 9,5A1,1 0 0,0 10,6A1,1 0 0,0 11,5A1,1 0 0,0 10,4M12,8A6,6 0 0,0 6,14A6,6 0 0,0 12,20A6,6 0 0,0 18,14A6,6 0 0,0 12,8Z" fill="#2196f3"/>
@@ -728,25 +759,56 @@
 <text x="176.68" y="280.79" font-size="14" font-weight="400" fill="#727272">Paused</text>
 </g>
 <text x="186.89" y="352.31" font-size="14" font-weight="500" fill="#727272">62%</text>
-<rect x="13" y="363" width="310" height="42" rx="12" fill="#2196f3"/>
-<path transform="translate(128.49 374) scale(0.83)" d="M8,5.14V19.14L19,12.14L8,5.14Z" fill="#ffffff"/>
-<clipPath id="c7-clip5"><rect x="156.49" y="374" width="51.01" height="20"/></clipPath>
+<path transform="translate(13 373) scale(1)" d="M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z" fill="#727272"/>
+<clipPath id="c7-clip5"><rect x="49" y="374" width="27.31" height="20"/></clipPath>
 <g clip-path="url(#c7-clip5)">
-<text x="156.49" y="388.75" font-size="14" font-weight="500" fill="#ffffff">Resume</text>
+<text x="49" y="388.75" font-size="14" font-weight="400" fill="#212121">Spin</text>
 </g>
-<rect x="331" y="363" width="56" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
-<path transform="translate(349 374) scale(0.83)" d="M18,18H6V6H18V18Z" fill="#212121"/>
-<rect x="13.5" y="417.5" width="109.14" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<path transform="translate(22 424) scale(0.75)" d="M16 11H18V13H16V11M12 3H19A2 2 0 0 1 21 5V19H22V21H2V19H10V5A2 2 0 0 1 12 3M12 5V19H19V5M6.2 5H2.8V4.5A1.7 1.7 0 0 1 6.2 4.5M7 5V4.5A2.5 2.5 0 0 0 2 4.5V5A1 1 0 0 0 1 6V10A1 1 0 0 0 2 11H7A1 1 0 0 0 8 10V6A1 1 0 0 0 7 5" fill="#727272"/>
-<text x="46" y="437" font-size="12" font-weight="500" fill="#212121">Door locked</text>
-<rect x="131.64" y="417.5" width="126.13" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<path transform="translate(140.14 424) scale(0.75)" d="M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z" fill="#727272"/>
-<text x="164.14" y="437" font-size="12" font-weight="400" fill="#727272">Spin</text>
-<text x="193.55" y="437" font-size="12" font-weight="500" fill="#212121">1400 rpm</text>
+<rect x="223" y="363" width="164" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(234 374) scale(0.83)" d="M19,13H5V11H19V13Z" fill="#212121"/>
+<text x="274.84" y="389" font-size="14" font-weight="500" fill="#212121">1400 rpm</text>
+<g opacity="0.35">
+<path transform="translate(356 374) scale(0.83)" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="#212121"/>
+</g>
+<rect x="13" y="413" width="183" height="44" rx="12" fill="#2196f3" fill-opacity="0.2"/>
+<path transform="translate(25 425) scale(0.83)" d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z" fill="#2196f3"/>
+<clipPath id="c7-clip6"><rect x="53" y="425" width="34.86" height="20"/></clipPath>
+<g clip-path="url(#c7-clip6)">
+<text x="53" y="439.75" font-size="14" font-weight="400" fill="#212121">Silent</text>
+</g>
+<rect x="204" y="413" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(216 425) scale(0.83)" d="M12 18C12 18.7 12.12 19.36 12.34 20C12.23 20 12.12 20 12 20C8.69 20 6 17.31 6 14C6 10 12 3.25 12 3.25S16.31 8.1 17.62 12C14.5 12.22 12 14.82 12 18M19 17V14H17V17H14V19H17V22H19V19H22V17H19Z" fill="#727272"/>
+<clipPath id="c7-clip7"><rect x="244" y="425" width="67.21" height="20"/></clipPath>
+<g clip-path="url(#c7-clip7)">
+<text x="244" y="439.75" font-size="14" font-weight="400" fill="#212121">Water Plus</text>
+</g>
+<rect x="13" y="465" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(25 477) scale(0.83)" d="M20,12H22V14H20C18.62,14 17.26,13.65 16,13C13.5,14.3 10.5,14.3 8,13C6.74,13.65 5.37,14 4,14H2V12H4C5.39,12 6.78,11.53 8,10.67C10.44,12.38 13.56,12.38 16,10.67C17.22,11.53 18.61,12 20,12M20,6H22V8H20C18.62,8 17.26,7.65 16,7C13.5,8.3 10.5,8.3 8,7C6.74,7.65 5.37,8 4,8H2V6H4C5.39,6 6.78,5.53 8,4.67C10.44,6.38 13.56,6.38 16,4.67C17.22,5.53 18.61,6 20,6M20,18H22V20H20C18.62,20 17.26,19.65 16,19C13.5,20.3 10.5,20.3 8,19C6.74,19.65 5.37,20 4,20H2V18H4C5.39,18 6.78,17.53 8,16.67C10.44,18.38 13.56,18.38 16,16.67C17.22,17.53 18.61,18 20,18Z" fill="#727272"/>
+<clipPath id="c7-clip8"><rect x="53" y="477" width="64.88" height="20"/></clipPath>
+<g clip-path="url(#c7-clip8)">
+<text x="53" y="491.75" font-size="14" font-weight="400" fill="#212121">Rinse hold</text>
+</g>
+<rect x="204" y="465" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(216 477) scale(0.83)" d="M21 6C19.34 6 18 7.34 18 9V13C18 13.55 17.55 14 17 14V10C17 8.34 15.66 7 14 7H10C8.34 7 7 8.34 7 10H9C9 9.45 9.45 9 10 9H14C14.55 9 15 9.45 15 10V11H6C3.79 11 2 12.79 2 15V18H17V16C18.66 16 20 14.66 20 13V9C20 8.45 20.45 8 21 8H22V6H21M15 16H4V15C4 13.9 4.9 13 6 13H15V16Z" fill="#727272"/>
+<clipPath id="c7-clip9"><rect x="244" y="477" width="75.62" height="20"/></clipPath>
+<g clip-path="url(#c7-clip9)">
+<text x="244" y="491.75" font-size="14" font-weight="400" fill="#212121">Less ironing</text>
+</g>
+<rect x="13" y="517" width="310" height="42" rx="12" fill="#2196f3"/>
+<path transform="translate(128.49 528) scale(0.83)" d="M8,5.14V19.14L19,12.14L8,5.14Z" fill="#ffffff"/>
+<clipPath id="c7-clip10"><rect x="156.49" y="528" width="51.01" height="20"/></clipPath>
+<g clip-path="url(#c7-clip10)">
+<text x="156.49" y="542.75" font-size="14" font-weight="500" fill="#ffffff">Resume</text>
+</g>
+<rect x="331" y="517" width="56" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(349 528) scale(0.83)" d="M18,18H6V6H18V18Z" fill="#212121"/>
+<rect x="13.5" y="571.5" width="109.14" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+<path transform="translate(22 578) scale(0.75)" d="M16 11H18V13H16V11M12 3H19A2 2 0 0 1 21 5V19H22V21H2V19H10V5A2 2 0 0 1 12 3M12 5V19H19V5M6.2 5H2.8V4.5A1.7 1.7 0 0 1 6.2 4.5M7 5V4.5A2.5 2.5 0 0 0 2 4.5V5A1 1 0 0 0 1 6V10A1 1 0 0 0 2 11H7A1 1 0 0 0 8 10V6A1 1 0 0 0 7 5" fill="#727272"/>
+<text x="46" y="591" font-size="12" font-weight="500" fill="#212121">Door locked</text>
 </g></g>
-<g transform="translate(0 2352)"><rect x="0" y="0" width="400" height="462" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="399" height="461" rx="11.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<clipPath id="c8-clip0"><rect x="0" y="0" width="400" height="462" rx="12"/></clipPath>
+<g transform="translate(0 2352)"><rect x="0" y="0" width="400" height="616" rx="12" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="399" height="615" rx="11.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+<clipPath id="c8-clip0"><rect x="0" y="0" width="400" height="616" rx="12"/></clipPath>
 <g clip-path="url(#c8-clip0)">
 <rect x="13" y="15" width="36" height="36" rx="18" fill="#2196f3" fill-opacity="0.2"/>
 <path transform="translate(19 21) scale(1)" d="M14.83,11.17C16.39,12.73 16.39,15.27 14.83,16.83C13.27,18.39 10.73,18.39 9.17,16.83L14.83,11.17M6,2H18A2,2 0 0,1 20,4V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2M7,4A1,1 0 0,0 6,5A1,1 0 0,0 7,6A1,1 0 0,0 8,5A1,1 0 0,0 7,4M10,4A1,1 0 0,0 9,5A1,1 0 0,0 10,6A1,1 0 0,0 11,5A1,1 0 0,0 10,4M12,8A6,6 0 0,0 6,14A6,6 0 0,0 12,20A6,6 0 0,0 18,14A6,6 0 0,0 12,8Z" fill="#2196f3"/>
@@ -778,21 +840,52 @@
 <text x="149.26" y="280.79" font-size="14" font-weight="400" fill="#727272">Ends at 8:06 PM</text>
 </g>
 <text x="186.89" y="352.31" font-size="14" font-weight="500" fill="#727272">62%</text>
-<rect x="13" y="363" width="310" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
-<path transform="translate(134.55 374) scale(0.83)" d="M14,19H18V5H14M6,19H10V5H6V19Z" fill="#212121"/>
-<clipPath id="c8-clip5"><rect x="162.55" y="374" width="38.91" height="20"/></clipPath>
+<path transform="translate(13 373) scale(1)" d="M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z" fill="#727272"/>
+<clipPath id="c8-clip5"><rect x="49" y="374" width="27.31" height="20"/></clipPath>
 <g clip-path="url(#c8-clip5)">
-<text x="162.55" y="388.75" font-size="14" font-weight="500" fill="#212121">Pause</text>
+<text x="49" y="388.75" font-size="14" font-weight="400" fill="#212121">Spin</text>
 </g>
-<rect x="331" y="363" width="56" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
-<path transform="translate(349 374) scale(0.83)" d="M18,18H6V6H18V18Z" fill="#212121"/>
-<rect x="13.5" y="417.5" width="109.14" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<path transform="translate(22 424) scale(0.75)" d="M16 11H18V13H16V11M12 3H19A2 2 0 0 1 21 5V19H22V21H2V19H10V5A2 2 0 0 1 12 3M12 5V19H19V5M6.2 5H2.8V4.5A1.7 1.7 0 0 1 6.2 4.5M7 5V4.5A2.5 2.5 0 0 0 2 4.5V5A1 1 0 0 0 1 6V10A1 1 0 0 0 2 11H7A1 1 0 0 0 8 10V6A1 1 0 0 0 7 5" fill="#727272"/>
-<text x="46" y="437" font-size="12" font-weight="500" fill="#212121">Door locked</text>
-<rect x="131.64" y="417.5" width="126.13" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<path transform="translate(140.14 424) scale(0.75)" d="M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z" fill="#727272"/>
-<text x="164.14" y="437" font-size="12" font-weight="400" fill="#727272">Spin</text>
-<text x="193.55" y="437" font-size="12" font-weight="500" fill="#212121">1400 rpm</text>
+<rect x="223" y="363" width="164" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(234 374) scale(0.83)" d="M19,13H5V11H19V13Z" fill="#212121"/>
+<text x="274.84" y="389" font-size="14" font-weight="500" fill="#212121">1400 rpm</text>
+<g opacity="0.35">
+<path transform="translate(356 374) scale(0.83)" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="#212121"/>
+</g>
+<rect x="13" y="413" width="183" height="44" rx="12" fill="#2196f3" fill-opacity="0.2"/>
+<path transform="translate(25 425) scale(0.83)" d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z" fill="#2196f3"/>
+<clipPath id="c8-clip6"><rect x="53" y="425" width="34.86" height="20"/></clipPath>
+<g clip-path="url(#c8-clip6)">
+<text x="53" y="439.75" font-size="14" font-weight="400" fill="#212121">Silent</text>
+</g>
+<rect x="204" y="413" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(216 425) scale(0.83)" d="M12 18C12 18.7 12.12 19.36 12.34 20C12.23 20 12.12 20 12 20C8.69 20 6 17.31 6 14C6 10 12 3.25 12 3.25S16.31 8.1 17.62 12C14.5 12.22 12 14.82 12 18M19 17V14H17V17H14V19H17V22H19V19H22V17H19Z" fill="#727272"/>
+<clipPath id="c8-clip7"><rect x="244" y="425" width="67.21" height="20"/></clipPath>
+<g clip-path="url(#c8-clip7)">
+<text x="244" y="439.75" font-size="14" font-weight="400" fill="#212121">Water Plus</text>
+</g>
+<rect x="13" y="465" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(25 477) scale(0.83)" d="M20,12H22V14H20C18.62,14 17.26,13.65 16,13C13.5,14.3 10.5,14.3 8,13C6.74,13.65 5.37,14 4,14H2V12H4C5.39,12 6.78,11.53 8,10.67C10.44,12.38 13.56,12.38 16,10.67C17.22,11.53 18.61,12 20,12M20,6H22V8H20C18.62,8 17.26,7.65 16,7C13.5,8.3 10.5,8.3 8,7C6.74,7.65 5.37,8 4,8H2V6H4C5.39,6 6.78,5.53 8,4.67C10.44,6.38 13.56,6.38 16,4.67C17.22,5.53 18.61,6 20,6M20,18H22V20H20C18.62,20 17.26,19.65 16,19C13.5,20.3 10.5,20.3 8,19C6.74,19.65 5.37,20 4,20H2V18H4C5.39,18 6.78,17.53 8,16.67C10.44,18.38 13.56,18.38 16,16.67C17.22,17.53 18.61,18 20,18Z" fill="#727272"/>
+<clipPath id="c8-clip8"><rect x="53" y="477" width="64.88" height="20"/></clipPath>
+<g clip-path="url(#c8-clip8)">
+<text x="53" y="491.75" font-size="14" font-weight="400" fill="#212121">Rinse hold</text>
+</g>
+<rect x="204" y="465" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(216 477) scale(0.83)" d="M21 6C19.34 6 18 7.34 18 9V13C18 13.55 17.55 14 17 14V10C17 8.34 15.66 7 14 7H10C8.34 7 7 8.34 7 10H9C9 9.45 9.45 9 10 9H14C14.55 9 15 9.45 15 10V11H6C3.79 11 2 12.79 2 15V18H17V16C18.66 16 20 14.66 20 13V9C20 8.45 20.45 8 21 8H22V6H21M15 16H4V15C4 13.9 4.9 13 6 13H15V16Z" fill="#727272"/>
+<clipPath id="c8-clip9"><rect x="244" y="477" width="75.62" height="20"/></clipPath>
+<g clip-path="url(#c8-clip9)">
+<text x="244" y="491.75" font-size="14" font-weight="400" fill="#212121">Less ironing</text>
+</g>
+<rect x="13" y="517" width="310" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(134.55 528) scale(0.83)" d="M14,19H18V5H14M6,19H10V5H6V19Z" fill="#212121"/>
+<clipPath id="c8-clip10"><rect x="162.55" y="528" width="38.91" height="20"/></clipPath>
+<g clip-path="url(#c8-clip10)">
+<text x="162.55" y="542.75" font-size="14" font-weight="500" fill="#212121">Pause</text>
+</g>
+<rect x="331" y="517" width="56" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(349 528) scale(0.83)" d="M18,18H6V6H18V18Z" fill="#212121"/>
+<rect x="13.5" y="571.5" width="109.14" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+<path transform="translate(22 578) scale(0.75)" d="M16 11H18V13H16V11M12 3H19A2 2 0 0 1 21 5V19H22V21H2V19H10V5A2 2 0 0 1 12 3M12 5V19H19V5M6.2 5H2.8V4.5A1.7 1.7 0 0 1 6.2 4.5M7 5V4.5A2.5 2.5 0 0 0 2 4.5V5A1 1 0 0 0 1 6V10A1 1 0 0 0 2 11H7A1 1 0 0 0 8 10V6A1 1 0 0 0 7 5" fill="#727272"/>
+<text x="46" y="591" font-size="12" font-weight="500" fill="#212121">Door locked</text>
 </g></g>
 <g transform="translate(416 2352)"><rect x="0" y="0" width="400" height="1076" rx="12" fill="#ffffff"/>
 <rect x="0.5" y="0.5" width="399" height="1075" rx="11.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
@@ -1075,9 +1168,9 @@
 </g>
 <text x="247.42" y="546.5" font-size="14" font-weight="400" fill="#212121">212.4 kWh · 16,380 L</text>
 </g></g>
-<g transform="translate(1248 2352)"><rect x="0" y="0" width="400" height="210" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="399" height="209" rx="11.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<clipPath id="c11-clip0"><rect x="0" y="0" width="400" height="210" rx="12"/></clipPath>
+<g transform="translate(1248 2352)"><rect x="0" y="0" width="400" height="364" rx="12" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="399" height="363" rx="11.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+<clipPath id="c11-clip0"><rect x="0" y="0" width="400" height="364" rx="12"/></clipPath>
 <g clip-path="url(#c11-clip0)">
 <rect x="13" y="15" width="36" height="36" rx="18" fill="#2196f3" fill-opacity="0.2"/>
 <path transform="translate(19 21) scale(1)" d="M14.83,11.17C16.39,12.73 16.39,15.27 14.83,16.83C13.27,18.39 10.73,18.39 9.17,16.83L14.83,11.17M6,2H18A2,2 0 0,1 20,4V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2M7,4A1,1 0 0,0 6,5A1,1 0 0,0 7,6A1,1 0 0,0 8,5A1,1 0 0,0 7,4M10,4A1,1 0 0,0 9,5A1,1 0 0,0 10,6A1,1 0 0,0 11,5A1,1 0 0,0 10,4M12,8A6,6 0 0,0 6,14A6,6 0 0,0 12,20A6,6 0 0,0 18,14A6,6 0 0,0 12,8Z" fill="#2196f3"/>
@@ -1098,20 +1191,51 @@
 <g clip-path="url(#c11-clip3)">
 <rect x="13" y="91" width="231.88" height="8" rx="4" fill="#2196f3"/>
 </g>
-<rect x="13" y="111" width="310" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
-<path transform="translate(134.55 122) scale(0.83)" d="M14,19H18V5H14M6,19H10V5H6V19Z" fill="#212121"/>
-<clipPath id="c11-clip4"><rect x="162.55" y="122" width="38.91" height="20"/></clipPath>
+<path transform="translate(13 121) scale(1)" d="M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z" fill="#727272"/>
+<clipPath id="c11-clip4"><rect x="49" y="122" width="27.31" height="20"/></clipPath>
 <g clip-path="url(#c11-clip4)">
-<text x="162.55" y="136.75" font-size="14" font-weight="500" fill="#212121">Pause</text>
+<text x="49" y="136.75" font-size="14" font-weight="400" fill="#212121">Spin</text>
 </g>
-<rect x="331" y="111" width="56" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
-<path transform="translate(349 122) scale(0.83)" d="M18,18H6V6H18V18Z" fill="#212121"/>
-<rect x="13.5" y="165.5" width="109.14" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<path transform="translate(22 172) scale(0.75)" d="M16 11H18V13H16V11M12 3H19A2 2 0 0 1 21 5V19H22V21H2V19H10V5A2 2 0 0 1 12 3M12 5V19H19V5M6.2 5H2.8V4.5A1.7 1.7 0 0 1 6.2 4.5M7 5V4.5A2.5 2.5 0 0 0 2 4.5V5A1 1 0 0 0 1 6V10A1 1 0 0 0 2 11H7A1 1 0 0 0 8 10V6A1 1 0 0 0 7 5" fill="#727272"/>
-<text x="46" y="185" font-size="12" font-weight="500" fill="#212121">Door locked</text>
-<rect x="131.64" y="165.5" width="126.13" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
-<path transform="translate(140.14 172) scale(0.75)" d="M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z" fill="#727272"/>
-<text x="164.14" y="185" font-size="12" font-weight="400" fill="#727272">Spin</text>
-<text x="193.55" y="185" font-size="12" font-weight="500" fill="#212121">1400 rpm</text>
+<rect x="223" y="111" width="164" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(234 122) scale(0.83)" d="M19,13H5V11H19V13Z" fill="#212121"/>
+<text x="274.84" y="137" font-size="14" font-weight="500" fill="#212121">1400 rpm</text>
+<g opacity="0.35">
+<path transform="translate(356 122) scale(0.83)" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="#212121"/>
+</g>
+<rect x="13" y="161" width="183" height="44" rx="12" fill="#2196f3" fill-opacity="0.2"/>
+<path transform="translate(25 173) scale(0.83)" d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z" fill="#2196f3"/>
+<clipPath id="c11-clip5"><rect x="53" y="173" width="34.86" height="20"/></clipPath>
+<g clip-path="url(#c11-clip5)">
+<text x="53" y="187.75" font-size="14" font-weight="400" fill="#212121">Silent</text>
+</g>
+<rect x="204" y="161" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(216 173) scale(0.83)" d="M12 18C12 18.7 12.12 19.36 12.34 20C12.23 20 12.12 20 12 20C8.69 20 6 17.31 6 14C6 10 12 3.25 12 3.25S16.31 8.1 17.62 12C14.5 12.22 12 14.82 12 18M19 17V14H17V17H14V19H17V22H19V19H22V17H19Z" fill="#727272"/>
+<clipPath id="c11-clip6"><rect x="244" y="173" width="67.21" height="20"/></clipPath>
+<g clip-path="url(#c11-clip6)">
+<text x="244" y="187.75" font-size="14" font-weight="400" fill="#212121">Water Plus</text>
+</g>
+<rect x="13" y="213" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(25 225) scale(0.83)" d="M20,12H22V14H20C18.62,14 17.26,13.65 16,13C13.5,14.3 10.5,14.3 8,13C6.74,13.65 5.37,14 4,14H2V12H4C5.39,12 6.78,11.53 8,10.67C10.44,12.38 13.56,12.38 16,10.67C17.22,11.53 18.61,12 20,12M20,6H22V8H20C18.62,8 17.26,7.65 16,7C13.5,8.3 10.5,8.3 8,7C6.74,7.65 5.37,8 4,8H2V6H4C5.39,6 6.78,5.53 8,4.67C10.44,6.38 13.56,6.38 16,4.67C17.22,5.53 18.61,6 20,6M20,18H22V20H20C18.62,20 17.26,19.65 16,19C13.5,20.3 10.5,20.3 8,19C6.74,19.65 5.37,20 4,20H2V18H4C5.39,18 6.78,17.53 8,16.67C10.44,18.38 13.56,18.38 16,16.67C17.22,17.53 18.61,18 20,18Z" fill="#727272"/>
+<clipPath id="c11-clip7"><rect x="53" y="225" width="64.88" height="20"/></clipPath>
+<g clip-path="url(#c11-clip7)">
+<text x="53" y="239.75" font-size="14" font-weight="400" fill="#212121">Rinse hold</text>
+</g>
+<rect x="204" y="213" width="183" height="44" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(216 225) scale(0.83)" d="M21 6C19.34 6 18 7.34 18 9V13C18 13.55 17.55 14 17 14V10C17 8.34 15.66 7 14 7H10C8.34 7 7 8.34 7 10H9C9 9.45 9.45 9 10 9H14C14.55 9 15 9.45 15 10V11H6C3.79 11 2 12.79 2 15V18H17V16C18.66 16 20 14.66 20 13V9C20 8.45 20.45 8 21 8H22V6H21M15 16H4V15C4 13.9 4.9 13 6 13H15V16Z" fill="#727272"/>
+<clipPath id="c11-clip8"><rect x="244" y="225" width="75.62" height="20"/></clipPath>
+<g clip-path="url(#c11-clip8)">
+<text x="244" y="239.75" font-size="14" font-weight="400" fill="#212121">Less ironing</text>
+</g>
+<rect x="13" y="265" width="310" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(134.55 276) scale(0.83)" d="M14,19H18V5H14M6,19H10V5H6V19Z" fill="#212121"/>
+<clipPath id="c11-clip9"><rect x="162.55" y="276" width="38.91" height="20"/></clipPath>
+<g clip-path="url(#c11-clip9)">
+<text x="162.55" y="290.75" font-size="14" font-weight="500" fill="#212121">Pause</text>
+</g>
+<rect x="331" y="265" width="56" height="42" rx="12" fill="#bdbdbd" fill-opacity="0.2"/>
+<path transform="translate(349 276) scale(0.83)" d="M18,18H6V6H18V18Z" fill="#212121"/>
+<rect x="13.5" y="319.5" width="109.14" height="31" rx="15.5" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+<path transform="translate(22 326) scale(0.75)" d="M16 11H18V13H16V11M12 3H19A2 2 0 0 1 21 5V19H22V21H2V19H10V5A2 2 0 0 1 12 3M12 5V19H19V5M6.2 5H2.8V4.5A1.7 1.7 0 0 1 6.2 4.5M7 5V4.5A2.5 2.5 0 0 0 2 4.5V5A1 1 0 0 0 1 6V10A1 1 0 0 0 2 11H7A1 1 0 0 0 8 10V6A1 1 0 0 0 7 5" fill="#727272"/>
+<text x="46" y="339" font-size="12" font-weight="500" fill="#212121">Door locked</text>
 </g></g>
 </svg>

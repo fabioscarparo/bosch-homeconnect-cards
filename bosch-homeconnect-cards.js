@@ -10,7 +10,7 @@
  * MIT License - Copyright (c) 2026 Fabio Scarparo
  */
 
-const VERSION = "0.13.2";
+const VERSION = "0.14.0";
 const DOMAIN = "homeconnect_ws";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
@@ -2844,7 +2844,7 @@ const PROGRAM_LABELS = {
     "dryer:coldrefresh": "Refresh freddo",
     "dryer:connecteddry": "Smart Dry",
     "dryer:delicates": "Delicati",
-    "dryer:depthcare": "Cura profonda",
+    "dryer:depthcare": "Manutenzione: Cura profonda",
     "dryer:downfeathers": "Piumini",
     "dryer:mix": "Carico misto",
     "dryer:cottoneco": "Eco",
@@ -2854,7 +2854,7 @@ const PROGRAM_LABELS = {
     "dryer:inbasketplushtoys": "Peluches con cestello",
     "dryer:jeans": "Jeans",
     "dryer:pillow": "Piumini",
-    "dryer:quickcare": "Cura rapida",
+    "dryer:quickcare": "Manutenzione: Cura rapida",
     "dryer:shirtblouses": "Camicie",
     "dryer:silentdry": "Silent dry",
     "dryer:sportswear": "Sport/Fitness",
@@ -3035,7 +3035,7 @@ const PROGRAM_LABELS = {
     "dryer:coldrefresh": "Cold refresh",
     "dryer:connecteddry": "Connected Dry",
     "dryer:delicates": "Delicates",
-    "dryer:depthcare": "Deep care",
+    "dryer:depthcare": "Maintenance: Deep care",
     "dryer:downfeathers": "Down",
     "dryer:cottoneco": "Eco cotton",
     "dryer:ecocottoneu23": "Eco cotton",
@@ -3044,7 +3044,7 @@ const PROGRAM_LABELS = {
     "dryer:inbasketplushtoys": "Soft toys in basket",
     "dryer:jeans": "Jeans",
     "dryer:pillow": "Pillows",
-    "dryer:quickcare": "Quick care",
+    "dryer:quickcare": "Maintenance: Quick care",
     "dryer:shirtblouses": "Shirts",
     "dryer:silentdry": "Silent Dry",
     "dryer:sportswear": "Sportswear",
@@ -3237,7 +3237,7 @@ const PROGRAM_LABELS = {
     "dryer:coldrefresh": "Kalt auffrischen",
     "dryer:connecteddry": "Connected Dry",
     "dryer:delicates": "Feinwäsche",
-    "dryer:depthcare": "Tiefenpflege",
+    "dryer:depthcare": "Wartung: Tiefenpflege",
     "dryer:downfeathers": "Daunen",
     "dryer:cottoneco": "Baumwolle Eco",
     "dryer:ecocottoneu23": "Baumwolle Eco",
@@ -3246,7 +3246,7 @@ const PROGRAM_LABELS = {
     "dryer:inbasketplushtoys": "Kuscheltiere im Korb",
     "dryer:jeans": "Jeans",
     "dryer:pillow": "Kopfkissen",
-    "dryer:quickcare": "Schnellpflege",
+    "dryer:quickcare": "Wartung: Schnellpflege",
     "dryer:shirtblouses": "Hemden/Blusen",
     "dryer:silentdry": "Silent Dry",
     "dryer:sportswear": "Sportbekleidung",
@@ -3393,7 +3393,7 @@ const PROGRAM_LABELS = {
     "dryer:coldrefresh": "Studené osvieženie",
     "dryer:connecteddry": "Connected Dry",
     "dryer:delicates": "Jemná bielizeň",
-    "dryer:depthcare": "Intenzívna starostlivosť",
+    "dryer:depthcare": "Údržba: Intenzívna starostlivosť",
     "dryer:downfeathers": "Páperie",
     "dryer:cottoneco": "Eco bavlna",
     "dryer:ecocottoneu23": "Eco bavlna",
@@ -3402,7 +3402,7 @@ const PROGRAM_LABELS = {
     "dryer:inbasketplushtoys": "Plyšové hračky v košíku",
     "dryer:jeans": "Džínsy",
     "dryer:pillow": "Vankúše",
-    "dryer:quickcare": "Rýchla starostlivosť",
+    "dryer:quickcare": "Údržba: Rýchla starostlivosť",
     "dryer:shirtblouses": "Košele/Blúzky",
     "dryer:silentdry": "Tiché sušenie",
     "dryer:sportswear": "Športové oblečenie",
@@ -3549,7 +3549,7 @@ const PROGRAM_LABELS = {
     "dryer:coldrefresh": "Koud opfrissen",
     "dryer:connecteddry": "Slim drogen",
     "dryer:delicates": "Fijne was",
-    "dryer:depthcare": "Intensieve verzorging",
+    "dryer:depthcare": "Onderhoud: Intensieve verzorging",
     "dryer:downfeathers": "Dons",
     "dryer:cottoneco": "Katoen Eco",
     "dryer:ecocottoneu23": "Katoen Eco",
@@ -3558,7 +3558,7 @@ const PROGRAM_LABELS = {
     "dryer:inbasketplushtoys": "Knuffels in de droogkorf",
     "dryer:jeans": "Jeans",
     "dryer:pillow": "Kussens",
-    "dryer:quickcare": "Snelle verzorging",
+    "dryer:quickcare": "Onderhoud: Snelle verzorging",
     "dryer:shirtblouses": "Overhemden/blouses",
     "dryer:silentdry": "Stil drogen",
     "dryer:sportswear": "Sportkleding",
@@ -3705,7 +3705,7 @@ const PROGRAM_LABELS = {
     "dryer:coldrefresh": "Rafraîchir à froid",
     "dryer:connecteddry": "Connected Dry",
     "dryer:delicates": "Délicat",
-    "dryer:depthcare": "Soin en profondeur",
+    "dryer:depthcare": "Entretien : Soin en profondeur",
     "dryer:downfeathers": "Duvet",
     "dryer:cottoneco": "Coton Eco",
     "dryer:ecocottoneu23": "Coton Eco",
@@ -3714,7 +3714,7 @@ const PROGRAM_LABELS = {
     "dryer:inbasketplushtoys": "Peluches en panier",
     "dryer:jeans": "Jeans",
     "dryer:pillow": "Oreillers",
-    "dryer:quickcare": "Soin rapide",
+    "dryer:quickcare": "Entretien : Soin rapide",
     "dryer:shirtblouses": "Chemises / Chemisiers",
     "dryer:silentdry": "Séchage silencieux",
     "dryer:sportswear": "Vêtements de sport",
@@ -3907,7 +3907,7 @@ const PROGRAM_LABELS = {
     "dryer:coldrefresh": "Studené osvěžení",
     "dryer:connecteddry": "Connected Dry",
     "dryer:delicates": "Jemné prádlo",
-    "dryer:depthcare": "Intenzivní péče",
+    "dryer:depthcare": "Údržba: Intenzivní péče",
     "dryer:downfeathers": "Peří",
     "dryer:cottoneco": "Eco bavlna",
     "dryer:ecocottoneu23": "Eco bavlna",
@@ -3916,7 +3916,7 @@ const PROGRAM_LABELS = {
     "dryer:inbasketplushtoys": "Plyšové hračky v koši",
     "dryer:jeans": "Džíny",
     "dryer:pillow": "Polštáře",
-    "dryer:quickcare": "Rychlá péče",
+    "dryer:quickcare": "Údržba: Rychlá péče",
     "dryer:shirtblouses": "Košile/Halenky",
     "dryer:silentdry": "Tiché sušení",
     "dryer:sportswear": "Sportovní oblečení",
@@ -4109,7 +4109,7 @@ const PROGRAM_LABELS = {
     "dryer:coldrefresh": "Освежавање без загревања",
     "dryer:connecteddry": "Connected Dry",
     "dryer:delicates": "Осетљиво",
-    "dryer:depthcare": "Дубинска нега",
+    "dryer:depthcare": "Одржавање: Дубинска нега",
     "dryer:downfeathers": "Перјана гардероба",
     "dryer:cottoneco": "Памук Еко",
     "dryer:ecocottoneu23": "Памук Еко (ЕУ 2023)",
@@ -4118,7 +4118,7 @@ const PROGRAM_LABELS = {
     "dryer:inbasketplushtoys": "Плишане играчке у корпи",
     "dryer:jeans": "Џинс",
     "dryer:pillow": "Јастуци",
-    "dryer:quickcare": "Брза нега",
+    "dryer:quickcare": "Одржавање: Брза нега",
     "dryer:shirtblouses": "Кошуље/блузе",
     "dryer:silentdry": "Тихо сушење",
     "dryer:sportswear": "Спортска гардероба",
@@ -4308,7 +4308,7 @@ const PROGRAM_LABELS = {
     "dryer:coldrefresh": "Osvežavanje bez zagrevanja",
     "dryer:connecteddry": "Connected Dry",
     "dryer:delicates": "Osetljivo",
-    "dryer:depthcare": "Dubinska nega",
+    "dryer:depthcare": "Održavanje: Dubinska nega",
     "dryer:downfeathers": "Perjana garderoba",
     "dryer:cottoneco": "Pamuk Eko",
     "dryer:ecocottoneu23": "Pamuk Eko (EU 2023)",
@@ -4317,7 +4317,7 @@ const PROGRAM_LABELS = {
     "dryer:inbasketplushtoys": "Plišane igračke u korpi",
     "dryer:jeans": "Džins",
     "dryer:pillow": "Jastuci",
-    "dryer:quickcare": "Brza nega",
+    "dryer:quickcare": "Održavanje: Brza nega",
     "dryer:shirtblouses": "Košulje/bluze",
     "dryer:silentdry": "Tiho sušenje",
     "dryer:sportswear": "Sportska garderoba",
@@ -4533,6 +4533,8 @@ const OPTION_META = {
   switch_laundry_disinfectant: { icon: "mdi:bottle-tonic-plus-outline", it: "Disinfettante", en: "Disinfectant", de: "Desinfektion", sk: "Dezinfekčný prostriedok", nl: "Desinfectiemiddel", fr: "Désinfectant", cs: "Dezinfekční prostředek", sr: "Средство за дезинфекцију", "sr-Latn": "Sredstvo za dezinfekciju" },
   switch_laundry_low_temperature_hygiene: { icon: "mdi:shield-check-outline", it: "Igiene a bassa temperatura", en: "Low temperature hygiene", de: "Hygiene bei niedriger Temperatur", sk: "Hygiena pri nízkej teplote", nl: "Hygiëne bij lage temperatuur", fr: "Hygiène basse température", cs: "Hygiena při nízké teplotě", sr: "Хигијена на ниским температурама", "sr-Latn": "Higijena na niskim temperaturama" },
   switch_laundry_rinse_plus: { icon: "mdi:water-sync", it: "Risciacquo extra", en: "Rinse plus", de: "Spülen Plus", sk: "Prídavné plákanie", nl: "Extra spoelen", fr: "Rinçage plus", cs: "Extra máchání", sr: "Додатно испирање", "sr-Latn": "Dodatno ispiranje" },
+  switch_laundry_idos1_active: { icon: "mdi:bottle-tonic-outline", it: "i-DOS 1", en: "i-DOS 1", de: "i-DOS 1", sk: "i-DOS 1", nl: "i-DOS 1", fr: "i-DOS 1", cs: "i-DOS 1", sr: "i-DOS 1", "sr-Latn": "i-DOS 1", live: true },
+  switch_laundry_idos2_active: { icon: "mdi:bottle-tonic-outline", it: "i-DOS 2", en: "i-DOS 2", de: "i-DOS 2", sk: "i-DOS 2", nl: "i-DOS 2", fr: "i-DOS 2", cs: "i-DOS 2", sr: "i-DOS 2", "sr-Latn": "i-DOS 2", live: true },
   switch_half_load: { icon: "mdi:circle-half-full", it: "Mezzo carico", en: "Half load", de: "Halbe Beladung", sk: "Polovičná náplň", nl: "Halve belading", fr: "Demi-charge", cs: "Poloviční náplň", sr: "Половично пуњење", "sr-Latn": "Polovično punjenje" },
   // Dryer options
   switch_laundry_gentle: { icon: "mdi:feather", it: "Delicato", en: "Gentle", de: "Schonen", sk: "Šetrné", nl: "Behoedzaam", fr: "Délicat", cs: "Šetrné", sr: "Благо сушење", "sr-Latn": "Blago sušenje" },
@@ -5887,6 +5889,11 @@ class HomeConnectCard extends HTMLElement {
       .map(([key]) => key);
   }
 
+  // An option that stays a switch while a program runs
+  _liveOption(key) {
+    return !!OPTION_META[key]?.live;
+  }
+
   // `first`: buttons a card adds before the option switches, already rendered
   _options(d, keys = this._optionKeys(), first = []) {
     const items = keys
@@ -5897,7 +5904,7 @@ class HomeConnectCard extends HTMLElement {
         const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
         const label = meta[this._lang] || this._entityName(stateObj);
         const icon = meta.icon || stateObj.attributes.icon || "mdi:tune-variant";
-        const disabled = (d.running && !meta.live) || (d.blocked && !(d.pickStarts && meta.live)) || this.locked(key);
+        const disabled = (d.running && !this._liveOption(key)) || (d.blocked && !(d.pickStarts && meta.live)) || this.locked(key);
         return `
           <button class="ctrl opt ${on ? "active" : ""}" data-action="toggle" data-key="${esc(key)}" aria-pressed="${on}" ${disabled ? "disabled" : ""}>
             <ha-icon icon="${esc(icon)}"></ha-icon><span>${esc(label)}</span>
@@ -6001,13 +6008,14 @@ class HomeConnectCard extends HTMLElement {
       </div>`;
   }
 
-  _optionStepper(key, { label, icon, format }) {
+  // `live`: the value can change while a program runs
+  _optionStepper(key, { label, icon, format, live = false }) {
     const stateObj = this.st(key);
     if (!stateObj || UNAVAILABLE.has(stateObj.state)) return "";
     const options = stepOptions(key, stateObj.attributes.options);
     const current = this._pendingVal(stateObj.entity_id) ?? stateObj.state;
     const index = options.indexOf(current);
-    const off = this._d.running || this._d.blocked || this.locked(key);
+    const off = (this._d.running && !live) || this._d.blocked || this.locked(key);
     return this._stepperRow({
       label,
       icon,
@@ -6677,6 +6685,10 @@ class HomeConnectCard extends HTMLElement {
       const group = programInfo(option).group;
       (groups[group] ||= []).push({ option, label });
     }
+    // The integrations sort by the internal key, which can be far from the name shown
+    if (this.kind === "washer" || this.kind === "dryer") {
+      groups.other?.sort((a, b) => a.label.localeCompare(b.label, this._lang, { numeric: true }));
+    }
     const names = GROUP_ORDER.filter((g) => groups[g]);
     if (!names.length) return `<div class="nothing">${esc(this._t("no_results"))}</div>`;
     const showHeaders = names.length > 1;
@@ -6720,10 +6732,25 @@ class CycleCard extends HomeConnectCard {
     return { remaining, estimate, expected, startIn, progress };
   }
 
+  // What a control needs to be there: while a program runs, only what the appliance still lets
+  // change. The fork marks the rest as read-only, chris-mc1 makes it unavailable.
+  _changeable(key) {
+    return this.ok(key) && (!this._d.running || !(this._d.blocked || this.locked(key)));
+  }
+
+  // Washers and dryers tell which options can still change, dishwashers have a fixed list
+  _liveOption(key) {
+    return super._liveOption(key) || (this.kind !== "dishwasher" && this._changeable(key));
+  }
+
+  _liveOptionKeys() {
+    return this._optionKeys().filter((key) => this._liveOption(key));
+  }
+
   // The options turned on, as badges while the program runs and their switches are hidden
-  _optionBadges(keys = this._optionKeys()) {
-    return keys
-      .filter((key) => this.on(key))
+  _optionBadges() {
+    return this._optionKeys()
+      .filter((key) => this.on(key) && !this._liveOption(key))
       .map((key) => {
         const meta = OPTION_META[key] || {};
         const stateObj = this.st(key);
@@ -6856,14 +6883,15 @@ class WasherCard extends CycleCard {
             format: (option) => this._temperatureText(option),
           })
         : "",
-      idle
+      this._changeable("select_laundry_spin_speed")
         ? this._optionStepper("select_laundry_spin_speed", {
             label: this._t("spin"),
             icon: "mdi:rotate-right",
             format: (option) => this._spinText(option),
+            live: true,
           })
         : "",
-      idle ? this._options(d) : "",
+      this._options(d, d.running ? this._liveOptionKeys() : this._optionKeys()),
       idle
         ? this._segmented("select_laundry_rinseplus", {
             label: this._t("rinse_plus"),
@@ -6955,7 +6983,7 @@ class WasherCard extends CycleCard {
       );
     }
     // With a spin speed select the stepper shows it already
-    if (!d.collapsed && this.ok("sensor_laundry_spin_speed") && (d.running || !this.ok("select_laundry_spin_speed"))) {
+    if (!d.collapsed && this.ok("sensor_laundry_spin_speed") && !this._changeable("select_laundry_spin_speed")) {
       badges.push(
         this._badge("mdi:rotate-right", this._spinBadgeText(), {
           key: "sensor_laundry_spin_speed",
@@ -6963,7 +6991,7 @@ class WasherCard extends CycleCard {
         }),
       );
     }
-    if (!d.running) badges.push(...this._lastCycleBadges());
+    badges.push(...(d.running ? this._optionBadges() : this._lastCycleBadges()));
     return badges;
   }
 }
@@ -7021,21 +7049,22 @@ class DryerCard extends CycleCard {
 
   _wrinkleButton(d) {
     const wrinkle = this._wrinkle();
-    if (!wrinkle?.canTurnOff || !wrinkle.durations.length) return "";
+    if (!wrinkle?.canTurnOff || !wrinkle.durations.length || !this._changeable("select_laundry_wrinkle_guard")) return "";
     const on = wrinkle.current !== "off";
     return `
-      <button class="ctrl opt ${on ? "active" : ""}" data-action="wrinkle-toggle" aria-pressed="${on}" ${d.running || d.blocked || this.locked("select_laundry_wrinkle_guard") ? "disabled" : ""}>
+      <button class="ctrl opt ${on ? "active" : ""}" data-action="wrinkle-toggle" aria-pressed="${on}" ${d.blocked || this.locked("select_laundry_wrinkle_guard") ? "disabled" : ""}>
         <ha-icon icon="mdi:hanger"></ha-icon><span>${esc(this._t("wrinkle_guard"))}</span>
       </button>`;
   }
 
   _wrinkleDuration() {
     const wrinkle = this._wrinkle();
-    if (!wrinkle || wrinkle.current === "off") return "";
+    if (!wrinkle || wrinkle.current === "off" || !this._changeable("select_laundry_wrinkle_guard")) return "";
     return this._optionStepper("select_laundry_wrinkle_guard", {
       label: this._t(wrinkle.canTurnOff ? "wrinkle_duration" : "wrinkle_guard"),
       icon: "mdi:timer-sand",
       format: (option) => this._wrinkleText(option),
+      live: true,
     });
   }
 
@@ -7072,8 +7101,8 @@ class DryerCard extends CycleCard {
             format: (option) => this._spinText(option),
           })
         : "",
-      idle ? this._options(d, this._optionKeys(), [this._wrinkleButton(d)]) : "",
-      idle ? this._wrinkleDuration() : "",
+      this._options(d, idle ? this._optionKeys() : this._liveOptionKeys(), [this._wrinkleButton(d)]),
+      this._wrinkleDuration(),
       idle
         ? this._stepper("number_duration", {
             label: this._t("duration"),
@@ -7114,8 +7143,8 @@ class DryerCard extends CycleCard {
     const badges = [this._doorBadge(), this._loadRecommendationBadge(d)];
     // Only while it's on, like the lock on the dryer's display
     if (this.on("switch_child_lock")) badges.push(this._badge("mdi:lock-outline", this._t("child_lock"), { key: "switch_child_lock" }));
-    // While the program runs the controls are hidden: its drying level, the options turned on
-    // and the wrinkle guard stay in sight
+    // While the program runs its drying level, the options turned on and the wrinkle guard stay
+    // in sight, also when they can't change any more
     if (d.running) {
       const target = this.val("select_laundry_drying_target");
       if (this.ok("select_laundry_drying_target")) {
@@ -7127,7 +7156,7 @@ class DryerCard extends CycleCard {
       }
       badges.push(...this._optionBadges());
       const wrinkle = this.val("select_laundry_wrinkle_guard");
-      if (this.ok("select_laundry_wrinkle_guard") && wrinkle !== "off") {
+      if (this.ok("select_laundry_wrinkle_guard") && wrinkle !== "off" && !this._changeable("select_laundry_wrinkle_guard")) {
         badges.push(
           this._badge("mdi:hanger", this._wrinkleText(wrinkle), {
             key: "select_laundry_wrinkle_guard",
@@ -7143,11 +7172,6 @@ class DryerCard extends CycleCard {
 
 class DishwasherCard extends CycleCard {
   static kind = "dishwasher";
-
-  // The options a program can change while it runs, like Silence on demand and VarioSpeed Plus
-  _liveOptionKeys() {
-    return this._optionKeys().filter((key) => OPTION_META[key]?.live);
-  }
 
   _controls(d) {
     return [
@@ -7202,10 +7226,7 @@ class DishwasherCard extends CycleCard {
       }
     }
     // The other options turned on stay in sight while the program runs
-    if (d.running) {
-      const live = this._liveOptionKeys();
-      badges.push(...this._optionBadges(this._optionKeys().filter((key) => !live.includes(key))));
-    }
+    if (d.running) badges.push(...this._optionBadges());
     if (!d.running) badges.push(...this._lastCycleBadges());
     return badges;
   }

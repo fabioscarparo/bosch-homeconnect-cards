@@ -175,8 +175,9 @@ Connect app: temperature, spin speed, options such as **SpeedPerfect**,
 **Silent** or **Mini**, extra rinses, pre-treatment and soak, stain
 treatment and duration, each one only when the program allows it. The card
 also shows the recommended load. While the program runs you can pause it,
-resume it or stop it, and the card tells you when laundry can still be
-added.
+resume it or stop it, and change what the washer still allows, such as the
+spin speed, **i-DOS 2** or **Rinse hold**. The other options turned on stay
+in sight, and the card tells you when laundry can still be added.
 
 The **Last cycle** badge shows the energy and water of the last program.
 Tap it, or the **Consumption** badge when there's no last cycle, to see the
@@ -196,9 +197,10 @@ cooling down, wrinkle guard. Before starting you choose the program, the
 **drying level** from iron dry to extra dry, the **wrinkle guard** and how
 long it lasts, options such as **Gentle**, **Half load** and
 **SpeedPerfect**, the duration of the time programs and the delayed start.
-While it runs, the drying level and the wrinkle guard stay in sight. The
-card reminds you to empty the condensate container, clean the lint filter
-and refill the refresher.
+While it runs, the drying level and the options turned on stay in sight,
+and you can change the wrinkle guard if the dryer allows it. The card
+reminds you to empty the condensate container, clean the lint filter and
+refill the refresher.
 
 The energy of the last cycle and the consumption sheet show up only on
 dryers that report their energy: the Bosch WRB247C0IT behind these images
