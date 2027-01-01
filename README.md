@@ -335,6 +335,7 @@ care of all of it, also after migrating from one to the other.
 | Favourites by name | When known at setup | When known at setup, always from 2.0.0b7 |
 | Confirm the end of a program, on washers that wait for it | No | From 2.0.0b7 |
 | Washer and hob problem alerts | No | From 2.0.0b7 |
+| Alert for the problem that stops the appliance, such as AquaStop | No | From 2.0.0b1 |
 
 ## Optional features
 
@@ -357,6 +358,7 @@ device pages tidy and the database small.
 | Hint when remote start is off | Remote start allowed | With chris-mc1 |
 | Washer alerts for a power cut, missing warm water and a blocked circulation pump | The washer problem sensors, on the vemboy200 fork from 2.0.0b7 | Yes |
 | Hob alerts for overheating, the operating time limit and the supply voltage | The hob problem sensors, on the vemboy200 fork from 2.0.0b7 | Yes |
+| Alert for any other problem that stops the appliance, such as a blocked drain pump | Problem, on the vemboy200 fork from 2.0.0b1 | No |
 
 ### Enabling a disabled entity
 

@@ -5592,7 +5592,9 @@ class HomeConnectCard extends HTMLElement {
   }
 
   on(key) {
-    return this.val(key) === "on";
+    const on = this.val(key) === "on";
+    if (on) this._shown?.add(key);
+    return on;
   }
 
   // The fork marks what the appliance won't let change right now as readonly, like an option
@@ -5710,7 +5712,7 @@ class HomeConnectCard extends HTMLElement {
     if (!Object.keys(this._found).length) return this._placeholder(this._t("device_missing"));
     const d = this._derive();
     this._d = d;
-    const parts = [this._header(d), this._alerts(d)];
+    const parts = [this._header(d), this._allAlerts(d)];
     parts.push(d.collapsed ? this._offBody(d) : this._body(d));
     const badges = this._badges(d).filter(Boolean);
     if (badges.length) parts.push(`<div class="badges">${badges.join("")}</div>`);
@@ -5834,6 +5836,19 @@ class HomeConnectCard extends HTMLElement {
 
   _badges() {
     return [];
+  }
+
+  // The card's own alerts, then the problem of the Problem sensor when none of them says it.
+  // The sensor also counts the problems whose own entity is disabled, as most are
+  _allAlerts(d) {
+    const shown = (this._shown = new Set());
+    const alerts = this._alerts(d);
+    this._shown = null;
+    const problem = this.st("sensor_problem");
+    if (!problem || UNAVAILABLE.has(problem.state) || problem.state === "ok" || shown.has(`binary_sensor_${problem.state}`)) {
+      return alerts;
+    }
+    return alerts + this._alert("warning", "mdi:alert-outline", this._fmtState(problem));
   }
 
   // --- Building blocks -------------------------------------------------------
@@ -6960,7 +6975,8 @@ class WasherCard extends CycleCard {
     if (this.on("binary_sensor_laundry_door_open")) alerts.push(this._alert("warning", "mdi:door-open", this._t("alert.close_door")));
     if (this.on("binary_sensor_supply_power_blacked_out")) alerts.push(this._alert("warning", "mdi:flash-off-outline", this._t("alert.power_outage")));
     if (this.on("binary_sensor_warm_water_absent")) alerts.push(this._alert("warning", "mdi:water-thermometer-outline", this._t("alert.warm_water")));
-    if (this.on("binary_sensor_circulation_pump_locked_rotor") || this.on("binary_sensor_circulation_pump_max_torque")) {
+    const pump = ["locked_rotor", "max_torque"].map((part) => this.on(`binary_sensor_circulation_pump_${part}`));
+    if (pump.some(Boolean)) {
       alerts.push(this._alert("error", "mdi:pump", this._t("alert.pump_blocked")));
     }
     if (d.op === "Error") alerts.push(this._alert("error", "mdi:alert-circle-outline", this._t("alert.error")));
@@ -7124,7 +7140,7 @@ class DryerCard extends CycleCard {
     const add = (type, icon, text) => alerts.push(this._alert(type, icon, this._t(text)));
     const any = (...keys) => keys.some((key) => this.on(key));
     if (this.on("binary_sensor_evaporator_frozen")) add("error", "mdi:snowflake-alert", "alert.evaporator");
-    if (d.op === "Error" || this.on("binary_sensor_fatal_error_occurred")) add("error", "mdi:alert-circle-outline", "alert.error");
+    if (this.on("binary_sensor_fatal_error_occurred") || d.op === "Error") add("error", "mdi:alert-circle-outline", "alert.error");
     if (this.on("binary_sensor_program_aborted")) add("warning", "mdi:cancel", "alert.aborted");
     if (this.on("binary_sensor_condensate_container_full")) add("warning", "mdi:cup-water", "alert.condensate");
     // The lint filter has an alert and, on newer dryers, a cleaning reminder: one is enough
