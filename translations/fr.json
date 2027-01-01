@@ -159,7 +159,8 @@
       "idos1_low": "Remplissez i-DOS 1",
       "idos2_low": "Remplissez i-DOS 2",
       "idos_defect": "Le système i-DOS est défectueux",
-      "idos_tray": "Fermez le tiroir i-DOS"
+      "idos_tray": "Fermez le tiroir i-DOS",
+      "drum_clean": "Un nettoyage du tambour est recommandé"
     },
     "hint_remote_start": "Le démarrage à distance est désactivé : activez-le sur l'appareil pour démarrer d'ici",
     "hint_close_door": "Fermez la porte pour démarrer le programme",

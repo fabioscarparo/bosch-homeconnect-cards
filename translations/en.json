@@ -159,7 +159,8 @@
       "idos1_low": "Refill i-DOS 1",
       "idos2_low": "Refill i-DOS 2",
       "idos_defect": "The i-DOS unit is defective",
-      "idos_tray": "Close the i-DOS tray"
+      "idos_tray": "Close the i-DOS tray",
+      "drum_clean": "Drum cleaning is recommended"
     },
     "hint_remote_start": "Remote start is off: turn it on at the appliance to start from here",
     "hint_close_door": "Close the door to start the program",

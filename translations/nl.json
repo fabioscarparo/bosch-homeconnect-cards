@@ -159,7 +159,8 @@
       "idos1_low": "Vul i-DOS 1 bij",
       "idos2_low": "Vul i-DOS 2 bij",
       "idos_defect": "De i-DOS-eenheid is defect",
-      "idos_tray": "Sluit de i-DOS-lade"
+      "idos_tray": "Sluit de i-DOS-lade",
+      "drum_clean": "Trommelreiniging aanbevolen"
     },
     "hint_remote_start": "Start op afstand is uitgeschakeld. Schakel dit in op het apparaat om het vanaf hier te starten",
     "hint_close_door": "Sluit de deur om het programma te starten",

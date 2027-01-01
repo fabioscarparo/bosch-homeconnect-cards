@@ -159,7 +159,8 @@
       "idos1_low": "Riempi il contenitore i-DOS 1",
       "idos2_low": "Riempi il contenitore i-DOS 2",
       "idos_defect": "Il sistema i-DOS è guasto",
-      "idos_tray": "Chiudi il cassetto i-DOS"
+      "idos_tray": "Chiudi il cassetto i-DOS",
+      "drum_clean": "È consigliata la pulizia del cestello"
     },
     "hint_remote_start": "Avvio remoto non attivo: attivalo sull'elettrodomestico per avviare da qui",
     "hint_close_door": "Chiudi la porta per avviare il programma",

@@ -159,7 +159,8 @@
       "idos1_low": "Dopunite i-DOS 1",
       "idos2_low": "Dopunite i-DOS 2",
       "idos_defect": "i-DOS jedinica je neispravna",
-      "idos_tray": "Zatvorite i-DOS fioku"
+      "idos_tray": "Zatvorite i-DOS fioku",
+      "drum_clean": "Preporučuje se čišćenje bubnja"
     },
     "hint_remote_start": "Daljinsko pokretanje je isključeno - aktivirajte ga na aparatu da biste pokrenuli program odavde",
     "hint_close_door": "Zatvorite vrata da biste pokrenuli program",

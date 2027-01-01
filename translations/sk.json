@@ -159,7 +159,8 @@
       "idos1_low": "Doplňte i-DOS 1",
       "idos2_low": "Doplňte i-DOS 2",
       "idos_defect": "Jednotka i-DOS je chybná",
-      "idos_tray": "Zatvorte zásuvku i-DOS"
+      "idos_tray": "Zatvorte zásuvku i-DOS",
+      "drum_clean": "Odporúča sa čistenie bubna"
     },
     "hint_remote_start": "Diaľkový štart je vypnutý. Ak chcete spustiť program odtiaľto, povoľte ho na spotrebiči",
     "hint_close_door": "Pred spustením programu zatvorte dvierka",

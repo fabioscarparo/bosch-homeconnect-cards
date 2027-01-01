@@ -159,7 +159,8 @@
       "idos1_low": "i-DOS 1 nachfüllen",
       "idos2_low": "i-DOS 2 nachfüllen",
       "idos_defect": "Die i-DOS-Einheit ist defekt",
-      "idos_tray": "i-DOS-Schublade schließen"
+      "idos_tray": "i-DOS-Schublade schließen",
+      "drum_clean": "Trommelreinigung empfohlen"
     },
     "hint_remote_start": "Fernstart ist aus: Schalte ihn am Gerät ein, um hier zu starten",
     "hint_close_door": "Schließe die Tür, um das Programm zu starten",

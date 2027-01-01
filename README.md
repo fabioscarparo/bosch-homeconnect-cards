@@ -178,7 +178,8 @@ the program. Before starting you set up the program like in the Home
 Connect app: temperature, spin speed, options such as **SpeedPerfect**,
 **Silent** or **Mini**, extra rinses, pre-treatment and soak, stain
 treatment and duration, each one only when the program allows it. The card
-also shows the recommended load, and warns when i-DOS runs low. While the program runs you can pause it,
+also shows the recommended load, warns when i-DOS runs low and reminds you
+to clean the drum. While the program runs you can pause it,
 resume it or stop it, and change what the washer still allows, such as the
 spin speed, **i-DOS 2** or **Rinse hold**. The other options turned on stay
 in sight, and the card tells you when laundry can still be added.
@@ -371,6 +372,7 @@ device pages tidy and the database small.
 | Oven hints such as "time to turn the food" | The oven event sensors | No |
 | Foam alert on the washer | Foam detection | Yes, on new installs of the vemboy200 fork from 2.0.0b1 |
 | i-DOS running low | i-DOS fill level | No |
+| Reminder to clean the drum | Drum clean reminder | No |
 | i-DOS defect and open tray | The i-DOS problem sensors | Yes |
 | Dishwasher reminders for machine care and filters | The dishwasher reminder sensors | No |
 | Dishwasher alerts for AquaStop, draining, water pressure, voltage and spray arms | The dishwasher problem sensors | Yes |
