@@ -42,6 +42,14 @@
     "weight": "Težina",
     "level": "Stepen",
     "pyrolysis_level": "Stepen pirolize",
+    "probe": "Sonda",
+    "probe_target": "Temperatura jezgra",
+    "today": "Danas",
+    "stop_confirm": "Zaista zaustaviti?",
+    "done_waiting": "Završeno u {t}: vrata još nisu otvorena",
+    "starts_one": "{n} pokretanje",
+    "starts_few": "{n} pokretanja",
+    "starts_other": "{n} pokretanja",
     "preheating": "Prethodno zagrevanje",
     "last_cycle": "Poslednji ciklus",
     "usage": "Potrošnja",
@@ -55,8 +63,8 @@
     "total": "Ukupno",
     "usage_none": "Statistika će biti dostupna nakon što Home Assistant zabeleži prvi ciklus",
     "usage_error": "Nije moguće učitati statistiku iz Home Assistant-a",
-    "forecast_energy": "Predviđena potrošnja energije",
-    "forecast_water": "Predviđena potrošnja vode",
+    "forecast_energy": "Energija (relativno)",
+    "forecast_water": "Voda (relativno)",
     "salt": "So",
     "rinse_aid": "Sredstvo za ispiranje",
     "supply": {
@@ -140,7 +148,25 @@
       "easyclean": "Očistite EasyClean filter",
       "refresher": "Dopunite sredstvo za osvežavanje veša",
       "care_cycle": "Preporučuje se program nege",
-      "evaporator": "Isparivač je zaleđen"
+      "evaporator": "Isparivač je zaleđen",
+      "aqua_stop": "Aktiviran je AquaStop: zatvorite slavinu i proverite curenje",
+      "drain_blocked": "Odvodna pumpa je blokirana",
+      "draining": "Voda ne može da se ispumpa",
+      "water_pressure": "Pritisak vode je prenizak",
+      "low_voltage": "Napon napajanja je prenizak",
+      "calcified": "Na grejaču vode ima kamenca",
+      "arm_blocked": "Prskalica je blokirana",
+      "arm_missing": "Prskalica nije montirana",
+      "arm_error": "Problem sa prskalicom",
+      "care": "Preporučuje se nega mašine",
+      "care_filter": "Preporučuju se nega mašine i čišćenje filtera",
+      "smart_filter": "Očistite filter",
+      "check_filter": "Proverite sistem filtera",
+      "idos1_low": "Dopunite i-DOS 1",
+      "idos2_low": "Dopunite i-DOS 2",
+      "idos_defect": "i-DOS jedinica je neispravna",
+      "idos_tray": "Zatvorite i-DOS fioku",
+      "drum_clean": "Preporučuje se čišćenje bubnja"
     },
     "hint_remote_start": "Daljinsko pokretanje je isključeno - aktivirajte ga na aparatu da biste pokrenuli program odavde",
     "hint_close_door": "Zatvorite vrata da biste pokrenuli program",
@@ -211,6 +237,26 @@
       "SlightlyDampReached": "Blago vlažno",
       "CleaningHeatExchanger": "Čišćenje izmenjivača toplote",
       "LaundryRefreshing": "Osvežavanje veša"
+    },
+    "fridge": {
+      "fridge": "Frižider",
+      "freezer": "Zamrzivač",
+      "chiller": "Zona svežine",
+      "chiller_left": "Leva zona svežine",
+      "chiller_right": "Desna zona svežine",
+      "mode": "Režim",
+      "humidity": "Vlažnost",
+      "dispenser": "Dispenzer",
+      "door_alarm": "{zone}: vrata su predugo otvorena",
+      "temp_alarm": "{zone}: temperatura je previsoka",
+      "filter_full": "Zamenite filter za vodu",
+      "filter_soon": "Filter za vodu je skoro istrošen",
+      "water_expired": "Voda u dispenzeru je stara: istočite malo",
+      "ice_expired": "Led je star: ispraznite posudu",
+      "ice_empty": "Posuda za led je prazna",
+      "water_filter": "Filter za vodu",
+      "defrost": "Odmrzavanje",
+      "sabbath": "Sabat režim"
     },
     "hood": {
       "speed": "Brzina {n}",
@@ -307,7 +353,12 @@
       "color": "Boja",
       "hide_hero": "Kompaktni prikaz",
       "hide_settings": "Sakrij podešavanja aparata",
-      "show_when_off": "Prikaži komande kada je aparat isključen"
+      "show_when_off": "Prikaži komande kada je aparat isključen",
+      "show_temperature": "Prikaži temperaturu pranja",
+      "show_forecast": "Prikaži prognozu energije i vode",
+      "show_today": "Prikaži današnje vreme rada",
+      "confirm_stop": "Pitaj pre zaustavljanja",
+      "show_done_alert": "Prikaži podsetnik o završetku"
     },
     "card": {
       "washer": "Mašina za pranje veša",
@@ -317,6 +368,7 @@
       "hob": "Indukciona ploča za kuvanje",
       "hood": "Aspirator",
       "coffee": "Aparat za kafu",
+      "fridge": "Frižider",
       "description": "Prikaz stanja i upravljanje Bosch Home Connect aparatom"
     }
   },
@@ -556,6 +608,14 @@
     "light_cooking_ambient_lighting": "Ambijentalno osvetljenje",
     "switch_hood_silence_mode": "Tihi režim",
     "switch_hood_boost": "Pojačani režim",
-    "switch_multiple_beverages": "Dve šolje"
+    "switch_multiple_beverages": "Dve šolje",
+    "switch_super_refrigerator": "Super hlađenje",
+    "switch_super_freezer": "Super zamrzavanje",
+    "switch_refrigerator_eco": "Eko",
+    "switch_refrigerator_vacation": "Odmor",
+    "switch_refrigerator_fresh_mode": "Svežina",
+    "switch_refrigerator_dispenser_enabled": "Dispenzer",
+    "switch_refrigerator_dispenser_party_mode": "Režim za zabavu",
+    "light_internal": "Unutrašnje svetlo"
   }
 }

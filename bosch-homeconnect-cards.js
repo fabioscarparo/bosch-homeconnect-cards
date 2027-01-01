@@ -64,6 +64,13 @@ const KINDS = {
     programIcon: "mdi:coffee",
     color: "brown",
   },
+  fridge: {
+    tag: "homeconnect-fridge-card",
+    models: ["FridgeFreezer", "Refrigerator", "Freezer", "Fridge", "WineCooler"],
+    icon: "mdi:fridge-outline",
+    programIcon: "mdi:fridge-outline",
+    color: "light-blue",
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -122,6 +129,14 @@ const STRINGS = {
     weight: "Peso",
     level: "Livello",
     pyrolysis_level: "Livello pirolisi",
+    probe: "Sonda",
+    probe_target: "Temperatura al cuore",
+    today: "Oggi",
+    stop_confirm: "Confermi lo stop?",
+    done_waiting: "Finito alle {t}: sportello non ancora aperto",
+    starts_one: "{n} avvio",
+    starts_few: "{n} avvii",
+    starts_other: "{n} avvii",
     preheating: "Preriscaldamento",
     last_cycle: "Ultimo ciclo",
     usage: "Consumi",
@@ -135,8 +150,8 @@ const STRINGS = {
     total: "Totale",
     usage_none: "Le statistiche compaiono dopo il primo ciclo registrato da Home Assistant",
     usage_error: "Non è stato possibile leggere le statistiche di Home Assistant",
-    forecast_energy: "Energia prevista",
-    forecast_water: "Acqua prevista",
+    forecast_energy: "Energia (relativa)",
+    forecast_water: "Acqua (relativa)",
     salt: "Sale",
     rinse_aid: "Brillantante",
     supply: { empty: "Esaurito", nearly_empty: "Quasi finito", full: "OK" },
@@ -202,6 +217,24 @@ const STRINGS = {
       refresher: "Ricarica il refresher",
       care_cycle: "È consigliato un ciclo di cura",
       evaporator: "L'evaporatore è ghiacciato",
+      aqua_stop: "AquaStop intervenuto: chiudi il rubinetto e controlla perdite",
+      drain_blocked: "La pompa di scarico è bloccata",
+      draining: "Impossibile scaricare l'acqua",
+      water_pressure: "Pressione dell'acqua insufficiente",
+      low_voltage: "Tensione di alimentazione troppo bassa",
+      calcified: "La resistenza è incrostata di calcare",
+      arm_blocked: "Un braccio irroratore è bloccato",
+      arm_missing: "Un braccio irroratore non è montato",
+      arm_error: "Errore del braccio irroratore",
+      care: "È consigliata la cura della lavastoviglie",
+      care_filter: "Sono consigliate la cura della lavastoviglie e la pulizia dei filtri",
+      smart_filter: "Pulisci il filtro",
+      check_filter: "Controlla il sistema filtrante",
+      idos1_low: "Riempi il contenitore i-DOS 1",
+      idos2_low: "Riempi il contenitore i-DOS 2",
+      idos_defect: "Il sistema i-DOS è guasto",
+      idos_tray: "Chiudi il cassetto i-DOS",
+      drum_clean: "È consigliata la pulizia del cestello",
     },
     hint_remote_start: "Avvio remoto non attivo: attivalo sull'elettrodomestico per avviare da qui",
     hint_close_door: "Chiudi la porta per avviare il programma",
@@ -269,6 +302,26 @@ const STRINGS = {
       SlightlyDampReached: "Leggermente umido",
       CleaningHeatExchanger: "Pulizia dello scambiatore di calore",
       LaundryRefreshing: "Rinfrescamento",
+    },
+    fridge: {
+      fridge: "Frigo",
+      freezer: "Congelatore",
+      chiller: "Zona fresca",
+      chiller_left: "Zona fresca sinistra",
+      chiller_right: "Zona fresca destra",
+      mode: "Modalità",
+      humidity: "Umidità",
+      dispenser: "Erogatore",
+      door_alarm: "{zone}: porta aperta da troppo tempo",
+      temp_alarm: "{zone}: temperatura troppo alta",
+      filter_full: "Sostituisci il filtro dell'acqua",
+      filter_soon: "Il filtro dell'acqua è quasi esaurito",
+      water_expired: "L'acqua nell'erogatore è vecchia: erogane un po'",
+      ice_expired: "Il ghiaccio è vecchio: svuota il contenitore",
+      ice_empty: "Il contenitore del ghiaccio è vuoto",
+      water_filter: "Filtro acqua",
+      defrost: "Sbrinamento",
+      sabbath: "Modalità Sabbath",
     },
     hood: {
       speed: "Velocità {n}",
@@ -366,6 +419,11 @@ const STRINGS = {
       hide_hero: "Vista compatta",
       hide_settings: "Nascondi le impostazioni del dispositivo",
       show_when_off: "Mostra i controlli anche da spento",
+      show_temperature: "Mostra la temperatura di lavaggio",
+      show_forecast: "Mostra le previsioni di energia e acqua",
+      show_today: "Mostra il riepilogo di oggi",
+      confirm_stop: "Chiedi conferma prima dello stop",
+      show_done_alert: "Mostra l'avviso di fine programma",
     },
     card: {
       washer: "Lavatrice",
@@ -375,6 +433,7 @@ const STRINGS = {
       hob: "Piano a induzione",
       hood: "Cappa",
       coffee: "Macchina del caffè",
+      fridge: "Frigorifero",
       description: "Stato e comandi di un elettrodomestico Bosch Home Connect",
     },
   },
@@ -421,6 +480,14 @@ const STRINGS = {
     weight: "Weight",
     level: "Level",
     pyrolysis_level: "Pyrolysis level",
+    probe: "Probe",
+    probe_target: "Core temperature",
+    today: "Today",
+    stop_confirm: "Really stop?",
+    done_waiting: "Finished at {t}: the door hasn't been opened yet",
+    starts_one: "{n} start",
+    starts_few: "{n} starts",
+    starts_other: "{n} starts",
     preheating: "Preheating",
     last_cycle: "Last cycle",
     usage: "Consumption",
@@ -434,8 +501,8 @@ const STRINGS = {
     total: "Total",
     usage_none: "Statistics show up after the first cycle Home Assistant records",
     usage_error: "Couldn't read the Home Assistant statistics",
-    forecast_energy: "Expected energy",
-    forecast_water: "Expected water",
+    forecast_energy: "Energy (relative)",
+    forecast_water: "Water (relative)",
     salt: "Salt",
     rinse_aid: "Rinse aid",
     supply: { empty: "Empty", nearly_empty: "Low", full: "OK" },
@@ -501,6 +568,24 @@ const STRINGS = {
       refresher: "Refill the refresher",
       care_cycle: "A care cycle is recommended",
       evaporator: "The evaporator is frozen",
+      aqua_stop: "AquaStop was triggered: turn off the tap and check for leaks",
+      drain_blocked: "The drain pump is blocked",
+      draining: "The water can't be drained",
+      water_pressure: "The water pressure is too low",
+      low_voltage: "The supply voltage is too low",
+      calcified: "The water heater is scaled up",
+      arm_blocked: "A spray arm is blocked",
+      arm_missing: "A spray arm is not mounted",
+      arm_error: "Problem with the spray arm",
+      care: "Machine care is recommended",
+      care_filter: "Machine care and filter cleaning are recommended",
+      smart_filter: "Clean the filter",
+      check_filter: "Check the filter system",
+      idos1_low: "Refill i-DOS 1",
+      idos2_low: "Refill i-DOS 2",
+      idos_defect: "The i-DOS unit is defective",
+      idos_tray: "Close the i-DOS tray",
+      drum_clean: "Drum cleaning is recommended",
     },
     hint_remote_start: "Remote start is off: turn it on at the appliance to start from here",
     hint_close_door: "Close the door to start the program",
@@ -568,6 +653,26 @@ const STRINGS = {
       SlightlyDampReached: "Slightly damp",
       CleaningHeatExchanger: "Cleaning the heat exchanger",
       LaundryRefreshing: "Refreshing",
+    },
+    fridge: {
+      fridge: "Fridge",
+      freezer: "Freezer",
+      chiller: "Chiller",
+      chiller_left: "Left chiller",
+      chiller_right: "Right chiller",
+      mode: "Mode",
+      humidity: "Humidity",
+      dispenser: "Dispenser",
+      door_alarm: "{zone}: the door has been open too long",
+      temp_alarm: "{zone}: the temperature is too high",
+      filter_full: "Replace the water filter",
+      filter_soon: "The water filter is almost used up",
+      water_expired: "The water in the dispenser is old: draw some off",
+      ice_expired: "The ice is old: empty the container",
+      ice_empty: "The ice container is empty",
+      water_filter: "Water filter",
+      defrost: "Defrosting",
+      sabbath: "Sabbath mode",
     },
     hood: {
       speed: "Speed {n}",
@@ -665,6 +770,11 @@ const STRINGS = {
       hide_hero: "Compact view",
       hide_settings: "Hide the device settings",
       show_when_off: "Show the controls when off",
+      show_temperature: "Show the wash temperature",
+      show_forecast: "Show the energy and water forecast",
+      show_today: "Show today's running time",
+      confirm_stop: "Ask before stopping",
+      show_done_alert: "Show the finished reminder",
     },
     card: {
       washer: "Washer",
@@ -674,6 +784,7 @@ const STRINGS = {
       hob: "Induction hob",
       hood: "Hood",
       coffee: "Coffee machine",
+      fridge: "Fridge",
       description: "Status and controls for a Bosch Home Connect appliance",
     },
   },
@@ -720,6 +831,14 @@ const STRINGS = {
     weight: "Gewicht",
     level: "Stufe",
     pyrolysis_level: "Pyrolyse-Stufe",
+    probe: "Fleisch",
+    probe_target: "Kerntemperatur",
+    today: "Heute",
+    stop_confirm: "Wirklich stoppen?",
+    done_waiting: "Fertig seit {t}: Tür noch nicht geöffnet",
+    starts_one: "{n} Start",
+    starts_few: "{n} Starts",
+    starts_other: "{n} Starts",
     preheating: "Vorheizen",
     last_cycle: "Letztes Programm",
     usage: "Verbrauch",
@@ -733,8 +852,8 @@ const STRINGS = {
     total: "Gesamt",
     usage_none: "Die Statistiken erscheinen nach dem ersten Programm, das Home Assistant aufzeichnet",
     usage_error: "Die Statistiken von Home Assistant konnten nicht gelesen werden",
-    forecast_energy: "Erwartete Energie",
-    forecast_water: "Erwartetes Wasser",
+    forecast_energy: "Energie (relativ)",
+    forecast_water: "Wasser (relativ)",
     salt: "Salz",
     rinse_aid: "Klarspüler",
     supply: { empty: "Leer", nearly_empty: "Fast leer", full: "OK" },
@@ -800,6 +919,24 @@ const STRINGS = {
       refresher: "Refresher nachfüllen",
       care_cycle: "Ein Pflegeprogramm wird empfohlen",
       evaporator: "Der Verdampfer ist vereist",
+      aqua_stop: "AquaStop ausgelöst: Wasserhahn schließen und auf Lecks prüfen",
+      drain_blocked: "Die Ablaufpumpe ist blockiert",
+      draining: "Das Wasser kann nicht abgepumpt werden",
+      water_pressure: "Der Wasserdruck ist zu niedrig",
+      low_voltage: "Die Versorgungsspannung ist zu niedrig",
+      calcified: "Der Durchlauferhitzer ist verkalkt",
+      arm_blocked: "Ein Sprüharm ist blockiert",
+      arm_missing: "Ein Sprüharm ist nicht montiert",
+      arm_error: "Problem mit dem Sprüharm",
+      care: "Maschinenpflege empfohlen",
+      care_filter: "Maschinenpflege und Filterreinigung empfohlen",
+      smart_filter: "Filter reinigen",
+      check_filter: "Filtersystem prüfen",
+      idos1_low: "i-DOS 1 nachfüllen",
+      idos2_low: "i-DOS 2 nachfüllen",
+      idos_defect: "Die i-DOS-Einheit ist defekt",
+      idos_tray: "i-DOS-Schublade schließen",
+      drum_clean: "Trommelreinigung empfohlen",
     },
     hint_remote_start: "Fernstart ist aus: Schalte ihn am Gerät ein, um hier zu starten",
     hint_close_door: "Schließe die Tür, um das Programm zu starten",
@@ -867,6 +1004,26 @@ const STRINGS = {
       SlightlyDampReached: "Leicht feucht",
       CleaningHeatExchanger: "Wärmetauscher reinigen",
       LaundryRefreshing: "Auffrischen",
+    },
+    fridge: {
+      fridge: "Kühlteil",
+      freezer: "Gefrierteil",
+      chiller: "Frischezone",
+      chiller_left: "Frischezone links",
+      chiller_right: "Frischezone rechts",
+      mode: "Modus",
+      humidity: "Feuchtigkeit",
+      dispenser: "Spender",
+      door_alarm: "{zone}: Tür zu lange offen",
+      temp_alarm: "{zone}: Temperatur zu hoch",
+      filter_full: "Wasserfilter wechseln",
+      filter_soon: "Wasserfilter bald wechseln",
+      water_expired: "Wasser im Spender ist alt: etwas ablaufen lassen",
+      ice_expired: "Eis ist alt: Behälter leeren",
+      ice_empty: "Eisbehälter ist leer",
+      water_filter: "Wasserfilter",
+      defrost: "Abtauen",
+      sabbath: "Sabbatmodus",
     },
     hood: {
       speed: "Stufe {n}",
@@ -964,6 +1121,11 @@ const STRINGS = {
       hide_hero: "Kompakte Ansicht",
       hide_settings: "Geräteeinstellungen ausblenden",
       show_when_off: "Bedienelemente auch im ausgeschalteten Zustand anzeigen",
+      show_temperature: "Waschtemperatur anzeigen",
+      show_forecast: "Energie- und Wasserprognose anzeigen",
+      show_today: "Laufzeit von heute anzeigen",
+      confirm_stop: "Vor dem Stoppen nachfragen",
+      show_done_alert: "Fertig-Hinweis anzeigen",
     },
     card: {
       washer: "Waschmaschine",
@@ -973,6 +1135,7 @@ const STRINGS = {
       hob: "Induktionskochfeld",
       hood: "Dunstabzugshaube",
       coffee: "Kaffeevollautomat",
+      fridge: "Kühlschrank",
       description: "Status und Bedienung eines Bosch Home Connect Geräts",
     },
   },
@@ -1019,6 +1182,14 @@ const STRINGS = {
     weight: "Hmotnosť",
     level: "Úroveň",
     pyrolysis_level: "Stupeň pyrolýzy",
+    probe: "Sonda",
+    probe_target: "Teplota jadra",
+    today: "Dnes",
+    stop_confirm: "Naozaj zastaviť?",
+    done_waiting: "Hotovo o {t}: dvierka ešte neboli otvorené",
+    starts_one: "{n} štart",
+    starts_few: "{n} štarty",
+    starts_other: "{n} štartov",
     preheating: "Predhrievanie",
     last_cycle: "Posledný cyklus",
     usage: "Spotreba",
@@ -1032,8 +1203,8 @@ const STRINGS = {
     total: "Celkom",
     usage_none: "Štatistiky sa zobrazia po prvom cykle zaznamenanom v Home Assistante",
     usage_error: "Nepodarilo sa načítať štatistiky Home Assistanta",
-    forecast_energy: "Očakávaná spotreba energie",
-    forecast_water: "Očakávaná spotreba vody",
+    forecast_energy: "Energia (relatívne)",
+    forecast_water: "Voda (relatívne)",
     salt: "Soľ",
     rinse_aid: "Leštidlo",
     supply: { empty: "Prázdne", nearly_empty: "Nízka hladina", full: "V poriadku" },
@@ -1099,6 +1270,24 @@ const STRINGS = {
       refresher: "Doplňte prostriedok na osvieženie",
       care_cycle: "Odporúča sa program údržby",
       evaporator: "Výparník je zamrznutý",
+      aqua_stop: "Zasiahol AquaStop: zatvorte kohútik a skontrolujte úniky",
+      drain_blocked: "Vypúšťacie čerpadlo je zablokované",
+      draining: "Vodu nie je možné vypustiť",
+      water_pressure: "Tlak vody je príliš nízky",
+      low_voltage: "Napájacie napätie je príliš nízke",
+      calcified: "Ohrievač vody je zanesený vodným kameňom",
+      arm_blocked: "Ostrekovacie rameno je zablokované",
+      arm_missing: "Ostrekovacie rameno nie je namontované",
+      arm_error: "Problém s ostrekovacím ramenom",
+      care: "Odporúča sa údržba umývačky",
+      care_filter: "Odporúča sa údržba umývačky a čistenie filtrov",
+      smart_filter: "Vyčistite filter",
+      check_filter: "Skontrolujte filtračný systém",
+      idos1_low: "Doplňte i-DOS 1",
+      idos2_low: "Doplňte i-DOS 2",
+      idos_defect: "Jednotka i-DOS je chybná",
+      idos_tray: "Zatvorte zásuvku i-DOS",
+      drum_clean: "Odporúča sa čistenie bubna",
     },
     hint_remote_start: "Diaľkový štart je vypnutý. Ak chcete spustiť program odtiaľto, povoľte ho na spotrebiči",
     hint_close_door: "Pred spustením programu zatvorte dvierka",
@@ -1166,6 +1355,26 @@ const STRINGS = {
       SlightlyDampReached: "Mierne vlhká bielizeň",
       CleaningHeatExchanger: "Čistenie výmenníka tepla",
       LaundryRefreshing: "Osviežovanie bielizne",
+    },
+    fridge: {
+      fridge: "Chladnička",
+      freezer: "Mraznička",
+      chiller: "Zóna čerstvosti",
+      chiller_left: "Ľavá zóna čerstvosti",
+      chiller_right: "Pravá zóna čerstvosti",
+      mode: "Režim",
+      humidity: "Vlhkosť",
+      dispenser: "Dávkovač",
+      door_alarm: "{zone}: dvierka sú otvorené príliš dlho",
+      temp_alarm: "{zone}: teplota je príliš vysoká",
+      filter_full: "Vymeňte vodný filter",
+      filter_soon: "Vodný filter je takmer vyčerpaný",
+      water_expired: "Voda v dávkovači je stará: časť odpustite",
+      ice_expired: "Ľad je starý: vyprázdnite nádobu",
+      ice_empty: "Nádoba na ľad je prázdna",
+      water_filter: "Vodný filter",
+      defrost: "Odmrazovanie",
+      sabbath: "Sabatný režim",
     },
     hood: {
       speed: "Rýchlosť {n}",
@@ -1263,6 +1472,11 @@ const STRINGS = {
       hide_hero: "Kompaktné zobrazenie",
       hide_settings: "Skryť nastavenia spotrebiča",
       show_when_off: "Zobraziť ovládanie aj vo vypnutom stave",
+      show_temperature: "Zobraziť teplotu prania",
+      show_forecast: "Zobraziť prognózu energie a vody",
+      show_today: "Zobraziť dnešný čas chodu",
+      confirm_stop: "Pred zastavením sa spýtať",
+      show_done_alert: "Zobraziť pripomienku po skončení",
     },
     card: {
       washer: "Práčka",
@@ -1272,6 +1486,7 @@ const STRINGS = {
       hob: "Indukčná varná doska",
       hood: "Digestor",
       coffee: "Kávovar",
+      fridge: "Chladnička",
       description: "Stav a ovládanie spotrebiča Bosch Home Connect",
     },
   },
@@ -1318,6 +1533,14 @@ const STRINGS = {
     weight: "Gewicht",
     level: "Niveau",
     pyrolysis_level: "Pyrolyseniveau",
+    probe: "Vlees",
+    probe_target: "Kerntemperatuur",
+    today: "Vandaag",
+    stop_confirm: "Echt stoppen?",
+    done_waiting: "Klaar om {t}: de deur is nog niet geopend",
+    starts_one: "{n} start",
+    starts_few: "{n} starts",
+    starts_other: "{n} starts",
     preheating: "Voorverwarmen",
     last_cycle: "Laatste programma",
     usage: "Verbruik",
@@ -1331,8 +1554,8 @@ const STRINGS = {
     total: "Totaal",
     usage_none: "Statistieken verschijnen zodra Home Assistant het eerste programma heeft geregistreerd",
     usage_error: "Kan de statistieken van Home Assistant niet lezen",
-    forecast_energy: "Verwacht energiegebruik",
-    forecast_water: "Verwacht watergebruik",
+    forecast_energy: "Energie (relatief)",
+    forecast_water: "Water (relatief)",
     salt: "Zout",
     rinse_aid: "Glansspoelmiddel",
     supply: { empty: "Leeg", nearly_empty: "Bijna leeg", full: "OK" },
@@ -1398,6 +1621,24 @@ const STRINGS = {
       refresher: "Vul de opfrisser bij",
       care_cycle: "Een onderhoudsprogramma wordt aanbevolen",
       evaporator: "De verdamper is bevroren",
+      aqua_stop: "AquaStop is geactiveerd: draai de kraan dicht en controleer op lekken",
+      drain_blocked: "De afvoerpomp is geblokkeerd",
+      draining: "Het water kan niet worden afgepompt",
+      water_pressure: "De waterdruk is te laag",
+      low_voltage: "De netspanning is te laag",
+      calcified: "Het verwarmingselement is verkalkt",
+      arm_blocked: "Een sproeiarm is geblokkeerd",
+      arm_missing: "Een sproeiarm is niet gemonteerd",
+      arm_error: "Probleem met de sproeiarm",
+      care: "Machineverzorging aanbevolen",
+      care_filter: "Machineverzorging en filterreiniging aanbevolen",
+      smart_filter: "Reinig het filter",
+      check_filter: "Controleer het filtersysteem",
+      idos1_low: "Vul i-DOS 1 bij",
+      idos2_low: "Vul i-DOS 2 bij",
+      idos_defect: "De i-DOS-eenheid is defect",
+      idos_tray: "Sluit de i-DOS-lade",
+      drum_clean: "Trommelreiniging aanbevolen",
     },
     hint_remote_start: "Start op afstand is uitgeschakeld. Schakel dit in op het apparaat om het vanaf hier te starten",
     hint_close_door: "Sluit de deur om het programma te starten",
@@ -1465,6 +1706,26 @@ const STRINGS = {
       SlightlyDampReached: "Licht vochtig",
       CleaningHeatExchanger: "Warmtewisselaar reinigen",
       LaundryRefreshing: "Opfrissen",
+    },
+    fridge: {
+      fridge: "Koelgedeelte",
+      freezer: "Vriesgedeelte",
+      chiller: "Versvak",
+      chiller_left: "Versvak links",
+      chiller_right: "Versvak rechts",
+      mode: "Modus",
+      humidity: "Vochtigheid",
+      dispenser: "Dispenser",
+      door_alarm: "{zone}: de deur staat te lang open",
+      temp_alarm: "{zone}: de temperatuur is te hoog",
+      filter_full: "Vervang het waterfilter",
+      filter_soon: "Het waterfilter is bijna vol",
+      water_expired: "Het water in de dispenser is oud: tap wat af",
+      ice_expired: "Het ijs is oud: leeg het bakje",
+      ice_empty: "Het ijsbakje is leeg",
+      water_filter: "Waterfilter",
+      defrost: "Ontdooien",
+      sabbath: "Sabbatmodus",
     },
     hood: {
       speed: "Stand {n}",
@@ -1562,6 +1823,11 @@ const STRINGS = {
       hide_hero: "Compacte weergave",
       hide_settings: "Apparaatinstellingen verbergen",
       show_when_off: "Bediening ook tonen als het apparaat uit is",
+      show_temperature: "Wastemperatuur tonen",
+      show_forecast: "Energie- en waterprognose tonen",
+      show_today: "Looptijd van vandaag tonen",
+      confirm_stop: "Bevestiging vragen voor het stoppen",
+      show_done_alert: "Melding ‘klaar’ tonen",
     },
     card: {
       washer: "Wasmachine",
@@ -1571,6 +1837,7 @@ const STRINGS = {
       hob: "Inductiekookplaat",
       hood: "Afzuigkap",
       coffee: "Koffiemachine",
+      fridge: "Koelkast",
       description: "Status en bediening van een Bosch Home Connect apparaat",
     },
   },
@@ -1617,6 +1884,14 @@ const STRINGS = {
     weight: "Poids",
     level: "Niveau",
     pyrolysis_level: "Niveau de pyrolyse",
+    probe: "Sonde",
+    probe_target: "Température à cœur",
+    today: "Aujourd'hui",
+    stop_confirm: "Vraiment arrêter ?",
+    done_waiting: "Terminé à {t} : la porte n'a pas encore été ouverte",
+    starts_one: "{n} démarrage",
+    starts_few: "{n} démarrages",
+    starts_other: "{n} démarrages",
     preheating: "Préchauffage",
     last_cycle: "Dernier cycle",
     usage: "Consommation",
@@ -1630,8 +1905,8 @@ const STRINGS = {
     total: "Total",
     usage_none: "Les statistiques s'affichent après le premier cycle enregistré par Home Assistant",
     usage_error: "Impossible de lire les statistiques Home Assistant",
-    forecast_energy: "Énergie estimée",
-    forecast_water: "Eau estimée",
+    forecast_energy: "Énergie (relative)",
+    forecast_water: "Eau (relative)",
     salt: "Sel régénérant",
     rinse_aid: "Liquide de rinçage",
     supply: { empty: "Vide", nearly_empty: "Faible", full: "OK" },
@@ -1697,6 +1972,24 @@ const STRINGS = {
       refresher: "Remplissez le réservoir de rafraîchissement",
       care_cycle: "Un cycle d'entretien est recommandé",
       evaporator: "L'évaporateur est givré",
+      aqua_stop: "AquaStop déclenché : fermez le robinet et recherchez les fuites",
+      drain_blocked: "La pompe de vidange est bloquée",
+      draining: "Impossible de vidanger l'eau",
+      water_pressure: "La pression de l'eau est trop faible",
+      low_voltage: "La tension d'alimentation est trop basse",
+      calcified: "Le chauffe-eau est entartré",
+      arm_blocked: "Un bras de lavage est bloqué",
+      arm_missing: "Un bras de lavage n'est pas monté",
+      arm_error: "Problème avec le bras de lavage",
+      care: "Un entretien de la machine est recommandé",
+      care_filter: "Un entretien de la machine et un nettoyage des filtres sont recommandés",
+      smart_filter: "Nettoyez le filtre",
+      check_filter: "Vérifiez le système de filtres",
+      idos1_low: "Remplissez i-DOS 1",
+      idos2_low: "Remplissez i-DOS 2",
+      idos_defect: "Le système i-DOS est défectueux",
+      idos_tray: "Fermez le tiroir i-DOS",
+      drum_clean: "Un nettoyage du tambour est recommandé",
     },
     hint_remote_start: "Le démarrage à distance est désactivé : activez-le sur l'appareil pour démarrer d'ici",
     hint_close_door: "Fermez la porte pour démarrer le programme",
@@ -1764,6 +2057,26 @@ const STRINGS = {
       SlightlyDampReached: "Légèrement humide",
       CleaningHeatExchanger: "Nettoyage de l'échangeur thermique",
       LaundryRefreshing: "Rafraîchissement",
+    },
+    fridge: {
+      fridge: "Réfrigérateur",
+      freezer: "Congélateur",
+      chiller: "Compartiment fraîcheur",
+      chiller_left: "Compartiment fraîcheur gauche",
+      chiller_right: "Compartiment fraîcheur droit",
+      mode: "Mode",
+      humidity: "Humidité",
+      dispenser: "Distributeur",
+      door_alarm: "{zone} : la porte est ouverte depuis trop longtemps",
+      temp_alarm: "{zone} : la température est trop élevée",
+      filter_full: "Remplacez le filtre à eau",
+      filter_soon: "Le filtre à eau est bientôt à remplacer",
+      water_expired: "L'eau du distributeur est ancienne : faites-en couler",
+      ice_expired: "La glace est ancienne : videz le bac",
+      ice_empty: "Le bac à glaçons est vide",
+      water_filter: "Filtre à eau",
+      defrost: "Dégivrage",
+      sabbath: "Mode sabbat",
     },
     hood: {
       speed: "Vitesse {n}",
@@ -1861,6 +2174,11 @@ const STRINGS = {
       hide_hero: "Vue compacte",
       hide_settings: "Masquer les paramètres de l'appareil",
       show_when_off: "Afficher les commandes même à l'arrêt",
+      show_temperature: "Afficher la température de lavage",
+      show_forecast: "Afficher les prévisions d'énergie et d'eau",
+      show_today: "Afficher la durée d'aujourd'hui",
+      confirm_stop: "Demander confirmation avant d'arrêter",
+      show_done_alert: "Afficher le rappel de fin",
     },
     card: {
       washer: "Lave-linge",
@@ -1870,6 +2188,7 @@ const STRINGS = {
       hob: "Table à induction",
       hood: "Hotte",
       coffee: "Machine à café",
+      fridge: "Réfrigérateur",
       description: "État et commandes pour un appareil Bosch Home Connect",
     },
   },
@@ -1916,6 +2235,14 @@ const STRINGS = {
     weight: "Hmotnost",
     level: "Úroveň",
     pyrolysis_level: "Stupeň pyrolýzy",
+    probe: "Sonda",
+    probe_target: "Teplota jádra",
+    today: "Dnes",
+    stop_confirm: "Opravdu zastavit?",
+    done_waiting: "Hotovo v {t}: dvířka ještě nebyla otevřena",
+    starts_one: "{n} spuštění",
+    starts_few: "{n} spuštění",
+    starts_other: "{n} spuštění",
     preheating: "Předehřívání",
     last_cycle: "Poslední cyklus",
     usage: "Spotřeba",
@@ -1929,8 +2256,8 @@ const STRINGS = {
     total: "Celkem",
     usage_none: "Statistiky se zobrazí po prvním cyklu zaznamenaném v Home Assistantu",
     usage_error: "Nepodařilo se načíst statistiky Home Assistantu",
-    forecast_energy: "Očekávaná spotřeba energie",
-    forecast_water: "Očekávaná spotřeba vody",
+    forecast_energy: "Energie (relativně)",
+    forecast_water: "Voda (relativně)",
     salt: "Sůl",
     rinse_aid: "Leštidlo",
     supply: { empty: "Prázdné", nearly_empty: "Dochází", full: "V pořádku" },
@@ -1996,6 +2323,24 @@ const STRINGS = {
       refresher: "Doplňte osvěžovací prostředek",
       care_cycle: "Doporučuje se spustit program údržby",
       evaporator: "Výparník je zamrzlý",
+      aqua_stop: "Zasáhl AquaStop: zavřete kohoutek a zkontrolujte úniky",
+      drain_blocked: "Vypouštěcí čerpadlo je zablokované",
+      draining: "Vodu nelze vypustit",
+      water_pressure: "Tlak vody je příliš nízký",
+      low_voltage: "Napájecí napětí je příliš nízké",
+      calcified: "Ohřívač vody je zanesený vodním kamenem",
+      arm_blocked: "Ostřikovací rameno je zablokované",
+      arm_missing: "Ostřikovací rameno není namontované",
+      arm_error: "Problém s ostřikovacím ramenem",
+      care: "Doporučuje se údržba myčky",
+      care_filter: "Doporučuje se údržba myčky a čištění filtrů",
+      smart_filter: "Vyčistěte filtr",
+      check_filter: "Zkontrolujte filtrační systém",
+      idos1_low: "Doplňte i-DOS 1",
+      idos2_low: "Doplňte i-DOS 2",
+      idos_defect: "Jednotka i-DOS je vadná",
+      idos_tray: "Zavřete zásuvku i-DOS",
+      drum_clean: "Doporučuje se čištění bubnu",
     },
     hint_remote_start: "Vzdálený start je vypnutý. Chcete-li program spustit odtud, povolte ho na spotřebiči",
     hint_close_door: "Před spuštěním programu zavřete dvířka",
@@ -2063,6 +2408,26 @@ const STRINGS = {
       SlightlyDampReached: "Mírně vlhké prádlo",
       CleaningHeatExchanger: "Čištění výměníku tepla",
       LaundryRefreshing: "Osvěžování prádla",
+    },
+    fridge: {
+      fridge: "Chladnička",
+      freezer: "Mraznička",
+      chiller: "Zóna čerstvosti",
+      chiller_left: "Levá zóna čerstvosti",
+      chiller_right: "Pravá zóna čerstvosti",
+      mode: "Režim",
+      humidity: "Vlhkost",
+      dispenser: "Dávkovač",
+      door_alarm: "{zone}: dvířka jsou otevřená příliš dlouho",
+      temp_alarm: "{zone}: teplota je příliš vysoká",
+      filter_full: "Vyměňte vodní filtr",
+      filter_soon: "Vodní filtr je téměř vyčerpaný",
+      water_expired: "Voda v dávkovači je stará: část odpusťte",
+      ice_expired: "Led je starý: vyprázdněte nádobu",
+      ice_empty: "Nádoba na led je prázdná",
+      water_filter: "Vodní filtr",
+      defrost: "Odmrazování",
+      sabbath: "Sabatový režim",
     },
     hood: {
       speed: "Rychlost {n}",
@@ -2160,6 +2525,11 @@ const STRINGS = {
       hide_hero: "Kompaktní zobrazení",
       hide_settings: "Skrýt nastavení spotřebiče",
       show_when_off: "Zobrazit ovládání i ve vypnutém stavu",
+      show_temperature: "Zobrazit teplotu praní",
+      show_forecast: "Zobrazit prognózu energie a vody",
+      show_today: "Zobrazit dnešní dobu chodu",
+      confirm_stop: "Před zastavením se zeptat",
+      show_done_alert: "Zobrazit připomínku po dokončení",
     },
     card: {
       washer: "Pračka",
@@ -2169,6 +2539,7 @@ const STRINGS = {
       hob: "Indukční varná deska",
       hood: "Digestoř",
       coffee: "Kávovar",
+      fridge: "Chladnička",
       description: "Stav a ovládání spotřebiče Bosch Home Connect",
     },
   },
@@ -2215,6 +2586,14 @@ const STRINGS = {
     weight: "Тежина",
     level: "Степен",
     pyrolysis_level: "Степен пиролизе",
+    probe: "Сонда",
+    probe_target: "Температура језгра",
+    today: "Данас",
+    stop_confirm: "Заиста зауставити?",
+    done_waiting: "Завршено у {t}: врата још нису отворена",
+    starts_one: "{n} покретање",
+    starts_few: "{n} покретања",
+    starts_other: "{n} покретања",
     preheating: "Претходно загревање",
     last_cycle: "Последњи циклус",
     usage: "Потрошња",
@@ -2228,8 +2607,8 @@ const STRINGS = {
     total: "Укупно",
     usage_none: "Статистика ће бити доступна након што Home Assistant забележи први циклус",
     usage_error: "Није могуће учитати статистику из Home Assistant-а",
-    forecast_energy: "Предвиђена потрошња енергије",
-    forecast_water: "Предвиђена потрошња воде",
+    forecast_energy: "Енергија (релативно)",
+    forecast_water: "Вода (релативно)",
     salt: "Со",
     rinse_aid: "Средство за испирање",
     supply: {
@@ -2314,6 +2693,24 @@ const STRINGS = {
       refresher: "Допуните средство за освежавање веша",
       care_cycle: "Препоручује се програм неге",
       evaporator: "Испаривач је залеђен",
+      aqua_stop: "Активиран је AquaStop: затворите славину и проверите цурење",
+      drain_blocked: "Одводна пумпа је блокирана",
+      draining: "Вода не може да се испумпа",
+      water_pressure: "Притисак воде је пренизак",
+      low_voltage: "Напон напајања је пренизак",
+      calcified: "На грејачу воде има каменца",
+      arm_blocked: "Прскалица је блокирана",
+      arm_missing: "Прскалица није монтирана",
+      arm_error: "Проблем са прскалицом",
+      care: "Препоручује се нега машине",
+      care_filter: "Препоручују се нега машине и чишћење филтера",
+      smart_filter: "Очистите филтер",
+      check_filter: "Проверите систем филтера",
+      idos1_low: "Допуните i-DOS 1",
+      idos2_low: "Допуните i-DOS 2",
+      idos_defect: "i-DOS јединица је неисправна",
+      idos_tray: "Затворите i-DOS фиоку",
+      drum_clean: "Препоручује се чишћење бубња",
     },
     hint_remote_start: "Даљинско покретање је искључено - активирајте га на апарату да бисте покренули програм одавде",
     hint_close_door: "Затворите врата да бисте покренули програм",
@@ -2384,6 +2781,26 @@ const STRINGS = {
       SlightlyDampReached: "Благо влажно",
       CleaningHeatExchanger: "Чишћење измењивача топлоте",
       LaundryRefreshing: "Освежавање веша",
+    },
+    fridge: {
+      fridge: "Фрижидер",
+      freezer: "Замрзивач",
+      chiller: "Зона свежине",
+      chiller_left: "Лева зона свежине",
+      chiller_right: "Десна зона свежине",
+      mode: "Режим",
+      humidity: "Влажност",
+      dispenser: "Диспензер",
+      door_alarm: "{zone}: врата су предуго отворена",
+      temp_alarm: "{zone}: температура је превисока",
+      filter_full: "Замените филтер за воду",
+      filter_soon: "Филтер за воду је скоро истрошен",
+      water_expired: "Вода у диспензеру је стара: источите малo",
+      ice_expired: "Лед је стар: испразните посуду",
+      ice_empty: "Посуда за лед је празна",
+      water_filter: "Филтер за воду",
+      defrost: "Одмрзавање",
+      sabbath: "Сабат режим",
     },
     hood: {
       speed: "Брзина {n}",
@@ -2481,6 +2898,11 @@ const STRINGS = {
       hide_hero: "Компактни приказ",
       hide_settings: "Сакриј подешавања апарата",
       show_when_off: "Прикажи команде када је апарат искључен",
+      show_temperature: "Прикажи температуру прања",
+      show_forecast: "Прикажи прогнозу енергије и воде",
+      show_today: "Прикажи данашње време рада",
+      confirm_stop: "Питај пре заустављања",
+      show_done_alert: "Прикажи подсетник о завршетку",
     },
     card: {
       washer: "Машина за прање веша",
@@ -2490,6 +2912,7 @@ const STRINGS = {
       hob: "Индукциона плоча за кување",
       hood: "Аспиратор",
       coffee: "Апарат за кафу",
+      fridge: "Фрижидер",
       description: "Приказ стања и управљање Bosch Home Connect апаратом",
     },
   },
@@ -2536,6 +2959,14 @@ const STRINGS = {
     weight: "Težina",
     level: "Stepen",
     pyrolysis_level: "Stepen pirolize",
+    probe: "Sonda",
+    probe_target: "Temperatura jezgra",
+    today: "Danas",
+    stop_confirm: "Zaista zaustaviti?",
+    done_waiting: "Završeno u {t}: vrata još nisu otvorena",
+    starts_one: "{n} pokretanje",
+    starts_few: "{n} pokretanja",
+    starts_other: "{n} pokretanja",
     preheating: "Prethodno zagrevanje",
     last_cycle: "Poslednji ciklus",
     usage: "Potrošnja",
@@ -2549,8 +2980,8 @@ const STRINGS = {
     total: "Ukupno",
     usage_none: "Statistika će biti dostupna nakon što Home Assistant zabeleži prvi ciklus",
     usage_error: "Nije moguće učitati statistiku iz Home Assistant-a",
-    forecast_energy: "Predviđena potrošnja energije",
-    forecast_water: "Predviđena potrošnja vode",
+    forecast_energy: "Energija (relativno)",
+    forecast_water: "Voda (relativno)",
     salt: "So",
     rinse_aid: "Sredstvo za ispiranje",
     supply: {
@@ -2635,6 +3066,24 @@ const STRINGS = {
       refresher: "Dopunite sredstvo za osvežavanje veša",
       care_cycle: "Preporučuje se program nege",
       evaporator: "Isparivač je zaleđen",
+      aqua_stop: "Aktiviran je AquaStop: zatvorite slavinu i proverite curenje",
+      drain_blocked: "Odvodna pumpa je blokirana",
+      draining: "Voda ne može da se ispumpa",
+      water_pressure: "Pritisak vode je prenizak",
+      low_voltage: "Napon napajanja je prenizak",
+      calcified: "Na grejaču vode ima kamenca",
+      arm_blocked: "Prskalica je blokirana",
+      arm_missing: "Prskalica nije montirana",
+      arm_error: "Problem sa prskalicom",
+      care: "Preporučuje se nega mašine",
+      care_filter: "Preporučuju se nega mašine i čišćenje filtera",
+      smart_filter: "Očistite filter",
+      check_filter: "Proverite sistem filtera",
+      idos1_low: "Dopunite i-DOS 1",
+      idos2_low: "Dopunite i-DOS 2",
+      idos_defect: "i-DOS jedinica je neispravna",
+      idos_tray: "Zatvorite i-DOS fioku",
+      drum_clean: "Preporučuje se čišćenje bubnja",
     },
     hint_remote_start: "Daljinsko pokretanje je isključeno - aktivirajte ga na aparatu da biste pokrenuli program odavde",
     hint_close_door: "Zatvorite vrata da biste pokrenuli program",
@@ -2705,6 +3154,26 @@ const STRINGS = {
       SlightlyDampReached: "Blago vlažno",
       CleaningHeatExchanger: "Čišćenje izmenjivača toplote",
       LaundryRefreshing: "Osvežavanje veša",
+    },
+    fridge: {
+      fridge: "Frižider",
+      freezer: "Zamrzivač",
+      chiller: "Zona svežine",
+      chiller_left: "Leva zona svežine",
+      chiller_right: "Desna zona svežine",
+      mode: "Režim",
+      humidity: "Vlažnost",
+      dispenser: "Dispenzer",
+      door_alarm: "{zone}: vrata su predugo otvorena",
+      temp_alarm: "{zone}: temperatura je previsoka",
+      filter_full: "Zamenite filter za vodu",
+      filter_soon: "Filter za vodu je skoro istrošen",
+      water_expired: "Voda u dispenzeru je stara: istočite malo",
+      ice_expired: "Led je star: ispraznite posudu",
+      ice_empty: "Posuda za led je prazna",
+      water_filter: "Filter za vodu",
+      defrost: "Odmrzavanje",
+      sabbath: "Sabat režim",
     },
     hood: {
       speed: "Brzina {n}",
@@ -2802,6 +3271,11 @@ const STRINGS = {
       hide_hero: "Kompaktni prikaz",
       hide_settings: "Sakrij podešavanja aparata",
       show_when_off: "Prikaži komande kada je aparat isključen",
+      show_temperature: "Prikaži temperaturu pranja",
+      show_forecast: "Prikaži prognozu energije i vode",
+      show_today: "Prikaži današnje vreme rada",
+      confirm_stop: "Pitaj pre zaustavljanja",
+      show_done_alert: "Prikaži podsetnik o završetku",
     },
     card: {
       washer: "Mašina za pranje veša",
@@ -2811,6 +3285,7 @@ const STRINGS = {
       hob: "Indukciona ploča za kuvanje",
       hood: "Aspirator",
       coffee: "Aparat za kafu",
+      fridge: "Frižider",
       description: "Prikaz stanja i upravljanje Bosch Home Connect aparatom",
     },
   },
@@ -4556,6 +5031,14 @@ const OPTION_META = {
   switch_hood_silence_mode: { icon: "mdi:volume-low", it: "Silenzioso", en: "Silence mode", de: "Leisemodus", sk: "Tichý režim", nl: "Stille modus", fr: "Mode silencieux", cs: "Tichý režim", sr: "Тихи режим", "sr-Latn": "Tihi režim", live: true },
   switch_hood_boost: { icon: "mdi:fan-plus", it: "Boost", en: "Boost", de: "Boost", sk: "Boost", nl: "Boost", fr: "Intensif", cs: "Boost", sr: "Појачани режим", "sr-Latn": "Pojačani režim", live: true },
   switch_multiple_beverages: { icon: "mdi:coffee-outline", it: "Doppia tazza", en: "Double cup", de: "Doppelte Tasse", sk: "Dvojitá šálka", nl: "Dubbele kop", fr: "Deux tasses", cs: "Dvojitý šálek", sr: "Две шоље", "sr-Latn": "Dve šolje" },
+  switch_super_refrigerator: { icon: "mdi:snowflake", it: "Super raffreddamento", en: "Super cool", de: "Superkühlen", sk: "Super chladenie", nl: "Superkoelen", fr: "Super réfrigération", cs: "Super chlazení", sr: "Супер хлађење", "sr-Latn": "Super hlađenje" },
+  switch_super_freezer: { icon: "mdi:snowflake-variant", it: "Super congelamento", en: "Super freeze", de: "Supergefrieren", sk: "Super mrazenie", nl: "Supervriezen", fr: "Super congélation", cs: "Super mrazení", sr: "Супер замрзавање", "sr-Latn": "Super zamrzavanje" },
+  switch_refrigerator_eco: { icon: "mdi:leaf", it: "Eco", en: "Eco", de: "Eco", sk: "Eco", nl: "Eco", fr: "Eco", cs: "Eco", sr: "Еко", "sr-Latn": "Eko" },
+  switch_refrigerator_vacation: { icon: "mdi:palm-tree", it: "Vacanze", en: "Vacation", de: "Urlaub", sk: "Dovolenka", nl: "Vakantie", fr: "Vacances", cs: "Dovolená", sr: "Одмор", "sr-Latn": "Odmor" },
+  switch_refrigerator_fresh_mode: { icon: "mdi:food-apple-outline", it: "Fresco", en: "Fresh", de: "Frische", sk: "Čerstvosť", nl: "Vers", fr: "Fraîcheur", cs: "Čerstvost", sr: "Свежина", "sr-Latn": "Svežina" },
+  switch_refrigerator_dispenser_enabled: { icon: "mdi:water-pump", it: "Erogatore", en: "Dispenser", de: "Spender", sk: "Dávkovač", nl: "Dispenser", fr: "Distributeur", cs: "Dávkovač", sr: "Диспензер", "sr-Latn": "Dispenzer" },
+  switch_refrigerator_dispenser_party_mode: { icon: "mdi:party-popper", it: "Modalità festa", en: "Party mode", de: "Partymodus", sk: "Párty režim", nl: "Feestmodus", fr: "Mode fête", cs: "Párty režim", sr: "Режим за забаву", "sr-Latn": "Režim za zabavu" },
+  light_internal: { icon: "mdi:lightbulb-outline", it: "Luce interna", en: "Interior light", de: "Innenbeleuchtung", sk: "Vnútorné osvetlenie", nl: "Binnenverlichting", fr: "Éclairage intérieur", cs: "Vnitřní osvětlení", sr: "Унутрашње светло", "sr-Latn": "Unutrašnje svetlo" },
 };
 
 // Switches that are not program options
@@ -4661,7 +5144,7 @@ const OPTION_STEPS = {
 // them sorted as text (min120 before min30), so the numbered ones are sorted by number.
 function stepOptions(key, options = []) {
   const allowed = options.filter(OPTION_STEPS[key] || (() => true));
-  const number = (option) => Number(String(option).match(/\d+$/)?.[0] ?? NaN);
+  const number = (option) => Number(String(option).match(/(\d+)(?:dc|df)?$/)?.[1] ?? NaN);
   const plain = allowed.filter((option) => Number.isNaN(number(option)));
   const numbered = allowed.filter((option) => !Number.isNaN(number(option))).sort((a, b) => number(a) - number(b));
   return [...plain, ...numbered];
@@ -5081,6 +5564,7 @@ const STYLES = `
   .ctrl:hover:not(:disabled) { background: var(--control-hover); }
   .ctrl:disabled { opacity: 0.45; }
   .ctrl.primary { background: var(--accent); color: var(--on-accent); }
+  .ctrl.confirm { background: var(--error-color, #db4437); color: #fff; }
   .ctrl.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, var(--primary-text-color)); }
   .ctrl.tonal { background: color-mix(in srgb, var(--accent) 20%, transparent); }
   .ctrl.tonal ha-icon { color: var(--accent); }
@@ -5592,7 +6076,9 @@ class HomeConnectCard extends HTMLElement {
   }
 
   on(key) {
-    return this.val(key) === "on";
+    const on = this.val(key) === "on";
+    if (on) this._shown?.add(key);
+    return on;
   }
 
   // The fork marks what the appliance won't let change right now as readonly, like an option
@@ -5710,9 +6196,9 @@ class HomeConnectCard extends HTMLElement {
     if (!Object.keys(this._found).length) return this._placeholder(this._t("device_missing"));
     const d = this._derive();
     this._d = d;
-    const parts = [this._header(d), this._alerts(d)];
+    const parts = [this._header(d), this._allAlerts(d)];
     parts.push(d.collapsed ? this._offBody(d) : this._body(d));
-    const badges = this._badges(d).filter(Boolean);
+    const badges = [...this._badges(d), ...this._extraBadges(d)].filter(Boolean);
     if (badges.length) parts.push(`<div class="badges">${badges.join("")}</div>`);
     return parts.filter(Boolean).join("");
   }
@@ -5836,7 +6322,116 @@ class HomeConnectCard extends HTMLElement {
     return [];
   }
 
+  // Alerts shared by a group of cards, after their own
+  _extraAlerts() {
+    return "";
+  }
+
+  // Badges shared by a group of cards, after their own
+  _extraBadges() {
+    return [];
+  }
+
+  // The card's own alerts, then the problem of the Problem sensor when none of them says it.
+  // The sensor also counts the problems whose own entity is disabled, as most are
+  _allAlerts(d) {
+    const shown = (this._shown = new Set());
+    const alerts = this._alerts(d) + this._extraAlerts(d);
+    this._shown = null;
+    const problem = this.st("sensor_problem");
+    if (!problem || UNAVAILABLE.has(problem.state) || problem.state === "ok" || shown.has(`binary_sensor_${problem.state}`)) {
+      return alerts;
+    }
+    return alerts + this._alert("warning", "mdi:alert-outline", this._fmtState(problem));
+  }
+
+  // Stopping a program can't be undone: the first tap arms the button, a second one within
+  // three seconds stops. Too quick a second tap is a double click and doesn't count.
+  _stopConfirmed() {
+    if (!this._config.confirm_stop) return true;
+    const since = this._stopArmed ? Date.now() - this._stopArmed : null;
+    if (since !== null && since < 400) return false;
+    clearTimeout(this._timers.stop);
+    const confirmed = since !== null && since < 3000;
+    this._stopArmed = confirmed ? null : Date.now();
+    if (!confirmed) {
+      this._timers.stop = setTimeout(() => {
+        this._stopArmed = null;
+        this._render();
+      }, 3000);
+    }
+    this._render();
+    return confirmed;
+  }
+
   // --- Building blocks -------------------------------------------------------
+
+  // One row for each light: the icon turns it on and off, the stepper sets the brightness
+  // from off to 100 % in steps of 10 %
+  _lightRows(keys = ["light_cooking_lighting", "light_cooking_ambient_lighting"]) {
+    return keys
+      .map((key) => {
+        const stateObj = this.st(key);
+        if (!stateObj || UNAVAILABLE.has(stateObj.state)) return "";
+        const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
+        const meta = OPTION_META[key];
+        const label = meta[this._lang] || meta.en;
+        const toggle = `<button class="light-btn ${on ? "on" : ""}" data-action="toggle" data-key="${esc(key)}" aria-pressed="${on}"
+          title="${esc(label)}" aria-label="${esc(label)}"><ha-icon icon="${esc(meta.icon)}"></ha-icon></button>`;
+        let stepper = "";
+        if ((stateObj.attributes.supported_color_modes || []).some((mode) => mode !== "onoff")) {
+          const pending = on ? this._pendingBrightness(stateObj) : undefined;
+          const pct = on ? (pending ?? this._brightness(stateObj, true)) : 0;
+          stepper = `
+            <div class="stepper ${pending !== undefined ? "pending" : ""}">
+              <button data-action="brightness" data-key="${esc(key)}" data-delta="-10" ${pct <= 0 ? "disabled" : ""} aria-label="-">
+                <ha-icon icon="mdi:minus"></ha-icon></button>
+              <span class="num">${esc(pct > 0 ? `${pct} %` : this._t("hood.light_off"))}</span>
+              <button data-action="brightness" data-key="${esc(key)}" data-delta="10" ${pct >= 100 ? "disabled" : ""} aria-label="+">
+                <ha-icon icon="mdi:plus"></ha-icon></button>
+            </div>`;
+        }
+        return `<div class="row"><div class="row-label">${toggle}<span>${esc(label)}</span></div>${stepper}</div>`;
+      })
+      .join("");
+  }
+
+  _brightness(stateObj, on) {
+    return on ? Math.round((Number(stateObj.attributes.brightness) || 255) / 2.55) : 0;
+  }
+
+  // The brightness being set, until the light reports it
+  _pendingBrightness(stateObj) {
+    const key = `${stateObj.entity_id}#brightness`;
+    const pending = this._pendingVal(key);
+    if (pending !== undefined && stateObj.state === "on" && Math.abs(this._brightness(stateObj, true) - pending) <= 1) {
+      delete this._pending[key];
+      return undefined;
+    }
+    return pending;
+  }
+
+  // Steps add up and the value is sent after a short pause, like the other steppers
+  _stepBrightness(key, delta) {
+    const stateObj = this.st(key);
+    if (!stateObj) return;
+    const pendingKey = `${stateObj.entity_id}#brightness`;
+    const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
+    const current = on ? (this._pendingBrightness(stateObj) ?? this._brightness(stateObj, true)) : 0;
+    // From off the first step turns the light on, below 10 % it turns it off
+    const next = clamp(Math.round((current + delta) / 10) * 10, 0, 100);
+    if (next === current) return;
+    this._pending[pendingKey] = { value: next, time: Date.now() };
+    this._pending[stateObj.entity_id] = { value: next > 0 ? "on" : "off", time: Date.now() };
+    this._render();
+    clearTimeout(this._timers[pendingKey]);
+    this._timers[pendingKey] = setTimeout(() => {
+      if (this._pending[pendingKey]?.value !== next) return;
+      this._pending[pendingKey].time = Date.now();
+      if (next === 0) this._call("light", "turn_off", { entity_id: stateObj.entity_id });
+      else this._call("light", "turn_on", { entity_id: stateObj.entity_id, brightness_pct: next });
+    }, 900);
+  }
 
   _alert(type, icon, text) {
     return `<div class="alert ${type}" role="status"><ha-icon icon="${esc(icon)}"></ha-icon><span>${esc(text)}</span></div>`;
@@ -6135,9 +6730,11 @@ class HomeConnectCard extends HTMLElement {
     if (d.off) return this._powerOn();
     const buttons = [];
     const button = (action, icon, text, { key, primary = false, iconOnly = false, blocked = false } = {}) => {
+      const armed = key === "button_abort_program" && !!this._stopArmed;
+      if (armed) [text, iconOnly] = [this._t("stop_confirm"), false];
       const disabled = blocked || d.remoteControlOff || (key && (!this.st(key) || this.val(key) === "unavailable"));
       return `
-        <button class="ctrl ${primary ? "primary" : ""} ${iconOnly ? "icon-only" : ""}" data-action="${action}"
+        <button class="ctrl ${primary ? "primary" : ""} ${iconOnly ? "icon-only" : ""} ${armed ? "confirm" : ""}" data-action="${action}"
           ${key ? `data-key="${esc(key)}"` : ""} ${disabled ? "disabled" : ""}
           title="${esc(text)}" aria-label="${esc(text)}">
           <ha-icon icon="${esc(icon)}"></ha-icon>${iconOnly ? "" : `<span>${esc(text)}</span>`}
@@ -6459,6 +7056,7 @@ class HomeConnectCard extends HTMLElement {
         break;
       }
       case "press":
+        if (key === "button_abort_program" && !this._stopConfirmed()) break;
         if (entityId) this._call("button", "press", { entity_id: entityId });
         break;
       case "start":
@@ -6714,7 +7312,181 @@ class HomeConnectCard extends HTMLElement {
 // Washer, dryer and dishwasher
 // ---------------------------------------------------------------------------
 
+// The operation states that count as running time: a pause doesn't end a run
+const TODAY_ACTIVE = new Set(["run", "pause", "actionrequired", "aborting"]);
+const TODAY_REFRESH = 5 * 60 * 1000;
+
+// How long the appliance ran since a time in milliseconds and how many runs began after it, from
+// states as { s, lu, lc } with times in seconds. A run under way at that time isn't a new start.
+function runsSince(rows, from, now) {
+  let ms = 0;
+  let starts = 0;
+  let begin = null;
+  for (const row of rows) {
+    const state = String(row.s).toLowerCase();
+    // A lost connection doesn't end a run
+    if (UNAVAILABLE.has(state)) continue;
+    const time = Math.max(from, 1000 * (row.lc ?? row.lu));
+    if (TODAY_ACTIVE.has(state)) {
+      if (begin === null) {
+        begin = time;
+        if (time > from + 1000) starts += 1;
+      }
+    } else if (begin !== null) {
+      ms += time - begin;
+      begin = null;
+    }
+  }
+  if (begin !== null) ms += Math.max(0, now - begin);
+  return { ms, starts };
+}
+
+// A finished program is pointed out for a day at most
+const DONE_LOOKBACK = 24 * 60 * 60 * 1000;
+
+const rowTime = (row) => 1000 * (row.lc ?? row.lu);
+
+// When the last program finished, in milliseconds, unless another run began or the door was
+// opened since. States as { s, lu, lc } with times in seconds.
+function finishedSince(operation, door) {
+  let finished = null;
+  for (const row of operation) {
+    const state = String(row.s).toLowerCase();
+    // A lost connection doesn't finish the program a second time
+    if (UNAVAILABLE.has(state)) continue;
+    if (state === "finished") finished ??= rowTime(row);
+    else if (TODAY_ACTIVE.has(state) || state === "delayedstart") finished = null;
+  }
+  if (finished === null) return null;
+  const opened = door.some((row) => rowTime(row) > finished && ["open", "ajar", "on"].includes(String(row.s).toLowerCase()));
+  return opened ? null : finished;
+}
+
 class CycleCard extends HomeConnectCard {
+  // The history of the operation state and the door over the last day, read again after a change
+  _loadDone(states) {
+    const key = states.map((stateObj) => `${stateObj.entity_id}|${stateObj.last_changed}`).join();
+    const now = Date.now();
+    if (this._doneAsked?.key === key && now - this._doneAsked.at < TODAY_REFRESH) return;
+    this._doneAsked = { key, at: now };
+    this._hass
+      .callWS({
+        type: "history/history_during_period",
+        start_time: new Date(now - DONE_LOOKBACK).toISOString(),
+        end_time: new Date(now).toISOString(),
+        entity_ids: states.map((stateObj) => stateObj.entity_id),
+        include_start_time_state: true,
+        significant_changes_only: false,
+        minimal_response: true,
+        no_attributes: true,
+      })
+      .then((result) => {
+        this._done = { id: states[0].entity_id, rows: result ?? {} };
+        this._render();
+      })
+      // Without the recorder there's no reminder
+      .catch(() => {});
+  }
+
+  _doneKey() {
+    return `homeconnect-cards:done:${this._config.device_id}`;
+  }
+
+  // Stays until the door is opened, another program starts or it's tapped away
+  _extraAlerts() {
+    const operation = this.st("sensor_operation_state");
+    if (!this._config.show_done_alert || !operation || !this._hass.callWS) return "";
+    const door = this.st("sensor_door_state") || this.st("binary_sensor_door_state");
+    const states = door ? [operation, door] : [operation];
+    this._loadDone(states);
+    if (this._done?.id !== operation.entity_id) return "";
+    // The recorder writes late: add the current states when the history doesn't have them yet
+    const [rows, doorRows = []] = states.map((stateObj) => {
+      const list = [...(this._done.rows[stateObj.entity_id] ?? [])];
+      const changed = Date.parse(stateObj.last_changed) / 1000;
+      if (!list.length || changed > rowTime(list[list.length - 1]) / 1000) list.push({ s: stateObj.state, lc: changed });
+      return list;
+    });
+    const finished = finishedSince(rows, doorRows);
+    if (finished === null || ["open", "ajar", "on"].includes(door?.state) || Date.now() - finished > DONE_LOOKBACK) return "";
+    this._doneAt = Math.round(finished / 1000);
+    let dismissed = null;
+    try {
+      dismissed = Number(localStorage.getItem(this._doneKey()));
+    } catch {
+      // Storage can be blocked: the reminder then comes back after a reload
+    }
+    if (this._doneDismissed === this._doneAt || dismissed === this._doneAt) return "";
+    const text = this._t("done_waiting", { t: this._clock(0, finished) });
+    return `<div class="alert success" role="button" tabindex="0" data-action="done-dismiss"><ha-icon icon="mdi:basket-check-outline"></ha-icon><span>${esc(text)}</span></div>`;
+  }
+
+  _onAction(action) {
+    if (action !== "done-dismiss") return;
+    this._doneDismissed = this._doneAt;
+    try {
+      localStorage.setItem(this._doneKey(), String(this._doneAt));
+    } catch {
+      // Kept for as long as the card is open
+    }
+    this._render();
+  }
+
+  // Today's states from the recorder, read again after a change and every five minutes
+  _loadToday(stateObj, from) {
+    const id = stateObj.entity_id;
+    const key = `${id}|${from}|${stateObj.last_changed}`;
+    const now = Date.now();
+    if (this._todayAsked?.key === key && now - this._todayAsked.at < TODAY_REFRESH) return;
+    this._todayAsked = { key, at: now };
+    this._hass
+      .callWS({
+        type: "history/history_during_period",
+        start_time: new Date(from).toISOString(),
+        end_time: new Date(now).toISOString(),
+        entity_ids: [id],
+        include_start_time_state: true,
+        significant_changes_only: false,
+        minimal_response: true,
+        no_attributes: true,
+      })
+      .then((result) => {
+        this._today = { id, from, rows: result?.[id] ?? [] };
+        this._render();
+      })
+      // Without the recorder there's no badge
+      .catch(() => {});
+  }
+
+  // Running time and starts since midnight
+  _todayBadge() {
+    const stateObj = this.st("sensor_operation_state");
+    if (!this._config.show_today || !stateObj || !this._hass.callWS) return "";
+    const midnight = new Date();
+    midnight.setHours(0, 0, 0, 0);
+    const from = midnight.getTime();
+    this._loadToday(stateObj, from);
+    const today = this._today;
+    if (!today || today.id !== stateObj.entity_id || today.from !== from) return "";
+    // The recorder writes late: add the current state when the history doesn't have it yet
+    const rows = [...today.rows];
+    const last = rows.length ? (rows[rows.length - 1].lc ?? rows[rows.length - 1].lu) : 0;
+    const changed = Date.parse(stateObj.last_changed) / 1000;
+    if (changed > last) rows.push({ s: stateObj.state, lc: changed });
+    const { ms, starts } = runsSince(rows, from, Date.now());
+    if (!starts && ms < 60000) return "";
+    const form = new Intl.PluralRules(this._lang).select(starts);
+    const count = this._t(`starts_${form === "one" || form === "few" ? form : "other"}`, { n: starts });
+    return this._badge("mdi:chart-timeline-variant", `${durationText(ms / 1000)} · ${count}`, {
+      key: "sensor_operation_state",
+      label: this._t("today"),
+    });
+  }
+
+  _extraBadges() {
+    return [this._todayBadge()];
+  }
+
   _times() {
     const remaining = toSeconds(this.st("sensor_remaining_program_time"));
     const estimate = toSeconds(this.st("sensor_estimated_remaining_program_time"));
@@ -6756,6 +7528,17 @@ class CycleCard extends HomeConnectCard {
         const stateObj = this.st(key);
         return this._badge(meta.icon || stateObj.attributes.icon || "mdi:tune-variant", meta[this._lang] || this._entityName(stateObj), { key });
       });
+  }
+
+  // The energy and water the program is expected to use, relative to the most a program uses
+  _forecastBadges(d) {
+    if (d.collapsed || !this._config.show_forecast) return [];
+    return [
+      ["sensor_energy_forecast", "mdi:lightning-bolt", "forecast_energy", "var(--amber-color, #ffc107)"],
+      ["sensor_water_forecast", "mdi:water", "forecast_water", "var(--blue-color, #2196f3)"],
+    ]
+      .filter(([key]) => this.ok(key))
+      .map(([key, icon, label, color]) => this._badge(icon, this._fmtState(this.st(key)), { key, label: this._t(label), color }));
   }
 
   // Before the start, for the selected program
@@ -6848,6 +7631,14 @@ class CycleCard extends HomeConnectCard {
 
 class WasherCard extends CycleCard {
   static kind = "washer";
+
+  // While the program runs its temperature stepper is hidden: the header says it with the program
+  _statusText(d) {
+    const text = super._statusText(d);
+    const temperature = "select_laundry_option_temperature";
+    if (!d.running || d.offline || !this._config.show_temperature || !this.ok(temperature)) return text;
+    return `${text} · ${this._temperatureText(this.val(temperature))}`;
+  }
 
   // Spin speeds such as rpm1400 read the same in every language: 1400 U/min, not RPM1400
   _spinBadgeText() {
@@ -6955,12 +7746,22 @@ class WasherCard extends CycleCard {
   _alerts(d) {
     const alerts = [];
     if (this.on("binary_sensor_foam_detection")) alerts.push(this._alert("warning", "mdi:chart-bubble", this._t("alert.foam")));
+    for (const [key, type, icon, text] of [
+      ["binary_sensor_idos_unit_defect", "error", "mdi:alert-circle-outline", "alert.idos_defect"],
+      ["binary_sensor_idos_open_tray", "warning", "mdi:tray-alert", "alert.idos_tray"],
+      ["binary_sensor_idos1_fill_level_poor", "warning", "mdi:bottle-tonic-outline", "alert.idos1_low"],
+      ["binary_sensor_idos2_fill_level_poor", "warning", "mdi:bottle-tonic-outline", "alert.idos2_low"],
+      ["binary_sensor_drum_clean_reminder", "info", "mdi:washing-machine-alert", "alert.drum_clean"],
+    ]) {
+      if (this.on(key)) alerts.push(this._alert(type, icon, this._t(text)));
+    }
     if (this.on("binary_sensor_program_aborted")) alerts.push(this._alert("warning", "mdi:cancel", this._t("alert.aborted")));
     // Problems the fork reports from 2.0.0b7, when their entities are enabled
     if (this.on("binary_sensor_laundry_door_open")) alerts.push(this._alert("warning", "mdi:door-open", this._t("alert.close_door")));
     if (this.on("binary_sensor_supply_power_blacked_out")) alerts.push(this._alert("warning", "mdi:flash-off-outline", this._t("alert.power_outage")));
     if (this.on("binary_sensor_warm_water_absent")) alerts.push(this._alert("warning", "mdi:water-thermometer-outline", this._t("alert.warm_water")));
-    if (this.on("binary_sensor_circulation_pump_locked_rotor") || this.on("binary_sensor_circulation_pump_max_torque")) {
+    const pump = ["locked_rotor", "max_torque"].map((part) => this.on(`binary_sensor_circulation_pump_${part}`));
+    if (pump.some(Boolean)) {
       alerts.push(this._alert("error", "mdi:pump", this._t("alert.pump_blocked")));
     }
     if (d.op === "Error") alerts.push(this._alert("error", "mdi:alert-circle-outline", this._t("alert.error")));
@@ -6991,7 +7792,10 @@ class WasherCard extends CycleCard {
         }),
       );
     }
-    badges.push(...(d.running ? this._optionBadges() : this._lastCycleBadges()));
+    // What belongs to the running program comes before the forecast
+    if (d.running) badges.push(...this._optionBadges());
+    if (d.op === "Ready" || d.running) badges.push(...this._forecastBadges(d));
+    if (!d.running) badges.push(...this._lastCycleBadges());
     return badges;
   }
 }
@@ -7069,7 +7873,7 @@ class DryerCard extends CycleCard {
   }
 
   _onAction(action) {
-    if (action !== "wrinkle-toggle") return;
+    if (action !== "wrinkle-toggle") return super._onAction(action);
     const wrinkle = this._wrinkle();
     if (!wrinkle) return;
     if (wrinkle.current !== "off") {
@@ -7124,7 +7928,7 @@ class DryerCard extends CycleCard {
     const add = (type, icon, text) => alerts.push(this._alert(type, icon, this._t(text)));
     const any = (...keys) => keys.some((key) => this.on(key));
     if (this.on("binary_sensor_evaporator_frozen")) add("error", "mdi:snowflake-alert", "alert.evaporator");
-    if (d.op === "Error" || this.on("binary_sensor_fatal_error_occurred")) add("error", "mdi:alert-circle-outline", "alert.error");
+    if (this.on("binary_sensor_fatal_error_occurred") || d.op === "Error") add("error", "mdi:alert-circle-outline", "alert.error");
     if (this.on("binary_sensor_program_aborted")) add("warning", "mdi:cancel", "alert.aborted");
     if (this.on("binary_sensor_condensate_container_full")) add("warning", "mdi:cup-water", "alert.condensate");
     // The lint filter has an alert and, on newer dryers, a cleaning reminder: one is enough
@@ -7165,6 +7969,7 @@ class DryerCard extends CycleCard {
         );
       }
     }
+    if (d.op === "Ready" || d.running) badges.push(...this._forecastBadges(d));
     if (!d.running) badges.push(...this._lastCycleBadges());
     return badges;
   }
@@ -7188,6 +7993,28 @@ class DishwasherCard extends CycleCard {
     if (this.val("sensor_salt") === "empty") alerts.push(this._alert("warning", "mdi:shaker-outline", this._t("alert.salt")));
     if (this.val("sensor_rinse_aid") === "empty") alerts.push(this._alert("warning", "mdi:water-outline", this._t("alert.rinse_aid")));
     if (this.on("binary_sensor_program_aborted")) alerts.push(this._alert("warning", "mdi:cancel", this._t("alert.aborted")));
+    const add = (type, icon, text) => alerts.push(this._alert(type, icon, this._t(text)));
+    for (const [key, type, icon, text] of [
+      ["binary_sensor_aqua_stop", "error", "mdi:water-alert", "alert.aqua_stop"],
+      ["binary_sensor_drain_pump_blocked", "error", "mdi:pump", "alert.drain_blocked"],
+      ["binary_sensor_draining_not_possible", "error", "mdi:pipe-disconnected", "alert.draining"],
+      ["binary_sensor_low_water_pressure", "warning", "mdi:water-minus", "alert.water_pressure"],
+      ["binary_sensor_low_voltage", "warning", "mdi:flash-alert-outline", "alert.low_voltage"],
+      ["binary_sensor_waterheatercalcified", "warning", "mdi:water-boiler-alert", "alert.calcified"],
+      ["binary_sensor_flexspray_error_blocked", "warning", "mdi:sprinkler-variant", "alert.arm_blocked"],
+      ["binary_sensor_flexspray_error_spray_arm_not_mounted", "warning", "mdi:sprinkler-variant", "alert.arm_missing"],
+      ["binary_sensor_flexspray_error_general", "warning", "mdi:sprinkler-variant", "alert.arm_error"],
+    ]) {
+      if (this.on(key)) add(type, icon, text);
+    }
+    // The reminder for both says the machine care one too
+    if (this.on("binary_sensor_machinecareandfiltercleaningreminder")) {
+      add("info", "mdi:wrench-outline", "alert.care_filter");
+    } else if (this.on("binary_sensor_machinecarereminder")) {
+      add("info", "mdi:wrench-outline", "alert.care");
+    }
+    if (this.on("binary_sensor_smartfiltercleaningreminder")) add("info", "mdi:filter-variant", "alert.smart_filter");
+    if (this.on("binary_sensor_checkfiltersystem")) add("info", "mdi:filter-variant", "alert.check_filter");
     if (d.op === "Error") alerts.push(this._alert("error", "mdi:alert-circle-outline", this._t("alert.error")));
     return alerts.join("");
   }
@@ -7201,32 +8028,13 @@ class DishwasherCard extends CycleCard {
 
   _badges(d) {
     const badges = [
+      this._doorBadge(),
       this._supplyBadge("sensor_salt", "mdi:shaker-outline", this._t("salt")),
       this._supplyBadge("sensor_rinse_aid", "mdi:water-outline", this._t("rinse_aid")),
-      this._doorBadge(),
     ];
-    if (!d.collapsed && d.op === "Ready") {
-      if (this.ok("sensor_energy_forecast")) {
-        badges.push(
-          this._badge("mdi:lightning-bolt", this._fmtState(this.st("sensor_energy_forecast")), {
-            key: "sensor_energy_forecast",
-            label: this._t("forecast_energy"),
-            color: "var(--amber-color, #ffc107)",
-          }),
-        );
-      }
-      if (this.ok("sensor_water_forecast")) {
-        badges.push(
-          this._badge("mdi:water", this._fmtState(this.st("sensor_water_forecast")), {
-            key: "sensor_water_forecast",
-            label: this._t("forecast_water"),
-            color: "var(--blue-color, #2196f3)",
-          }),
-        );
-      }
-    }
     // The other options turned on stay in sight while the program runs
     if (d.running) badges.push(...this._optionBadges());
+    if (d.op === "Ready" || d.running) badges.push(...this._forecastBadges(d));
     if (!d.running) badges.push(...this._lastCycleBadges());
     return badges;
   }
@@ -7505,6 +8313,15 @@ class OvenCard extends HomeConnectCard {
           }),
         );
       }
+      // Offered by the programs that cook by core temperature, with the probe plugged in
+      if (this.val("binary_sensor_oven_meatprobe_plugged") !== "off") {
+        parts.push(
+          this._optionStepper("select_oven_meat_probe_temperature", {
+            label: this._t("probe_target"),
+            icon: "mdi:thermometer-probe",
+          }),
+        );
+      }
       parts.push(this._delayControl(900));
     } else if (this._canExtend(d)) {
       parts.push(
@@ -7553,8 +8370,19 @@ class OvenCard extends HomeConnectCard {
     return [...new Set(alerts)].join("");
   }
 
+  // The meat probe while it's plugged in, with the target while a program heads for it
+  _probeBadge(d) {
+    const key = "sensor_oven_current_meatprobe_temperature";
+    const current = this.numVal(key);
+    if (current == null || this.val("binary_sensor_oven_meatprobe_plugged") === "off") return "";
+    const select = this.st("select_oven_meat_probe_temperature");
+    const target = d.running && select && !UNAVAILABLE.has(select.state) && select.state !== "off" ? ` → ${this._fmtState(select)}` : "";
+    const unit = this.st(key).attributes.unit_of_measurement || "°C";
+    return this._badge("mdi:thermometer-probe", `${this._num(current, 0)} ${unit}${target}`, { key, label: this._t("probe") });
+  }
+
   _badges(d) {
-    const badges = [this._doorBadge()];
+    const badges = [this._doorBadge(), this._probeBadge(d)];
     if (d.collapsed && this.ok("sensor_oven_current_temperature")) {
       const current = this.numVal("sensor_oven_current_temperature");
       badges.push(
@@ -7994,51 +8822,6 @@ class HoodCard extends HomeConnectCard {
     return html ? html.replace(/<\/div>$/, `${boost.join("")}</div>`) : `<div class="options">${boost.join("")}</div>`;
   }
 
-  // One row for each light: the icon turns it on and off, the stepper sets the brightness
-  // from off to 100 % in steps of 10 %
-  _lightRows() {
-    return ["light_cooking_lighting", "light_cooking_ambient_lighting"]
-      .map((key) => {
-        const stateObj = this.st(key);
-        if (!stateObj || UNAVAILABLE.has(stateObj.state)) return "";
-        const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
-        const meta = OPTION_META[key];
-        const label = meta[this._lang] || meta.en;
-        const toggle = `<button class="light-btn ${on ? "on" : ""}" data-action="toggle" data-key="${esc(key)}" aria-pressed="${on}"
-          title="${esc(label)}" aria-label="${esc(label)}"><ha-icon icon="${esc(meta.icon)}"></ha-icon></button>`;
-        let stepper = "";
-        if ((stateObj.attributes.supported_color_modes || []).some((mode) => mode !== "onoff")) {
-          const pending = on ? this._pendingBrightness(stateObj) : undefined;
-          const pct = on ? (pending ?? this._brightness(stateObj, true)) : 0;
-          stepper = `
-            <div class="stepper ${pending !== undefined ? "pending" : ""}">
-              <button data-action="brightness" data-key="${esc(key)}" data-delta="-10" ${pct <= 0 ? "disabled" : ""} aria-label="-">
-                <ha-icon icon="mdi:minus"></ha-icon></button>
-              <span class="num">${esc(pct > 0 ? `${pct} %` : this._t("hood.light_off"))}</span>
-              <button data-action="brightness" data-key="${esc(key)}" data-delta="10" ${pct >= 100 ? "disabled" : ""} aria-label="+">
-                <ha-icon icon="mdi:plus"></ha-icon></button>
-            </div>`;
-        }
-        return `<div class="row"><div class="row-label">${toggle}<span>${esc(label)}</span></div>${stepper}</div>`;
-      })
-      .join("");
-  }
-
-  _brightness(stateObj, on) {
-    return on ? Math.round((Number(stateObj.attributes.brightness) || 255) / 2.55) : 0;
-  }
-
-  // The brightness being set, until the light reports it
-  _pendingBrightness(stateObj) {
-    const key = `${stateObj.entity_id}#brightness`;
-    const pending = this._pendingVal(key);
-    if (pending !== undefined && stateObj.state === "on" && Math.abs(this._brightness(stateObj, true) - pending) <= 1) {
-      delete this._pending[key];
-      return undefined;
-    }
-    return pending;
-  }
-
   _alerts() {
     const alerts = [];
     if (this.numVal("sensor_grease_filter_saturation") >= 100) {
@@ -8091,27 +8874,6 @@ class HoodCard extends HomeConnectCard {
     }
   }
 
-  // Steps add up and the value is sent after a short pause, like the other steppers
-  _stepBrightness(key, delta) {
-    const stateObj = this.st(key);
-    if (!stateObj) return;
-    const pendingKey = `${stateObj.entity_id}#brightness`;
-    const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
-    const current = on ? (this._pendingBrightness(stateObj) ?? this._brightness(stateObj, true)) : 0;
-    // From off the first step turns the light on, below 10 % it turns it off
-    const next = clamp(Math.round((current + delta) / 10) * 10, 0, 100);
-    if (next === current) return;
-    this._pending[pendingKey] = { value: next, time: Date.now() };
-    this._pending[stateObj.entity_id] = { value: next > 0 ? "on" : "off", time: Date.now() };
-    this._render();
-    clearTimeout(this._timers[pendingKey]);
-    this._timers[pendingKey] = setTimeout(() => {
-      if (this._pending[pendingKey]?.value !== next) return;
-      this._pending[pendingKey].time = Date.now();
-      if (next === 0) this._call("light", "turn_off", { entity_id: stateObj.entity_id });
-      else this._call("light", "turn_on", { entity_id: stateObj.entity_id, brightness_pct: next });
-    }, 900);
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -8224,8 +8986,8 @@ class CoffeeCard extends HomeConnectCard {
     const disabled = !this.ok("button_abort_program") && this.val("button_abort_program") !== "unknown";
     return `
       <div class="actions">
-        <button class="ctrl" data-action="press" data-key="button_abort_program" ${disabled ? "disabled" : ""}>
-          <ha-icon icon="mdi:stop"></ha-icon><span>${esc(this._t("stop"))}</span>
+        <button class="ctrl ${this._stopArmed ? "confirm" : ""}" data-action="press" data-key="button_abort_program" ${disabled ? "disabled" : ""}>
+          <ha-icon icon="mdi:stop"></ha-icon><span>${esc(this._t(this._stopArmed ? "stop_confirm" : "stop"))}</span>
         </button>
       </div>`;
   }
@@ -8280,6 +9042,128 @@ class CoffeeCard extends HomeConnectCard {
 }
 
 // ---------------------------------------------------------------------------
+// Fridge and freezer
+// ---------------------------------------------------------------------------
+
+// The compartments with their temperature, and for the chillers their mode and humidity
+const COMPARTMENTS = [
+  { id: "fridge", icon: "mdi:fridge-top", setpoint: "number_setpoint_refrigerator" },
+  { id: "freezer", icon: "mdi:snowflake", setpoint: "number_setpoint_freezer" },
+  { id: "chiller", icon: "mdi:food-apple-outline", setpoint: "number_setpoint_chiller_common", preset: "select_chiller_common_preset" },
+  { id: "chiller_left", icon: "mdi:food-apple-outline", setpoint: "number_setpoint_chiller_left", preset: "select_chiller_left_preset", humidity: "select_chiller_left_humidity" },
+  { id: "chiller_right", icon: "mdi:food-apple-outline", setpoint: "number_setpoint_chiller_right", preset: "select_chiller_right_preset", humidity: "select_chiller_right_humidity" },
+];
+
+const COMPARTMENT_DOORS = {
+  fridge: "binary_sensor_fridge_door_state",
+  freezer: "binary_sensor_freezer_door_state",
+  chiller: "binary_sensor_chiller_common_door_state",
+};
+
+class FridgeCard extends HomeConnectCard {
+  static kind = "fridge";
+
+  getCardSize() {
+    return 5;
+  }
+
+  _zoneName(id) {
+    return this._t(`fridge.${id}`);
+  }
+
+  _doorOpen() {
+    return super._doorOpen() || Object.values(COMPARTMENT_DOORS).some((key) => this.val(key) === "on");
+  }
+
+  // No program to show: the modes that are on, else an open door
+  _statusText(d) {
+    if (d.offline || d.off) return super._statusText(d);
+    const modes = this._optionKeys()
+      .filter((key) => this.val(key) === "on" && key !== "switch_refrigerator_dispenser_enabled")
+      .map((key) => OPTION_META[key]?.[this._lang])
+      .filter(Boolean);
+    if (modes.length) return modes.join(" · ");
+    return this._t(this._doorOpen() ? "door.open" : "door.closed");
+  }
+
+  // No dial: the temperatures are rows
+  _body(d) {
+    const rows = COMPARTMENTS.map((zone) => {
+      const name = this._zoneName(zone.id);
+      const stateObj = this.st(zone.setpoint);
+      const unit = stateObj?.attributes.unit_of_measurement || "°C";
+      return [
+        this._stepper(zone.setpoint, { label: name, icon: zone.icon, step: 1, format: (v) => `${this._num(v, 0)} ${unit}` }),
+        zone.preset ? this._optionStepper(zone.preset, { label: `${name} · ${this._t("fridge.mode")}`, icon: "mdi:tune-variant" }) : "",
+        zone.humidity ? this._optionStepper(zone.humidity, { label: `${name} · ${this._t("fridge.humidity")}`, icon: "mdi:water-percent" }) : "",
+      ].join("");
+    });
+    const parts = [
+      ...rows,
+      this._segmented("select_refrigerator_dispenser_function", { label: this._t("fridge.dispenser"), icon: "mdi:cup-water" }),
+      this._lightRows(["light_internal"]),
+      this._options(d),
+      this._hints(d, { start: false }),
+      d.off ? this._powerOn() : "",
+    ];
+    return `<div class="controls">${parts.join("")}</div>`;
+  }
+
+  _alerts() {
+    const alerts = [];
+    const add = (on, type, icon, path, zone) => {
+      if (on) alerts.push(this._alert(type, icon, this._t(path, zone ? { zone: this._zoneName(zone) } : undefined)));
+    };
+    const doors = { fridge: "fridge", freezer: "freezer", chiller: "chiller_common" };
+    for (const [zone, key] of Object.entries(doors)) {
+      add(this.on(`binary_sensor_door_alarm_${key}`), "warning", "mdi:door-open", "fridge.door_alarm", zone);
+    }
+    const temperatures = { freezer: "freezer", chiller: "chiller_common", chiller_left: "chiller_left", chiller_right: "chiller_right" };
+    for (const [zone, key] of Object.entries(temperatures)) {
+      add(this.on(`binary_sensor_temperature_alarm_${key}`), "error", "mdi:thermometer-alert", "fridge.temp_alarm", zone);
+    }
+    add(this.on("binary_sensor_freezer_appliance_error"), "error", "mdi:alert-circle-outline", "alert.error");
+    add(this.on("binary_sensor_freezer_low_voltage"), "warning", "mdi:flash-alert-outline", "alert.low_voltage");
+    if (this.on("binary_sensor_water_filter_full")) add(true, "warning", "mdi:water-alert-outline", "fridge.filter_full");
+    else add(this.on("binary_sensor_water_filter_almost_full"), "info", "mdi:water-alert-outline", "fridge.filter_soon");
+    add(this.on("binary_sensor_water_expired"), "info", "mdi:water-sync", "fridge.water_expired");
+    add(this.on("binary_sensor_ice_expired"), "info", "mdi:cube-outline", "fridge.ice_expired");
+    add(this.on("binary_sensor_party_mode_empty_ice_hopper"), "info", "mdi:cube-off-outline", "fridge.ice_empty");
+    return alerts.join("");
+  }
+
+  _badges() {
+    const doors = Object.entries(COMPARTMENT_DOORS)
+      .filter(([, key]) => this.ok(key))
+      .map(([zone, key]) => {
+        const open = this.on(key);
+        return this._badge(open ? "mdi:door-open" : "mdi:door-closed", this._t(open ? "door.open" : "door.closed"), {
+          key,
+          label: this._zoneName(zone),
+          color: open ? "var(--accent)" : undefined,
+        });
+      });
+    // Appliances with a single door report only the door of the appliance
+    const badges = doors.length ? doors : [this._doorBadge()];
+    const saturation = this.numVal("sensor_water_filter_saturation");
+    if (saturation != null) {
+      badges.push(this._badge("mdi:water-check-outline", `${this._num(saturation, 0)} %`, { key: "sensor_water_filter_saturation", label: this._t("fridge.water_filter") }));
+    }
+    if (this.on("binary_sensor_refrigerator_defrost")) {
+      badges.push(this._badge("mdi:snowflake-melt", this._t("fridge.defrost"), { key: "binary_sensor_refrigerator_defrost" }));
+    }
+    if (this.on("switch_refrigerator_sabbath_mode")) {
+      badges.push(this._badge("mdi:candelabra", this._t("fridge.sabbath"), { key: "switch_refrigerator_sabbath_mode" }));
+    }
+    return badges;
+  }
+
+  _onAction(action, el) {
+    if (action === "brightness") this._stepBrightness(el.dataset.key, Number(el.dataset.delta));
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Visual editor
 // ---------------------------------------------------------------------------
 
@@ -8324,10 +9208,15 @@ class HomeConnectCardEditor extends HTMLElement {
         name: "",
         schema: [
           { name: "color", selector: { ui_color: { default_color: KINDS[kind].color } } },
-          ...(["hob", "hood", "coffee"].includes(kind) ? [] : [{ name: "hide_hero", selector: { boolean: {} } }]),
+          ...(["hob", "hood", "coffee", "fridge"].includes(kind) ? [] : [{ name: "hide_hero", selector: { boolean: {} } }]),
         ],
       },
       { name: "hide_settings", selector: { boolean: {} } },
+      ...(kind === "washer" ? [{ name: "show_temperature", selector: { boolean: {} } }] : []),
+      ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "show_forecast", selector: { boolean: {} } }] : []),
+      ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "show_today", selector: { boolean: {} } }] : []),
+      ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "show_done_alert", selector: { boolean: {} } }] : []),
+      ...(["hob", "hood", "fridge"].includes(kind) ? [] : [{ name: "confirm_stop", selector: { boolean: {} } }]),
       // The hood keeps its controls anyway
       ...(kind === "hood" ? [] : [{ name: "show_when_off", selector: { boolean: {} } }]),
     ];
@@ -8339,7 +9228,7 @@ class HomeConnectCardEditor extends HTMLElement {
 // Registration
 // ---------------------------------------------------------------------------
 
-const CARD_CLASSES = { washer: WasherCard, dryer: DryerCard, dishwasher: DishwasherCard, oven: OvenCard, hob: HobCard, hood: HoodCard, coffee: CoffeeCard };
+const CARD_CLASSES = { washer: WasherCard, dryer: DryerCard, dishwasher: DishwasherCard, oven: OvenCard, hob: HobCard, hood: HoodCard, coffee: CoffeeCard, fridge: FridgeCard };
 
 if (!customElements.get("homeconnect-card-editor")) {
   customElements.define("homeconnect-card-editor", HomeConnectCardEditor);

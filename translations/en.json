@@ -42,6 +42,14 @@
     "weight": "Weight",
     "level": "Level",
     "pyrolysis_level": "Pyrolysis level",
+    "probe": "Probe",
+    "probe_target": "Core temperature",
+    "today": "Today",
+    "stop_confirm": "Really stop?",
+    "done_waiting": "Finished at {t}: the door hasn't been opened yet",
+    "starts_one": "{n} start",
+    "starts_few": "{n} starts",
+    "starts_other": "{n} starts",
     "preheating": "Preheating",
     "last_cycle": "Last cycle",
     "usage": "Consumption",
@@ -55,8 +63,8 @@
     "total": "Total",
     "usage_none": "Statistics show up after the first cycle Home Assistant records",
     "usage_error": "Couldn't read the Home Assistant statistics",
-    "forecast_energy": "Expected energy",
-    "forecast_water": "Expected water",
+    "forecast_energy": "Energy (relative)",
+    "forecast_water": "Water (relative)",
     "salt": "Salt",
     "rinse_aid": "Rinse aid",
     "supply": {
@@ -140,7 +148,25 @@
       "easyclean": "Clean the EasyClean filter",
       "refresher": "Refill the refresher",
       "care_cycle": "A care cycle is recommended",
-      "evaporator": "The evaporator is frozen"
+      "evaporator": "The evaporator is frozen",
+      "aqua_stop": "AquaStop was triggered: turn off the tap and check for leaks",
+      "drain_blocked": "The drain pump is blocked",
+      "draining": "The water can't be drained",
+      "water_pressure": "The water pressure is too low",
+      "low_voltage": "The supply voltage is too low",
+      "calcified": "The water heater is scaled up",
+      "arm_blocked": "A spray arm is blocked",
+      "arm_missing": "A spray arm is not mounted",
+      "arm_error": "Problem with the spray arm",
+      "care": "Machine care is recommended",
+      "care_filter": "Machine care and filter cleaning are recommended",
+      "smart_filter": "Clean the filter",
+      "check_filter": "Check the filter system",
+      "idos1_low": "Refill i-DOS 1",
+      "idos2_low": "Refill i-DOS 2",
+      "idos_defect": "The i-DOS unit is defective",
+      "idos_tray": "Close the i-DOS tray",
+      "drum_clean": "Drum cleaning is recommended"
     },
     "hint_remote_start": "Remote start is off: turn it on at the appliance to start from here",
     "hint_close_door": "Close the door to start the program",
@@ -211,6 +237,26 @@
       "SlightlyDampReached": "Slightly damp",
       "CleaningHeatExchanger": "Cleaning the heat exchanger",
       "LaundryRefreshing": "Refreshing"
+    },
+    "fridge": {
+      "fridge": "Fridge",
+      "freezer": "Freezer",
+      "chiller": "Chiller",
+      "chiller_left": "Left chiller",
+      "chiller_right": "Right chiller",
+      "mode": "Mode",
+      "humidity": "Humidity",
+      "dispenser": "Dispenser",
+      "door_alarm": "{zone}: the door has been open too long",
+      "temp_alarm": "{zone}: the temperature is too high",
+      "filter_full": "Replace the water filter",
+      "filter_soon": "The water filter is almost used up",
+      "water_expired": "The water in the dispenser is old: draw some off",
+      "ice_expired": "The ice is old: empty the container",
+      "ice_empty": "The ice container is empty",
+      "water_filter": "Water filter",
+      "defrost": "Defrosting",
+      "sabbath": "Sabbath mode"
     },
     "hood": {
       "speed": "Speed {n}",
@@ -307,7 +353,12 @@
       "color": "Color",
       "hide_hero": "Compact view",
       "hide_settings": "Hide the device settings",
-      "show_when_off": "Show the controls when off"
+      "show_when_off": "Show the controls when off",
+      "show_temperature": "Show the wash temperature",
+      "show_forecast": "Show the energy and water forecast",
+      "show_today": "Show today's running time",
+      "confirm_stop": "Ask before stopping",
+      "show_done_alert": "Show the finished reminder"
     },
     "card": {
       "washer": "Washer",
@@ -317,6 +368,7 @@
       "hob": "Induction hob",
       "hood": "Hood",
       "coffee": "Coffee machine",
+      "fridge": "Fridge",
       "description": "Status and controls for a Bosch Home Connect appliance"
     }
   },
@@ -556,6 +608,14 @@
     "light_cooking_ambient_lighting": "Ambient light",
     "switch_hood_silence_mode": "Silence mode",
     "switch_hood_boost": "Boost",
-    "switch_multiple_beverages": "Double cup"
+    "switch_multiple_beverages": "Double cup",
+    "switch_super_refrigerator": "Super cool",
+    "switch_super_freezer": "Super freeze",
+    "switch_refrigerator_eco": "Eco",
+    "switch_refrigerator_vacation": "Vacation",
+    "switch_refrigerator_fresh_mode": "Fresh",
+    "switch_refrigerator_dispenser_enabled": "Dispenser",
+    "switch_refrigerator_dispenser_party_mode": "Party mode",
+    "light_internal": "Interior light"
   }
 }

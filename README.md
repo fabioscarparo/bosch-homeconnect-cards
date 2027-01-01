@@ -35,6 +35,9 @@ There is one card for each type of appliance:
   brightness, grease filter
 - **Coffee machine** - beverage, strength, quantity, milk and aroma,
   double cup, water tank, drip tray and care reminders
+- **Fridge and freezer** - temperature of each compartment, super cooling
+  and freezing, eco and vacation, interior light, door and temperature
+  alarms, water filter
 
 Pick the appliance and the card does the rest: **no entity ids to type**,
 and renamed entities keep working.
@@ -88,7 +91,7 @@ and renamed entities keep working.
 1. Open a dashboard and select **Edit dashboard** (pencil).
 2. Select **Add card** and search for **Home Connect**: you find
    **Home Connect Washer**, **Dryer**, **Dishwasher**, **Oven**,
-   **Induction hob**, **Hood** and **Coffee machine**.
+   **Induction hob**, **Hood**, **Coffee machine** and **Fridge**.
 3. Pick the appliance in the visual editor and save. The editor
    preselects the first appliance of the right type.
 
@@ -118,6 +121,11 @@ color: blue                # optional: a Home Assistant color name or any CSS co
 hide_hero: false           # optional: compact view, without the dial
 hide_settings: false       # optional: hide the device settings button
 show_when_off: false       # optional: keep the controls in sight when the appliance is off
+show_temperature: false    # optional, washer: the temperature in the header while a program runs
+show_forecast: false       # optional, washer, dryer and dishwasher: the energy and water forecast
+show_today: false          # optional, washer, dryer and dishwasher: today's running time
+show_done_alert: false     # optional, washer, dryer and dishwasher: a reminder after the end
+confirm_stop: false        # optional: ask before stopping a program
 ```
 
 | Card | Type | Default color |
@@ -129,10 +137,11 @@ show_when_off: false       # optional: keep the controls in sight when the appli
 | Induction hob | `custom:homeconnect-hob-card` | `orange` |
 | Hood | `custom:homeconnect-hood-card` | `teal` |
 | Coffee machine | `custom:homeconnect-coffee-card` | `brown` |
+| Fridge and freezer | `custom:homeconnect-fridge-card` | `light-blue` |
 
 The compact view (`hide_hero`) is not available on the hob card, where the
-map of the zones is the card itself, and on the hood and coffee machine
-cards, which have no dial.
+map of the zones is the card itself, and on the hood, coffee machine and
+fridge cards, which have no dial.
 
 The ⋮ button opens the device page in the Home Assistant settings.
 `hide_settings` hides it, and it's always hidden for users who aren't
@@ -174,7 +183,8 @@ the program. Before starting you set up the program like in the Home
 Connect app: temperature, spin speed, options such as **SpeedPerfect**,
 **Silent** or **Mini**, extra rinses, pre-treatment and soak, stain
 treatment and duration, each one only when the program allows it. The card
-also shows the recommended load. While the program runs you can pause it,
+also shows the recommended load, warns when i-DOS runs low and reminds you
+to clean the drum. While the program runs you can pause it,
 resume it or stop it, and change what the washer still allows, such as the
 spin speed, **i-DOS 2** or **Rinse hold**. The other options turned on stay
 in sight, and the card tells you when laundry can still be added.
@@ -184,6 +194,18 @@ Tap it, or the **Consumption** badge when there's no last cycle, to see the
 energy and water of this month, a chart of the last six months, the date
 of the last cycle, the average per cycle, this year and the total, from the
 Home Assistant statistics.
+
+With `show_today` the **Today** badge, also on the dryer and the
+dishwasher, shows how long
+the appliance ran since midnight, pauses included, and how often it was
+started. The card reads it from the Home Assistant history.
+
+With `show_done_alert` the washer, dryer and dishwasher cards keep a reminder in
+sight until the door is opened, another program starts or you tap it away,
+for a day at most. A dishwasher that opens its door to dry ends it too.
+
+With `confirm_stop` a program stops only after **Stop** and then
+**Really stop?** within three seconds.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/washer-dark.svg">
@@ -221,7 +243,9 @@ with its estimated time, but can't start it.
 
 Same dial as the washer, plus **delayed start**: set the delay, and the
 start button turns into **Start in 2:30 h**. Salt and rinse aid are always
-in sight, with an alert when they run out.
+in sight, with an alert when they run out. The card also warns about
+AquaStop, draining, water pressure and spray arm problems, and reminds you
+of the machine care and the filters.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/dishwasher-dark.svg">
@@ -245,6 +269,10 @@ duration before the start, in steps of 10 seconds up to a minute, 30
 seconds up to five and then minutes, and the time left while it runs. A
 microwave doesn't count that time down, so the card works it out from the
 progress.
+
+With a meat probe plugged in, a badge shows its temperature. Programs that
+cook by core temperature let you set it before the start, and the badge
+then shows it next to the current one.
 
 The kitchen timer has its own row: set it with minus and plus, in steps of
 a minute up to 10, five minutes up to an hour and then a quarter of an
@@ -307,6 +335,14 @@ their names and leaves out the empty ones; before, they show as
   <img alt="Coffee machine card: off, espresso, milk drink, hot water, favourite, brewing, water and beans to refill, cleaning and beverage picker" src="images/coffee-light.svg">
 </picture>
 
+### Fridge and freezer
+
+One row per compartment sets its temperature; chillers with modes also show
+mode and humidity. Below are the interior light, the dispenser and the modes
+the appliance has, such as super cooling, super freezing, eco and vacation.
+The card warns about a door left open, a compartment that is too warm and a
+water filter to replace. It has not been tried on a real appliance yet.
+
 ## Compatibility
 
 The cards work with both versions of Home Connect Local, and adapt to what
@@ -335,6 +371,7 @@ care of all of it, also after migrating from one to the other.
 | Favourites by name | When known at setup | When known at setup, always from 2.0.0b7 |
 | Confirm the end of a program, on washers that wait for it | No | From 2.0.0b7 |
 | Washer and hob problem alerts | No | From 2.0.0b7 |
+| Alert for the problem that stops the appliance, such as AquaStop | No | From 2.0.0b1 |
 
 ## Optional features
 
@@ -351,12 +388,18 @@ device pages tidy and the database small.
 | Average per cycle | Completed count | Yes |
 | Oven hints such as "time to turn the food" | The oven event sensors | No |
 | Foam alert on the washer | Foam detection | Yes, on new installs of the vemboy200 fork from 2.0.0b1 |
+| i-DOS running low | i-DOS fill level | No |
+| Reminder to clean the drum | Drum clean reminder | No |
+| i-DOS defect and open tray | The i-DOS problem sensors | Yes |
+| Dishwasher reminders for machine care and filters | The dishwasher reminder sensors | No |
+| Dishwasher alerts for AquaStop, draining, water pressure, voltage and spray arms | The dishwasher problem sensors | Yes |
 | Drying finished, cool-down and more dryer cleaning reminders | The dryer events proposed to the vemboy200 fork in [#229](https://github.com/vemboy200/homeconnect_local_hass/pull/229) | No |
 | Hint when remote control is off | Remote control active, on the vemboy200 fork | Yes |
 | Hint when the appliance is in use from its own controls | Local control active, on the vemboy200 fork | Yes |
 | Hint when remote start is off | Remote start allowed | With chris-mc1 |
 | Washer alerts for a power cut, missing warm water and a blocked circulation pump | The washer problem sensors, on the vemboy200 fork from 2.0.0b7 | Yes |
 | Hob alerts for overheating, the operating time limit and the supply voltage | The hob problem sensors, on the vemboy200 fork from 2.0.0b7 | Yes |
+| Alert for any other problem that stops the appliance, such as a blocked drain pump | Problem, on the vemboy200 fork from 2.0.0b1 | No |
 
 ### Enabling a disabled entity
 

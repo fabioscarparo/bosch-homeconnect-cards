@@ -42,6 +42,14 @@
     "weight": "Gewicht",
     "level": "Stufe",
     "pyrolysis_level": "Pyrolyse-Stufe",
+    "probe": "Fleisch",
+    "probe_target": "Kerntemperatur",
+    "today": "Heute",
+    "stop_confirm": "Wirklich stoppen?",
+    "done_waiting": "Fertig seit {t}: Tür noch nicht geöffnet",
+    "starts_one": "{n} Start",
+    "starts_few": "{n} Starts",
+    "starts_other": "{n} Starts",
     "preheating": "Vorheizen",
     "last_cycle": "Letztes Programm",
     "usage": "Verbrauch",
@@ -55,8 +63,8 @@
     "total": "Gesamt",
     "usage_none": "Die Statistiken erscheinen nach dem ersten Programm, das Home Assistant aufzeichnet",
     "usage_error": "Die Statistiken von Home Assistant konnten nicht gelesen werden",
-    "forecast_energy": "Erwartete Energie",
-    "forecast_water": "Erwartetes Wasser",
+    "forecast_energy": "Energie (relativ)",
+    "forecast_water": "Wasser (relativ)",
     "salt": "Salz",
     "rinse_aid": "Klarspüler",
     "supply": {
@@ -140,7 +148,25 @@
       "easyclean": "EasyClean-Filter reinigen",
       "refresher": "Refresher nachfüllen",
       "care_cycle": "Ein Pflegeprogramm wird empfohlen",
-      "evaporator": "Der Verdampfer ist vereist"
+      "evaporator": "Der Verdampfer ist vereist",
+      "aqua_stop": "AquaStop ausgelöst: Wasserhahn schließen und auf Lecks prüfen",
+      "drain_blocked": "Die Ablaufpumpe ist blockiert",
+      "draining": "Das Wasser kann nicht abgepumpt werden",
+      "water_pressure": "Der Wasserdruck ist zu niedrig",
+      "low_voltage": "Die Versorgungsspannung ist zu niedrig",
+      "calcified": "Der Durchlauferhitzer ist verkalkt",
+      "arm_blocked": "Ein Sprüharm ist blockiert",
+      "arm_missing": "Ein Sprüharm ist nicht montiert",
+      "arm_error": "Problem mit dem Sprüharm",
+      "care": "Maschinenpflege empfohlen",
+      "care_filter": "Maschinenpflege und Filterreinigung empfohlen",
+      "smart_filter": "Filter reinigen",
+      "check_filter": "Filtersystem prüfen",
+      "idos1_low": "i-DOS 1 nachfüllen",
+      "idos2_low": "i-DOS 2 nachfüllen",
+      "idos_defect": "Die i-DOS-Einheit ist defekt",
+      "idos_tray": "i-DOS-Schublade schließen",
+      "drum_clean": "Trommelreinigung empfohlen"
     },
     "hint_remote_start": "Fernstart ist aus: Schalte ihn am Gerät ein, um hier zu starten",
     "hint_close_door": "Schließe die Tür, um das Programm zu starten",
@@ -211,6 +237,26 @@
       "SlightlyDampReached": "Leicht feucht",
       "CleaningHeatExchanger": "Wärmetauscher reinigen",
       "LaundryRefreshing": "Auffrischen"
+    },
+    "fridge": {
+      "fridge": "Kühlteil",
+      "freezer": "Gefrierteil",
+      "chiller": "Frischezone",
+      "chiller_left": "Frischezone links",
+      "chiller_right": "Frischezone rechts",
+      "mode": "Modus",
+      "humidity": "Feuchtigkeit",
+      "dispenser": "Spender",
+      "door_alarm": "{zone}: Tür zu lange offen",
+      "temp_alarm": "{zone}: Temperatur zu hoch",
+      "filter_full": "Wasserfilter wechseln",
+      "filter_soon": "Wasserfilter bald wechseln",
+      "water_expired": "Wasser im Spender ist alt: etwas ablaufen lassen",
+      "ice_expired": "Eis ist alt: Behälter leeren",
+      "ice_empty": "Eisbehälter ist leer",
+      "water_filter": "Wasserfilter",
+      "defrost": "Abtauen",
+      "sabbath": "Sabbatmodus"
     },
     "hood": {
       "speed": "Stufe {n}",
@@ -307,7 +353,12 @@
       "color": "Farbe",
       "hide_hero": "Kompakte Ansicht",
       "hide_settings": "Geräteeinstellungen ausblenden",
-      "show_when_off": "Bedienelemente auch im ausgeschalteten Zustand anzeigen"
+      "show_when_off": "Bedienelemente auch im ausgeschalteten Zustand anzeigen",
+      "show_temperature": "Waschtemperatur anzeigen",
+      "show_forecast": "Energie- und Wasserprognose anzeigen",
+      "show_today": "Laufzeit von heute anzeigen",
+      "confirm_stop": "Vor dem Stoppen nachfragen",
+      "show_done_alert": "Fertig-Hinweis anzeigen"
     },
     "card": {
       "washer": "Waschmaschine",
@@ -317,6 +368,7 @@
       "hob": "Induktionskochfeld",
       "hood": "Dunstabzugshaube",
       "coffee": "Kaffeevollautomat",
+      "fridge": "Kühlschrank",
       "description": "Status und Bedienung eines Bosch Home Connect Geräts"
     }
   },
@@ -511,6 +563,14 @@
     "light_cooking_ambient_lighting": "Umgebungslicht",
     "switch_hood_silence_mode": "Leisemodus",
     "switch_hood_boost": "Boost",
-    "switch_multiple_beverages": "Doppelte Tasse"
+    "switch_multiple_beverages": "Doppelte Tasse",
+    "switch_super_refrigerator": "Superkühlen",
+    "switch_super_freezer": "Supergefrieren",
+    "switch_refrigerator_eco": "Eco",
+    "switch_refrigerator_vacation": "Urlaub",
+    "switch_refrigerator_fresh_mode": "Frische",
+    "switch_refrigerator_dispenser_enabled": "Spender",
+    "switch_refrigerator_dispenser_party_mode": "Partymodus",
+    "light_internal": "Innenbeleuchtung"
   }
 }

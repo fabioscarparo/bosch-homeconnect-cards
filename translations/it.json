@@ -42,6 +42,14 @@
     "weight": "Peso",
     "level": "Livello",
     "pyrolysis_level": "Livello pirolisi",
+    "probe": "Sonda",
+    "probe_target": "Temperatura al cuore",
+    "today": "Oggi",
+    "stop_confirm": "Confermi lo stop?",
+    "done_waiting": "Finito alle {t}: sportello non ancora aperto",
+    "starts_one": "{n} avvio",
+    "starts_few": "{n} avvii",
+    "starts_other": "{n} avvii",
     "preheating": "Preriscaldamento",
     "last_cycle": "Ultimo ciclo",
     "usage": "Consumi",
@@ -55,8 +63,8 @@
     "total": "Totale",
     "usage_none": "Le statistiche compaiono dopo il primo ciclo registrato da Home Assistant",
     "usage_error": "Non è stato possibile leggere le statistiche di Home Assistant",
-    "forecast_energy": "Energia prevista",
-    "forecast_water": "Acqua prevista",
+    "forecast_energy": "Energia (relativa)",
+    "forecast_water": "Acqua (relativa)",
     "salt": "Sale",
     "rinse_aid": "Brillantante",
     "supply": {
@@ -140,7 +148,25 @@
       "easyclean": "Pulisci il filtro EasyClean",
       "refresher": "Ricarica il refresher",
       "care_cycle": "È consigliato un ciclo di cura",
-      "evaporator": "L'evaporatore è ghiacciato"
+      "evaporator": "L'evaporatore è ghiacciato",
+      "aqua_stop": "AquaStop intervenuto: chiudi il rubinetto e controlla perdite",
+      "drain_blocked": "La pompa di scarico è bloccata",
+      "draining": "Impossibile scaricare l'acqua",
+      "water_pressure": "Pressione dell'acqua insufficiente",
+      "low_voltage": "Tensione di alimentazione troppo bassa",
+      "calcified": "La resistenza è incrostata di calcare",
+      "arm_blocked": "Un braccio irroratore è bloccato",
+      "arm_missing": "Un braccio irroratore non è montato",
+      "arm_error": "Errore del braccio irroratore",
+      "care": "È consigliata la cura della lavastoviglie",
+      "care_filter": "Sono consigliate la cura della lavastoviglie e la pulizia dei filtri",
+      "smart_filter": "Pulisci il filtro",
+      "check_filter": "Controlla il sistema filtrante",
+      "idos1_low": "Riempi il contenitore i-DOS 1",
+      "idos2_low": "Riempi il contenitore i-DOS 2",
+      "idos_defect": "Il sistema i-DOS è guasto",
+      "idos_tray": "Chiudi il cassetto i-DOS",
+      "drum_clean": "È consigliata la pulizia del cestello"
     },
     "hint_remote_start": "Avvio remoto non attivo: attivalo sull'elettrodomestico per avviare da qui",
     "hint_close_door": "Chiudi la porta per avviare il programma",
@@ -211,6 +237,26 @@
       "SlightlyDampReached": "Leggermente umido",
       "CleaningHeatExchanger": "Pulizia dello scambiatore di calore",
       "LaundryRefreshing": "Rinfrescamento"
+    },
+    "fridge": {
+      "fridge": "Frigo",
+      "freezer": "Congelatore",
+      "chiller": "Zona fresca",
+      "chiller_left": "Zona fresca sinistra",
+      "chiller_right": "Zona fresca destra",
+      "mode": "Modalità",
+      "humidity": "Umidità",
+      "dispenser": "Erogatore",
+      "door_alarm": "{zone}: porta aperta da troppo tempo",
+      "temp_alarm": "{zone}: temperatura troppo alta",
+      "filter_full": "Sostituisci il filtro dell'acqua",
+      "filter_soon": "Il filtro dell'acqua è quasi esaurito",
+      "water_expired": "L'acqua nell'erogatore è vecchia: erogane un po'",
+      "ice_expired": "Il ghiaccio è vecchio: svuota il contenitore",
+      "ice_empty": "Il contenitore del ghiaccio è vuoto",
+      "water_filter": "Filtro acqua",
+      "defrost": "Sbrinamento",
+      "sabbath": "Modalità Sabbath"
     },
     "hood": {
       "speed": "Velocità {n}",
@@ -307,7 +353,12 @@
       "color": "Colore",
       "hide_hero": "Vista compatta",
       "hide_settings": "Nascondi le impostazioni del dispositivo",
-      "show_when_off": "Mostra i controlli anche da spento"
+      "show_when_off": "Mostra i controlli anche da spento",
+      "show_temperature": "Mostra la temperatura di lavaggio",
+      "show_forecast": "Mostra le previsioni di energia e acqua",
+      "show_today": "Mostra il riepilogo di oggi",
+      "confirm_stop": "Chiedi conferma prima dello stop",
+      "show_done_alert": "Mostra l'avviso di fine programma"
     },
     "card": {
       "washer": "Lavatrice",
@@ -317,6 +368,7 @@
       "hob": "Piano a induzione",
       "hood": "Cappa",
       "coffee": "Macchina del caffè",
+      "fridge": "Frigorifero",
       "description": "Stato e comandi di un elettrodomestico Bosch Home Connect"
     }
   },
@@ -538,6 +590,14 @@
     "light_cooking_ambient_lighting": "Luce d'ambiente",
     "switch_hood_silence_mode": "Silenzioso",
     "switch_hood_boost": "Boost",
-    "switch_multiple_beverages": "Doppia tazza"
+    "switch_multiple_beverages": "Doppia tazza",
+    "switch_super_refrigerator": "Super raffreddamento",
+    "switch_super_freezer": "Super congelamento",
+    "switch_refrigerator_eco": "Eco",
+    "switch_refrigerator_vacation": "Vacanze",
+    "switch_refrigerator_fresh_mode": "Fresco",
+    "switch_refrigerator_dispenser_enabled": "Erogatore",
+    "switch_refrigerator_dispenser_party_mode": "Modalità festa",
+    "light_internal": "Luce interna"
   }
 }

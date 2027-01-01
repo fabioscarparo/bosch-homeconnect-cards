@@ -42,6 +42,14 @@
     "weight": "Hmotnost",
     "level": "Úroveň",
     "pyrolysis_level": "Stupeň pyrolýzy",
+    "probe": "Sonda",
+    "probe_target": "Teplota jádra",
+    "today": "Dnes",
+    "stop_confirm": "Opravdu zastavit?",
+    "done_waiting": "Hotovo v {t}: dvířka ještě nebyla otevřena",
+    "starts_one": "{n} spuštění",
+    "starts_few": "{n} spuštění",
+    "starts_other": "{n} spuštění",
     "preheating": "Předehřívání",
     "last_cycle": "Poslední cyklus",
     "usage": "Spotřeba",
@@ -55,8 +63,8 @@
     "total": "Celkem",
     "usage_none": "Statistiky se zobrazí po prvním cyklu zaznamenaném v Home Assistantu",
     "usage_error": "Nepodařilo se načíst statistiky Home Assistantu",
-    "forecast_energy": "Očekávaná spotřeba energie",
-    "forecast_water": "Očekávaná spotřeba vody",
+    "forecast_energy": "Energie (relativně)",
+    "forecast_water": "Voda (relativně)",
     "salt": "Sůl",
     "rinse_aid": "Leštidlo",
     "supply": {
@@ -140,7 +148,25 @@
       "easyclean": "Vyčistěte filtr EasyClean",
       "refresher": "Doplňte osvěžovací prostředek",
       "care_cycle": "Doporučuje se spustit program údržby",
-      "evaporator": "Výparník je zamrzlý"
+      "evaporator": "Výparník je zamrzlý",
+      "aqua_stop": "Zasáhl AquaStop: zavřete kohoutek a zkontrolujte úniky",
+      "drain_blocked": "Vypouštěcí čerpadlo je zablokované",
+      "draining": "Vodu nelze vypustit",
+      "water_pressure": "Tlak vody je příliš nízký",
+      "low_voltage": "Napájecí napětí je příliš nízké",
+      "calcified": "Ohřívač vody je zanesený vodním kamenem",
+      "arm_blocked": "Ostřikovací rameno je zablokované",
+      "arm_missing": "Ostřikovací rameno není namontované",
+      "arm_error": "Problém s ostřikovacím ramenem",
+      "care": "Doporučuje se údržba myčky",
+      "care_filter": "Doporučuje se údržba myčky a čištění filtrů",
+      "smart_filter": "Vyčistěte filtr",
+      "check_filter": "Zkontrolujte filtrační systém",
+      "idos1_low": "Doplňte i-DOS 1",
+      "idos2_low": "Doplňte i-DOS 2",
+      "idos_defect": "Jednotka i-DOS je vadná",
+      "idos_tray": "Zavřete zásuvku i-DOS",
+      "drum_clean": "Doporučuje se čištění bubnu"
     },
     "hint_remote_start": "Vzdálený start je vypnutý. Chcete-li program spustit odtud, povolte ho na spotřebiči",
     "hint_close_door": "Před spuštěním programu zavřete dvířka",
@@ -211,6 +237,26 @@
       "SlightlyDampReached": "Mírně vlhké prádlo",
       "CleaningHeatExchanger": "Čištění výměníku tepla",
       "LaundryRefreshing": "Osvěžování prádla"
+    },
+    "fridge": {
+      "fridge": "Chladnička",
+      "freezer": "Mraznička",
+      "chiller": "Zóna čerstvosti",
+      "chiller_left": "Levá zóna čerstvosti",
+      "chiller_right": "Pravá zóna čerstvosti",
+      "mode": "Režim",
+      "humidity": "Vlhkost",
+      "dispenser": "Dávkovač",
+      "door_alarm": "{zone}: dvířka jsou otevřená příliš dlouho",
+      "temp_alarm": "{zone}: teplota je příliš vysoká",
+      "filter_full": "Vyměňte vodní filtr",
+      "filter_soon": "Vodní filtr je téměř vyčerpaný",
+      "water_expired": "Voda v dávkovači je stará: část odpusťte",
+      "ice_expired": "Led je starý: vyprázdněte nádobu",
+      "ice_empty": "Nádoba na led je prázdná",
+      "water_filter": "Vodní filtr",
+      "defrost": "Odmrazování",
+      "sabbath": "Sabatový režim"
     },
     "hood": {
       "speed": "Rychlost {n}",
@@ -307,7 +353,12 @@
       "color": "Barva",
       "hide_hero": "Kompaktní zobrazení",
       "hide_settings": "Skrýt nastavení spotřebiče",
-      "show_when_off": "Zobrazit ovládání i ve vypnutém stavu"
+      "show_when_off": "Zobrazit ovládání i ve vypnutém stavu",
+      "show_temperature": "Zobrazit teplotu praní",
+      "show_forecast": "Zobrazit prognózu energie a vody",
+      "show_today": "Zobrazit dnešní dobu chodu",
+      "confirm_stop": "Před zastavením se zeptat",
+      "show_done_alert": "Zobrazit připomínku po dokončení"
     },
     "card": {
       "washer": "Pračka",
@@ -317,6 +368,7 @@
       "hob": "Indukční varná deska",
       "hood": "Digestoř",
       "coffee": "Kávovar",
+      "fridge": "Chladnička",
       "description": "Stav a ovládání spotřebiče Bosch Home Connect"
     }
   },
@@ -556,6 +608,14 @@
     "light_cooking_ambient_lighting": "Ambientní osvětlení",
     "switch_hood_silence_mode": "Tichý režim",
     "switch_hood_boost": "Boost",
-    "switch_multiple_beverages": "Dvojitý šálek"
+    "switch_multiple_beverages": "Dvojitý šálek",
+    "switch_super_refrigerator": "Super chlazení",
+    "switch_super_freezer": "Super mrazení",
+    "switch_refrigerator_eco": "Eco",
+    "switch_refrigerator_vacation": "Dovolená",
+    "switch_refrigerator_fresh_mode": "Čerstvost",
+    "switch_refrigerator_dispenser_enabled": "Dávkovač",
+    "switch_refrigerator_dispenser_party_mode": "Párty režim",
+    "light_internal": "Vnitřní osvětlení"
   }
 }

@@ -42,6 +42,14 @@
     "weight": "Gewicht",
     "level": "Niveau",
     "pyrolysis_level": "Pyrolyseniveau",
+    "probe": "Vlees",
+    "probe_target": "Kerntemperatuur",
+    "today": "Vandaag",
+    "stop_confirm": "Echt stoppen?",
+    "done_waiting": "Klaar om {t}: de deur is nog niet geopend",
+    "starts_one": "{n} start",
+    "starts_few": "{n} starts",
+    "starts_other": "{n} starts",
     "preheating": "Voorverwarmen",
     "last_cycle": "Laatste programma",
     "usage": "Verbruik",
@@ -55,8 +63,8 @@
     "total": "Totaal",
     "usage_none": "Statistieken verschijnen zodra Home Assistant het eerste programma heeft geregistreerd",
     "usage_error": "Kan de statistieken van Home Assistant niet lezen",
-    "forecast_energy": "Verwacht energiegebruik",
-    "forecast_water": "Verwacht watergebruik",
+    "forecast_energy": "Energie (relatief)",
+    "forecast_water": "Water (relatief)",
     "salt": "Zout",
     "rinse_aid": "Glansspoelmiddel",
     "supply": {
@@ -140,7 +148,25 @@
       "easyclean": "Reinig het EasyClean-filter",
       "refresher": "Vul de opfrisser bij",
       "care_cycle": "Een onderhoudsprogramma wordt aanbevolen",
-      "evaporator": "De verdamper is bevroren"
+      "evaporator": "De verdamper is bevroren",
+      "aqua_stop": "AquaStop is geactiveerd: draai de kraan dicht en controleer op lekken",
+      "drain_blocked": "De afvoerpomp is geblokkeerd",
+      "draining": "Het water kan niet worden afgepompt",
+      "water_pressure": "De waterdruk is te laag",
+      "low_voltage": "De netspanning is te laag",
+      "calcified": "Het verwarmingselement is verkalkt",
+      "arm_blocked": "Een sproeiarm is geblokkeerd",
+      "arm_missing": "Een sproeiarm is niet gemonteerd",
+      "arm_error": "Probleem met de sproeiarm",
+      "care": "Machineverzorging aanbevolen",
+      "care_filter": "Machineverzorging en filterreiniging aanbevolen",
+      "smart_filter": "Reinig het filter",
+      "check_filter": "Controleer het filtersysteem",
+      "idos1_low": "Vul i-DOS 1 bij",
+      "idos2_low": "Vul i-DOS 2 bij",
+      "idos_defect": "De i-DOS-eenheid is defect",
+      "idos_tray": "Sluit de i-DOS-lade",
+      "drum_clean": "Trommelreiniging aanbevolen"
     },
     "hint_remote_start": "Start op afstand is uitgeschakeld. Schakel dit in op het apparaat om het vanaf hier te starten",
     "hint_close_door": "Sluit de deur om het programma te starten",
@@ -211,6 +237,26 @@
       "SlightlyDampReached": "Licht vochtig",
       "CleaningHeatExchanger": "Warmtewisselaar reinigen",
       "LaundryRefreshing": "Opfrissen"
+    },
+    "fridge": {
+      "fridge": "Koelgedeelte",
+      "freezer": "Vriesgedeelte",
+      "chiller": "Versvak",
+      "chiller_left": "Versvak links",
+      "chiller_right": "Versvak rechts",
+      "mode": "Modus",
+      "humidity": "Vochtigheid",
+      "dispenser": "Dispenser",
+      "door_alarm": "{zone}: de deur staat te lang open",
+      "temp_alarm": "{zone}: de temperatuur is te hoog",
+      "filter_full": "Vervang het waterfilter",
+      "filter_soon": "Het waterfilter is bijna vol",
+      "water_expired": "Het water in de dispenser is oud: tap wat af",
+      "ice_expired": "Het ijs is oud: leeg het bakje",
+      "ice_empty": "Het ijsbakje is leeg",
+      "water_filter": "Waterfilter",
+      "defrost": "Ontdooien",
+      "sabbath": "Sabbatmodus"
     },
     "hood": {
       "speed": "Stand {n}",
@@ -307,7 +353,12 @@
       "color": "Kleur",
       "hide_hero": "Compacte weergave",
       "hide_settings": "Apparaatinstellingen verbergen",
-      "show_when_off": "Bediening ook tonen als het apparaat uit is"
+      "show_when_off": "Bediening ook tonen als het apparaat uit is",
+      "show_temperature": "Wastemperatuur tonen",
+      "show_forecast": "Energie- en waterprognose tonen",
+      "show_today": "Looptijd van vandaag tonen",
+      "confirm_stop": "Bevestiging vragen voor het stoppen",
+      "show_done_alert": "Melding ‘klaar’ tonen"
     },
     "card": {
       "washer": "Wasmachine",
@@ -317,6 +368,7 @@
       "hob": "Inductiekookplaat",
       "hood": "Afzuigkap",
       "coffee": "Koffiemachine",
+      "fridge": "Koelkast",
       "description": "Status en bediening van een Bosch Home Connect apparaat"
     }
   },
@@ -511,6 +563,14 @@
     "light_cooking_ambient_lighting": "Sfeerverlichting",
     "switch_hood_silence_mode": "Stille modus",
     "switch_hood_boost": "Boost",
-    "switch_multiple_beverages": "Dubbele kop"
+    "switch_multiple_beverages": "Dubbele kop",
+    "switch_super_refrigerator": "Superkoelen",
+    "switch_super_freezer": "Supervriezen",
+    "switch_refrigerator_eco": "Eco",
+    "switch_refrigerator_vacation": "Vakantie",
+    "switch_refrigerator_fresh_mode": "Vers",
+    "switch_refrigerator_dispenser_enabled": "Dispenser",
+    "switch_refrigerator_dispenser_party_mode": "Feestmodus",
+    "light_internal": "Binnenverlichting"
   }
 }
