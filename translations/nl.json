@@ -63,8 +63,8 @@
     "total": "Totaal",
     "usage_none": "Statistieken verschijnen zodra Home Assistant het eerste programma heeft geregistreerd",
     "usage_error": "Kan de statistieken van Home Assistant niet lezen",
-    "forecast_energy": "Verwacht energiegebruik",
-    "forecast_water": "Verwacht watergebruik",
+    "forecast_energy": "Energie (relatief)",
+    "forecast_water": "Water (relatief)",
     "salt": "Zout",
     "rinse_aid": "Glansspoelmiddel",
     "supply": {

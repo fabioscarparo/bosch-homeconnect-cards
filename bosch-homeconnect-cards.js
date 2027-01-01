@@ -150,8 +150,8 @@ const STRINGS = {
     total: "Totale",
     usage_none: "Le statistiche compaiono dopo il primo ciclo registrato da Home Assistant",
     usage_error: "Non è stato possibile leggere le statistiche di Home Assistant",
-    forecast_energy: "Energia prevista",
-    forecast_water: "Acqua prevista",
+    forecast_energy: "Energia (relativa)",
+    forecast_water: "Acqua (relativa)",
     salt: "Sale",
     rinse_aid: "Brillantante",
     supply: { empty: "Esaurito", nearly_empty: "Quasi finito", full: "OK" },
@@ -501,8 +501,8 @@ const STRINGS = {
     total: "Total",
     usage_none: "Statistics show up after the first cycle Home Assistant records",
     usage_error: "Couldn't read the Home Assistant statistics",
-    forecast_energy: "Expected energy",
-    forecast_water: "Expected water",
+    forecast_energy: "Energy (relative)",
+    forecast_water: "Water (relative)",
     salt: "Salt",
     rinse_aid: "Rinse aid",
     supply: { empty: "Empty", nearly_empty: "Low", full: "OK" },
@@ -852,8 +852,8 @@ const STRINGS = {
     total: "Gesamt",
     usage_none: "Die Statistiken erscheinen nach dem ersten Programm, das Home Assistant aufzeichnet",
     usage_error: "Die Statistiken von Home Assistant konnten nicht gelesen werden",
-    forecast_energy: "Erwartete Energie",
-    forecast_water: "Erwartetes Wasser",
+    forecast_energy: "Energie (relativ)",
+    forecast_water: "Wasser (relativ)",
     salt: "Salz",
     rinse_aid: "Klarspüler",
     supply: { empty: "Leer", nearly_empty: "Fast leer", full: "OK" },
@@ -1203,8 +1203,8 @@ const STRINGS = {
     total: "Celkom",
     usage_none: "Štatistiky sa zobrazia po prvom cykle zaznamenanom v Home Assistante",
     usage_error: "Nepodarilo sa načítať štatistiky Home Assistanta",
-    forecast_energy: "Očakávaná spotreba energie",
-    forecast_water: "Očakávaná spotreba vody",
+    forecast_energy: "Energia (relatívne)",
+    forecast_water: "Voda (relatívne)",
     salt: "Soľ",
     rinse_aid: "Leštidlo",
     supply: { empty: "Prázdne", nearly_empty: "Nízka hladina", full: "V poriadku" },
@@ -1554,8 +1554,8 @@ const STRINGS = {
     total: "Totaal",
     usage_none: "Statistieken verschijnen zodra Home Assistant het eerste programma heeft geregistreerd",
     usage_error: "Kan de statistieken van Home Assistant niet lezen",
-    forecast_energy: "Verwacht energiegebruik",
-    forecast_water: "Verwacht watergebruik",
+    forecast_energy: "Energie (relatief)",
+    forecast_water: "Water (relatief)",
     salt: "Zout",
     rinse_aid: "Glansspoelmiddel",
     supply: { empty: "Leeg", nearly_empty: "Bijna leeg", full: "OK" },
@@ -1905,8 +1905,8 @@ const STRINGS = {
     total: "Total",
     usage_none: "Les statistiques s'affichent après le premier cycle enregistré par Home Assistant",
     usage_error: "Impossible de lire les statistiques Home Assistant",
-    forecast_energy: "Énergie estimée",
-    forecast_water: "Eau estimée",
+    forecast_energy: "Énergie (relative)",
+    forecast_water: "Eau (relative)",
     salt: "Sel régénérant",
     rinse_aid: "Liquide de rinçage",
     supply: { empty: "Vide", nearly_empty: "Faible", full: "OK" },
@@ -2256,8 +2256,8 @@ const STRINGS = {
     total: "Celkem",
     usage_none: "Statistiky se zobrazí po prvním cyklu zaznamenaném v Home Assistantu",
     usage_error: "Nepodařilo se načíst statistiky Home Assistantu",
-    forecast_energy: "Očekávaná spotřeba energie",
-    forecast_water: "Očekávaná spotřeba vody",
+    forecast_energy: "Energie (relativně)",
+    forecast_water: "Voda (relativně)",
     salt: "Sůl",
     rinse_aid: "Leštidlo",
     supply: { empty: "Prázdné", nearly_empty: "Dochází", full: "V pořádku" },
@@ -2607,8 +2607,8 @@ const STRINGS = {
     total: "Укупно",
     usage_none: "Статистика ће бити доступна након што Home Assistant забележи први циклус",
     usage_error: "Није могуће учитати статистику из Home Assistant-а",
-    forecast_energy: "Предвиђена потрошња енергије",
-    forecast_water: "Предвиђена потрошња воде",
+    forecast_energy: "Енергија (релативно)",
+    forecast_water: "Вода (релативно)",
     salt: "Со",
     rinse_aid: "Средство за испирање",
     supply: {
@@ -2980,8 +2980,8 @@ const STRINGS = {
     total: "Ukupno",
     usage_none: "Statistika će biti dostupna nakon što Home Assistant zabeleži prvi ciklus",
     usage_error: "Nije moguće učitati statistiku iz Home Assistant-a",
-    forecast_energy: "Predviđena potrošnja energije",
-    forecast_water: "Predviđena potrošnja vode",
+    forecast_energy: "Energija (relativno)",
+    forecast_water: "Voda (relativno)",
     salt: "So",
     rinse_aid: "Sredstvo za ispiranje",
     supply: {
@@ -7792,8 +7792,10 @@ class WasherCard extends CycleCard {
         }),
       );
     }
+    // What belongs to the running program comes before the forecast
+    if (d.running) badges.push(...this._optionBadges());
     if (d.op === "Ready" || d.running) badges.push(...this._forecastBadges(d));
-    badges.push(...(d.running ? this._optionBadges() : this._lastCycleBadges()));
+    if (!d.running) badges.push(...this._lastCycleBadges());
     return badges;
   }
 }

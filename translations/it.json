@@ -63,8 +63,8 @@
     "total": "Totale",
     "usage_none": "Le statistiche compaiono dopo il primo ciclo registrato da Home Assistant",
     "usage_error": "Non è stato possibile leggere le statistiche di Home Assistant",
-    "forecast_energy": "Energia prevista",
-    "forecast_water": "Acqua prevista",
+    "forecast_energy": "Energia (relativa)",
+    "forecast_water": "Acqua (relativa)",
     "salt": "Sale",
     "rinse_aid": "Brillantante",
     "supply": {

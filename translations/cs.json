@@ -63,8 +63,8 @@
     "total": "Celkem",
     "usage_none": "Statistiky se zobrazí po prvním cyklu zaznamenaném v Home Assistantu",
     "usage_error": "Nepodařilo se načíst statistiky Home Assistantu",
-    "forecast_energy": "Očekávaná spotřeba energie",
-    "forecast_water": "Očekávaná spotřeba vody",
+    "forecast_energy": "Energie (relativně)",
+    "forecast_water": "Voda (relativně)",
     "salt": "Sůl",
     "rinse_aid": "Leštidlo",
     "supply": {

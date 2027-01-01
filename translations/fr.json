@@ -63,8 +63,8 @@
     "total": "Total",
     "usage_none": "Les statistiques s'affichent après le premier cycle enregistré par Home Assistant",
     "usage_error": "Impossible de lire les statistiques Home Assistant",
-    "forecast_energy": "Énergie estimée",
-    "forecast_water": "Eau estimée",
+    "forecast_energy": "Énergie (relative)",
+    "forecast_water": "Eau (relative)",
     "salt": "Sel régénérant",
     "rinse_aid": "Liquide de rinçage",
     "supply": {

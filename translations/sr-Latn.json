@@ -63,8 +63,8 @@
     "total": "Ukupno",
     "usage_none": "Statistika će biti dostupna nakon što Home Assistant zabeleži prvi ciklus",
     "usage_error": "Nije moguće učitati statistiku iz Home Assistant-a",
-    "forecast_energy": "Predviđena potrošnja energije",
-    "forecast_water": "Predviđena potrošnja vode",
+    "forecast_energy": "Energija (relativno)",
+    "forecast_water": "Voda (relativno)",
     "salt": "So",
     "rinse_aid": "Sredstvo za ispiranje",
     "supply": {

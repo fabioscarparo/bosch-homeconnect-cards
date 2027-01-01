@@ -63,8 +63,8 @@
     "total": "Gesamt",
     "usage_none": "Die Statistiken erscheinen nach dem ersten Programm, das Home Assistant aufzeichnet",
     "usage_error": "Die Statistiken von Home Assistant konnten nicht gelesen werden",
-    "forecast_energy": "Erwartete Energie",
-    "forecast_water": "Erwartetes Wasser",
+    "forecast_energy": "Energie (relativ)",
+    "forecast_water": "Wasser (relativ)",
     "salt": "Salz",
     "rinse_aid": "Klarspüler",
     "supply": {

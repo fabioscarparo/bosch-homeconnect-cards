@@ -63,8 +63,8 @@
     "total": "Total",
     "usage_none": "Statistics show up after the first cycle Home Assistant records",
     "usage_error": "Couldn't read the Home Assistant statistics",
-    "forecast_energy": "Expected energy",
-    "forecast_water": "Expected water",
+    "forecast_energy": "Energy (relative)",
+    "forecast_water": "Water (relative)",
     "salt": "Salt",
     "rinse_aid": "Rinse aid",
     "supply": {
