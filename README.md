@@ -123,6 +123,7 @@ hide_settings: false       # optional: hide the device settings button
 show_when_off: false       # optional: keep the controls in sight when the appliance is off
 hide_temperature: false    # optional, washer: hide the temperature while a program runs
 hide_forecast: false       # optional, washer and dishwasher: hide the energy and water forecast
+hide_today: false          # optional, washer, dryer and dishwasher: hide today's running time
 ```
 
 | Card | Type | Default color |
@@ -191,6 +192,10 @@ Tap it, or the **Consumption** badge when there's no last cycle, to see the
 energy and water of this month, a chart of the last six months, the date
 of the last cycle, the average per cycle, this year and the total, from the
 Home Assistant statistics.
+
+The **Today** badge, also on the dryer and the dishwasher, shows how long
+the appliance ran since midnight, pauses included, and how often it was
+started. The card reads it from the Home Assistant history.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/washer-dark.svg">

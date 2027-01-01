@@ -44,6 +44,10 @@
     "pyrolysis_level": "Niveau de pyrolyse",
     "probe": "Sonde",
     "probe_target": "Température à cœur",
+    "today": "Aujourd'hui",
+    "starts_one": "{n} démarrage",
+    "starts_few": "{n} démarrages",
+    "starts_other": "{n} démarrages",
     "preheating": "Préchauffage",
     "last_cycle": "Dernier cycle",
     "usage": "Consommation",
@@ -349,7 +353,8 @@
       "hide_settings": "Masquer les paramètres de l'appareil",
       "show_when_off": "Afficher les commandes même à l'arrêt",
       "hide_temperature": "Masquer la température de lavage",
-      "hide_forecast": "Masquer les prévisions d'énergie et d'eau"
+      "hide_forecast": "Masquer les prévisions d'énergie et d'eau",
+      "hide_today": "Masquer la durée d'aujourd'hui"
     },
     "card": {
       "washer": "Lave-linge",

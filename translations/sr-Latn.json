@@ -44,6 +44,10 @@
     "pyrolysis_level": "Stepen pirolize",
     "probe": "Sonda",
     "probe_target": "Temperatura jezgra",
+    "today": "Danas",
+    "starts_one": "{n} pokretanje",
+    "starts_few": "{n} pokretanja",
+    "starts_other": "{n} pokretanja",
     "preheating": "Prethodno zagrevanje",
     "last_cycle": "Poslednji ciklus",
     "usage": "Potrošnja",
@@ -349,7 +353,8 @@
       "hide_settings": "Sakrij podešavanja aparata",
       "show_when_off": "Prikaži komande kada je aparat isključen",
       "hide_temperature": "Sakrij temperaturu pranja",
-      "hide_forecast": "Sakrij prognozu energije i vode"
+      "hide_forecast": "Sakrij prognozu energije i vode",
+      "hide_today": "Sakrij današnje vreme rada"
     },
     "card": {
       "washer": "Mašina za pranje veša",

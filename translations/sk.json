@@ -44,6 +44,10 @@
     "pyrolysis_level": "Stupeň pyrolýzy",
     "probe": "Sonda",
     "probe_target": "Teplota jadra",
+    "today": "Dnes",
+    "starts_one": "{n} štart",
+    "starts_few": "{n} štarty",
+    "starts_other": "{n} štartov",
     "preheating": "Predhrievanie",
     "last_cycle": "Posledný cyklus",
     "usage": "Spotreba",
@@ -349,7 +353,8 @@
       "hide_settings": "Skryť nastavenia spotrebiča",
       "show_when_off": "Zobraziť ovládanie aj vo vypnutom stave",
       "hide_temperature": "Skryť teplotu prania",
-      "hide_forecast": "Skryť prognózu energie a vody"
+      "hide_forecast": "Skryť prognózu energie a vody",
+      "hide_today": "Skryť dnešný čas chodu"
     },
     "card": {
       "washer": "Práčka",

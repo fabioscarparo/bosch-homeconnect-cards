@@ -44,6 +44,10 @@
     "pyrolysis_level": "Livello pirolisi",
     "probe": "Sonda",
     "probe_target": "Temperatura al cuore",
+    "today": "Oggi",
+    "starts_one": "{n} avvio",
+    "starts_few": "{n} avvii",
+    "starts_other": "{n} avvii",
     "preheating": "Preriscaldamento",
     "last_cycle": "Ultimo ciclo",
     "usage": "Consumi",
@@ -349,7 +353,8 @@
       "hide_settings": "Nascondi le impostazioni del dispositivo",
       "show_when_off": "Mostra i controlli anche da spento",
       "hide_temperature": "Nascondi la temperatura di lavaggio",
-      "hide_forecast": "Nascondi le previsioni di energia e acqua"
+      "hide_forecast": "Nascondi le previsioni di energia e acqua",
+      "hide_today": "Nascondi il riepilogo di oggi"
     },
     "card": {
       "washer": "Lavatrice",

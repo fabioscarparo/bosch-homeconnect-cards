@@ -44,6 +44,10 @@
     "pyrolysis_level": "Pyrolyse-Stufe",
     "probe": "Fleisch",
     "probe_target": "Kerntemperatur",
+    "today": "Heute",
+    "starts_one": "{n} Start",
+    "starts_few": "{n} Starts",
+    "starts_other": "{n} Starts",
     "preheating": "Vorheizen",
     "last_cycle": "Letztes Programm",
     "usage": "Verbrauch",
@@ -349,7 +353,8 @@
       "hide_settings": "Geräteeinstellungen ausblenden",
       "show_when_off": "Bedienelemente auch im ausgeschalteten Zustand anzeigen",
       "hide_temperature": "Waschtemperatur ausblenden",
-      "hide_forecast": "Energie- und Wasserprognose ausblenden"
+      "hide_forecast": "Energie- und Wasserprognose ausblenden",
+      "hide_today": "Laufzeit von heute ausblenden"
     },
     "card": {
       "washer": "Waschmaschine",

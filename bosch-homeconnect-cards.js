@@ -131,6 +131,10 @@ const STRINGS = {
     pyrolysis_level: "Livello pirolisi",
     probe: "Sonda",
     probe_target: "Temperatura al cuore",
+    today: "Oggi",
+    starts_one: "{n} avvio",
+    starts_few: "{n} avvii",
+    starts_other: "{n} avvii",
     preheating: "Preriscaldamento",
     last_cycle: "Ultimo ciclo",
     usage: "Consumi",
@@ -415,6 +419,7 @@ const STRINGS = {
       show_when_off: "Mostra i controlli anche da spento",
       hide_temperature: "Nascondi la temperatura di lavaggio",
       hide_forecast: "Nascondi le previsioni di energia e acqua",
+      hide_today: "Nascondi il riepilogo di oggi",
     },
     card: {
       washer: "Lavatrice",
@@ -473,6 +478,10 @@ const STRINGS = {
     pyrolysis_level: "Pyrolysis level",
     probe: "Probe",
     probe_target: "Core temperature",
+    today: "Today",
+    starts_one: "{n} start",
+    starts_few: "{n} starts",
+    starts_other: "{n} starts",
     preheating: "Preheating",
     last_cycle: "Last cycle",
     usage: "Consumption",
@@ -757,6 +766,7 @@ const STRINGS = {
       show_when_off: "Show the controls when off",
       hide_temperature: "Hide the wash temperature",
       hide_forecast: "Hide the energy and water forecast",
+      hide_today: "Hide today's running time",
     },
     card: {
       washer: "Washer",
@@ -815,6 +825,10 @@ const STRINGS = {
     pyrolysis_level: "Pyrolyse-Stufe",
     probe: "Fleisch",
     probe_target: "Kerntemperatur",
+    today: "Heute",
+    starts_one: "{n} Start",
+    starts_few: "{n} Starts",
+    starts_other: "{n} Starts",
     preheating: "Vorheizen",
     last_cycle: "Letztes Programm",
     usage: "Verbrauch",
@@ -1099,6 +1113,7 @@ const STRINGS = {
       show_when_off: "Bedienelemente auch im ausgeschalteten Zustand anzeigen",
       hide_temperature: "Waschtemperatur ausblenden",
       hide_forecast: "Energie- und Wasserprognose ausblenden",
+      hide_today: "Laufzeit von heute ausblenden",
     },
     card: {
       washer: "Waschmaschine",
@@ -1157,6 +1172,10 @@ const STRINGS = {
     pyrolysis_level: "Stupeň pyrolýzy",
     probe: "Sonda",
     probe_target: "Teplota jadra",
+    today: "Dnes",
+    starts_one: "{n} štart",
+    starts_few: "{n} štarty",
+    starts_other: "{n} štartov",
     preheating: "Predhrievanie",
     last_cycle: "Posledný cyklus",
     usage: "Spotreba",
@@ -1441,6 +1460,7 @@ const STRINGS = {
       show_when_off: "Zobraziť ovládanie aj vo vypnutom stave",
       hide_temperature: "Skryť teplotu prania",
       hide_forecast: "Skryť prognózu energie a vody",
+      hide_today: "Skryť dnešný čas chodu",
     },
     card: {
       washer: "Práčka",
@@ -1499,6 +1519,10 @@ const STRINGS = {
     pyrolysis_level: "Pyrolyseniveau",
     probe: "Vlees",
     probe_target: "Kerntemperatuur",
+    today: "Vandaag",
+    starts_one: "{n} start",
+    starts_few: "{n} starts",
+    starts_other: "{n} starts",
     preheating: "Voorverwarmen",
     last_cycle: "Laatste programma",
     usage: "Verbruik",
@@ -1783,6 +1807,7 @@ const STRINGS = {
       show_when_off: "Bediening ook tonen als het apparaat uit is",
       hide_temperature: "Wastemperatuur verbergen",
       hide_forecast: "Energie- en waterprognose verbergen",
+      hide_today: "Looptijd van vandaag verbergen",
     },
     card: {
       washer: "Wasmachine",
@@ -1841,6 +1866,10 @@ const STRINGS = {
     pyrolysis_level: "Niveau de pyrolyse",
     probe: "Sonde",
     probe_target: "Température à cœur",
+    today: "Aujourd'hui",
+    starts_one: "{n} démarrage",
+    starts_few: "{n} démarrages",
+    starts_other: "{n} démarrages",
     preheating: "Préchauffage",
     last_cycle: "Dernier cycle",
     usage: "Consommation",
@@ -2125,6 +2154,7 @@ const STRINGS = {
       show_when_off: "Afficher les commandes même à l'arrêt",
       hide_temperature: "Masquer la température de lavage",
       hide_forecast: "Masquer les prévisions d'énergie et d'eau",
+      hide_today: "Masquer la durée d'aujourd'hui",
     },
     card: {
       washer: "Lave-linge",
@@ -2183,6 +2213,10 @@ const STRINGS = {
     pyrolysis_level: "Stupeň pyrolýzy",
     probe: "Sonda",
     probe_target: "Teplota jádra",
+    today: "Dnes",
+    starts_one: "{n} spuštění",
+    starts_few: "{n} spuštění",
+    starts_other: "{n} spuštění",
     preheating: "Předehřívání",
     last_cycle: "Poslední cyklus",
     usage: "Spotřeba",
@@ -2467,6 +2501,7 @@ const STRINGS = {
       show_when_off: "Zobrazit ovládání i ve vypnutém stavu",
       hide_temperature: "Skrýt teplotu praní",
       hide_forecast: "Skrýt prognózu energie a vody",
+      hide_today: "Skrýt dnešní dobu chodu",
     },
     card: {
       washer: "Pračka",
@@ -2525,6 +2560,10 @@ const STRINGS = {
     pyrolysis_level: "Степен пиролизе",
     probe: "Сонда",
     probe_target: "Температура језгра",
+    today: "Данас",
+    starts_one: "{n} покретање",
+    starts_few: "{n} покретања",
+    starts_other: "{n} покретања",
     preheating: "Претходно загревање",
     last_cycle: "Последњи циклус",
     usage: "Потрошња",
@@ -2831,6 +2870,7 @@ const STRINGS = {
       show_when_off: "Прикажи команде када је апарат искључен",
       hide_temperature: "Сакриј температуру прања",
       hide_forecast: "Сакриј прогнозу енергије и воде",
+      hide_today: "Сакриј данашње време рада",
     },
     card: {
       washer: "Машина за прање веша",
@@ -2889,6 +2929,10 @@ const STRINGS = {
     pyrolysis_level: "Stepen pirolize",
     probe: "Sonda",
     probe_target: "Temperatura jezgra",
+    today: "Danas",
+    starts_one: "{n} pokretanje",
+    starts_few: "{n} pokretanja",
+    starts_other: "{n} pokretanja",
     preheating: "Prethodno zagrevanje",
     last_cycle: "Poslednji ciklus",
     usage: "Potrošnja",
@@ -3195,6 +3239,7 @@ const STRINGS = {
       show_when_off: "Prikaži komande kada je aparat isključen",
       hide_temperature: "Sakrij temperaturu pranja",
       hide_forecast: "Sakrij prognozu energije i vode",
+      hide_today: "Sakrij današnje vreme rada",
     },
     card: {
       washer: "Mašina za pranje veša",
@@ -6116,7 +6161,7 @@ class HomeConnectCard extends HTMLElement {
     this._d = d;
     const parts = [this._header(d), this._allAlerts(d)];
     parts.push(d.collapsed ? this._offBody(d) : this._body(d));
-    const badges = this._badges(d).filter(Boolean);
+    const badges = [...this._badges(d), ...this._extraBadges(d)].filter(Boolean);
     if (badges.length) parts.push(`<div class="badges">${badges.join("")}</div>`);
     return parts.filter(Boolean).join("");
   }
@@ -6237,6 +6282,11 @@ class HomeConnectCard extends HTMLElement {
   }
 
   _badges() {
+    return [];
+  }
+
+  // Badges shared by a group of cards, after their own
+  _extraBadges() {
     return [];
   }
 
@@ -7198,7 +7248,91 @@ class HomeConnectCard extends HTMLElement {
 // Washer, dryer and dishwasher
 // ---------------------------------------------------------------------------
 
+// The operation states that count as running time: a pause doesn't end a run
+const TODAY_ACTIVE = new Set(["run", "pause", "actionrequired", "aborting"]);
+const TODAY_REFRESH = 5 * 60 * 1000;
+
+// How long the appliance ran since a time in milliseconds and how many runs began after it, from
+// states as { s, lu, lc } with times in seconds. A run under way at that time isn't a new start.
+function runsSince(rows, from, now) {
+  let ms = 0;
+  let starts = 0;
+  let begin = null;
+  for (const row of rows) {
+    const state = String(row.s).toLowerCase();
+    // A lost connection doesn't end a run
+    if (UNAVAILABLE.has(state)) continue;
+    const time = Math.max(from, 1000 * (row.lc ?? row.lu));
+    if (TODAY_ACTIVE.has(state)) {
+      if (begin === null) {
+        begin = time;
+        if (time > from + 1000) starts += 1;
+      }
+    } else if (begin !== null) {
+      ms += time - begin;
+      begin = null;
+    }
+  }
+  if (begin !== null) ms += Math.max(0, now - begin);
+  return { ms, starts };
+}
+
 class CycleCard extends HomeConnectCard {
+  // Today's states from the recorder, read again after a change and every five minutes
+  _loadToday(stateObj, from) {
+    const id = stateObj.entity_id;
+    const key = `${id}|${from}|${stateObj.last_changed}`;
+    const now = Date.now();
+    if (this._todayAsked?.key === key && now - this._todayAsked.at < TODAY_REFRESH) return;
+    this._todayAsked = { key, at: now };
+    this._hass
+      .callWS({
+        type: "history/history_during_period",
+        start_time: new Date(from).toISOString(),
+        end_time: new Date(now).toISOString(),
+        entity_ids: [id],
+        include_start_time_state: true,
+        significant_changes_only: false,
+        minimal_response: true,
+        no_attributes: true,
+      })
+      .then((result) => {
+        this._today = { id, from, rows: result?.[id] ?? [] };
+        this._render();
+      })
+      // Without the recorder there's no badge
+      .catch(() => {});
+  }
+
+  // Running time and starts since midnight
+  _todayBadge() {
+    const stateObj = this.st("sensor_operation_state");
+    if (this._config.hide_today || !stateObj || !this._hass.callWS) return "";
+    const midnight = new Date();
+    midnight.setHours(0, 0, 0, 0);
+    const from = midnight.getTime();
+    this._loadToday(stateObj, from);
+    const today = this._today;
+    if (!today || today.id !== stateObj.entity_id || today.from !== from) return "";
+    // The recorder writes late: add the current state when the history doesn't have it yet
+    const rows = [...today.rows];
+    const last = rows.length ? (rows[rows.length - 1].lc ?? rows[rows.length - 1].lu) : 0;
+    const changed = Date.parse(stateObj.last_changed) / 1000;
+    if (changed > last) rows.push({ s: stateObj.state, lc: changed });
+    const { ms, starts } = runsSince(rows, from, Date.now());
+    if (!starts && ms < 60000) return "";
+    const form = new Intl.PluralRules(this._lang).select(starts);
+    const count = this._t(`starts_${form === "one" || form === "few" ? form : "other"}`, { n: starts });
+    return this._badge("mdi:chart-timeline-variant", `${durationText(ms / 1000)} · ${count}`, {
+      key: "sensor_operation_state",
+      label: this._t("today"),
+    });
+  }
+
+  _extraBadges() {
+    return [this._todayBadge()];
+  }
+
   _times() {
     const remaining = toSeconds(this.st("sensor_remaining_program_time"));
     const estimate = toSeconds(this.st("sensor_estimated_remaining_program_time"));
@@ -8920,6 +9054,7 @@ class HomeConnectCardEditor extends HTMLElement {
       { name: "hide_settings", selector: { boolean: {} } },
       ...(kind === "washer" ? [{ name: "hide_temperature", selector: { boolean: {} } }] : []),
       ...(["washer", "dishwasher"].includes(kind) ? [{ name: "hide_forecast", selector: { boolean: {} } }] : []),
+      ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "hide_today", selector: { boolean: {} } }] : []),
       // The hood keeps its controls anyway
       ...(kind === "hood" ? [] : [{ name: "show_when_off", selector: { boolean: {} } }]),
     ];

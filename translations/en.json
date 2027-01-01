@@ -44,6 +44,10 @@
     "pyrolysis_level": "Pyrolysis level",
     "probe": "Probe",
     "probe_target": "Core temperature",
+    "today": "Today",
+    "starts_one": "{n} start",
+    "starts_few": "{n} starts",
+    "starts_other": "{n} starts",
     "preheating": "Preheating",
     "last_cycle": "Last cycle",
     "usage": "Consumption",
@@ -349,7 +353,8 @@
       "hide_settings": "Hide the device settings",
       "show_when_off": "Show the controls when off",
       "hide_temperature": "Hide the wash temperature",
-      "hide_forecast": "Hide the energy and water forecast"
+      "hide_forecast": "Hide the energy and water forecast",
+      "hide_today": "Hide today's running time"
     },
     "card": {
       "washer": "Washer",
