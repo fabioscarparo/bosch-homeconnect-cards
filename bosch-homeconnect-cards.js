@@ -7969,6 +7969,7 @@ class DryerCard extends CycleCard {
         );
       }
     }
+    if (d.op === "Ready" || d.running) badges.push(...this._forecastBadges(d));
     if (!d.running) badges.push(...this._lastCycleBadges());
     return badges;
   }
@@ -8027,13 +8028,13 @@ class DishwasherCard extends CycleCard {
 
   _badges(d) {
     const badges = [
+      this._doorBadge(),
       this._supplyBadge("sensor_salt", "mdi:shaker-outline", this._t("salt")),
       this._supplyBadge("sensor_rinse_aid", "mdi:water-outline", this._t("rinse_aid")),
-      this._doorBadge(),
     ];
-    if (d.op === "Ready") badges.push(...this._forecastBadges(d));
     // The other options turned on stay in sight while the program runs
     if (d.running) badges.push(...this._optionBadges());
+    if (d.op === "Ready" || d.running) badges.push(...this._forecastBadges(d));
     if (!d.running) badges.push(...this._lastCycleBadges());
     return badges;
   }
@@ -9212,7 +9213,7 @@ class HomeConnectCardEditor extends HTMLElement {
       },
       { name: "hide_settings", selector: { boolean: {} } },
       ...(kind === "washer" ? [{ name: "show_temperature", selector: { boolean: {} } }] : []),
-      ...(["washer", "dishwasher"].includes(kind) ? [{ name: "show_forecast", selector: { boolean: {} } }] : []),
+      ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "show_forecast", selector: { boolean: {} } }] : []),
       ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "show_today", selector: { boolean: {} } }] : []),
       ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "show_done_alert", selector: { boolean: {} } }] : []),
       ...(["hob", "hood", "fridge"].includes(kind) ? [] : [{ name: "confirm_stop", selector: { boolean: {} } }]),

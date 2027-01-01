@@ -122,7 +122,7 @@ hide_hero: false           # optional: compact view, without the dial
 hide_settings: false       # optional: hide the device settings button
 show_when_off: false       # optional: keep the controls in sight when the appliance is off
 show_temperature: false    # optional, washer: the temperature in the header while a program runs
-show_forecast: false       # optional, washer and dishwasher: the energy and water forecast
+show_forecast: false       # optional, washer, dryer and dishwasher: the energy and water forecast
 show_today: false          # optional, washer, dryer and dishwasher: today's running time
 show_done_alert: false     # optional, washer, dryer and dishwasher: a reminder after the end
 confirm_stop: false        # optional: ask before stopping a program
