@@ -174,7 +174,7 @@ the program. Before starting you set up the program like in the Home
 Connect app: temperature, spin speed, options such as **SpeedPerfect**,
 **Silent** or **Mini**, extra rinses, pre-treatment and soak, stain
 treatment and duration, each one only when the program allows it. The card
-also shows the recommended load. While the program runs you can pause it,
+also shows the recommended load, and warns when i-DOS runs low. While the program runs you can pause it,
 resume it or stop it, and change what the washer still allows, such as the
 spin speed, **i-DOS 2** or **Rinse hold**. The other options turned on stay
 in sight, and the card tells you when laundry can still be added.
@@ -221,7 +221,9 @@ with its estimated time, but can't start it.
 
 Same dial as the washer, plus **delayed start**: set the delay, and the
 start button turns into **Start in 2:30 h**. Salt and rinse aid are always
-in sight, with an alert when they run out.
+in sight, with an alert when they run out. The card also warns about
+AquaStop, draining, water pressure and spray arm problems, and reminds you
+of the machine care and the filters.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/dishwasher-dark.svg">
@@ -352,6 +354,10 @@ device pages tidy and the database small.
 | Average per cycle | Completed count | Yes |
 | Oven hints such as "time to turn the food" | The oven event sensors | No |
 | Foam alert on the washer | Foam detection | Yes, on new installs of the vemboy200 fork from 2.0.0b1 |
+| i-DOS running low | i-DOS fill level | No |
+| i-DOS defect and open tray | The i-DOS problem sensors | Yes |
+| Dishwasher reminders for machine care and filters | The dishwasher reminder sensors | No |
+| Dishwasher alerts for AquaStop, draining, water pressure, voltage and spray arms | The dishwasher problem sensors | Yes |
 | Drying finished, cool-down and more dryer cleaning reminders | The dryer events proposed to the vemboy200 fork in [#229](https://github.com/vemboy200/homeconnect_local_hass/pull/229) | No |
 | Hint when remote control is off | Remote control active, on the vemboy200 fork | Yes |
 | Hint when the appliance is in use from its own controls | Local control active, on the vemboy200 fork | Yes |
