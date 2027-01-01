@@ -347,7 +347,9 @@
       "color": "Farba",
       "hide_hero": "Kompaktné zobrazenie",
       "hide_settings": "Skryť nastavenia spotrebiča",
-      "show_when_off": "Zobraziť ovládanie aj vo vypnutom stave"
+      "show_when_off": "Zobraziť ovládanie aj vo vypnutom stave",
+      "hide_temperature": "Skryť teplotu prania",
+      "hide_forecast": "Skryť prognózu energie a vody"
     },
     "card": {
       "washer": "Práčka",

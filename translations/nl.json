@@ -347,7 +347,9 @@
       "color": "Kleur",
       "hide_hero": "Compacte weergave",
       "hide_settings": "Apparaatinstellingen verbergen",
-      "show_when_off": "Bediening ook tonen als het apparaat uit is"
+      "show_when_off": "Bediening ook tonen als het apparaat uit is",
+      "hide_temperature": "Wastemperatuur verbergen",
+      "hide_forecast": "Energie- en waterprognose verbergen"
     },
     "card": {
       "washer": "Wasmachine",

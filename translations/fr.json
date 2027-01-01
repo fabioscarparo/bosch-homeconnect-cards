@@ -347,7 +347,9 @@
       "color": "Couleur",
       "hide_hero": "Vue compacte",
       "hide_settings": "Masquer les paramètres de l'appareil",
-      "show_when_off": "Afficher les commandes même à l'arrêt"
+      "show_when_off": "Afficher les commandes même à l'arrêt",
+      "hide_temperature": "Masquer la température de lavage",
+      "hide_forecast": "Masquer les prévisions d'énergie et d'eau"
     },
     "card": {
       "washer": "Lave-linge",

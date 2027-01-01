@@ -347,7 +347,9 @@
       "color": "Farbe",
       "hide_hero": "Kompakte Ansicht",
       "hide_settings": "Geräteeinstellungen ausblenden",
-      "show_when_off": "Bedienelemente auch im ausgeschalteten Zustand anzeigen"
+      "show_when_off": "Bedienelemente auch im ausgeschalteten Zustand anzeigen",
+      "hide_temperature": "Waschtemperatur ausblenden",
+      "hide_forecast": "Energie- und Wasserprognose ausblenden"
     },
     "card": {
       "washer": "Waschmaschine",

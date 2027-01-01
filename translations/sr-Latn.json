@@ -347,7 +347,9 @@
       "color": "Boja",
       "hide_hero": "Kompaktni prikaz",
       "hide_settings": "Sakrij podešavanja aparata",
-      "show_when_off": "Prikaži komande kada je aparat isključen"
+      "show_when_off": "Prikaži komande kada je aparat isključen",
+      "hide_temperature": "Sakrij temperaturu pranja",
+      "hide_forecast": "Sakrij prognozu energije i vode"
     },
     "card": {
       "washer": "Mašina za pranje veša",

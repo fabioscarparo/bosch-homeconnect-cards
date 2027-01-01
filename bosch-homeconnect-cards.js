@@ -413,6 +413,8 @@ const STRINGS = {
       hide_hero: "Vista compatta",
       hide_settings: "Nascondi le impostazioni del dispositivo",
       show_when_off: "Mostra i controlli anche da spento",
+      hide_temperature: "Nascondi la temperatura di lavaggio",
+      hide_forecast: "Nascondi le previsioni di energia e acqua",
     },
     card: {
       washer: "Lavatrice",
@@ -753,6 +755,8 @@ const STRINGS = {
       hide_hero: "Compact view",
       hide_settings: "Hide the device settings",
       show_when_off: "Show the controls when off",
+      hide_temperature: "Hide the wash temperature",
+      hide_forecast: "Hide the energy and water forecast",
     },
     card: {
       washer: "Washer",
@@ -1093,6 +1097,8 @@ const STRINGS = {
       hide_hero: "Kompakte Ansicht",
       hide_settings: "Geräteeinstellungen ausblenden",
       show_when_off: "Bedienelemente auch im ausgeschalteten Zustand anzeigen",
+      hide_temperature: "Waschtemperatur ausblenden",
+      hide_forecast: "Energie- und Wasserprognose ausblenden",
     },
     card: {
       washer: "Waschmaschine",
@@ -1433,6 +1439,8 @@ const STRINGS = {
       hide_hero: "Kompaktné zobrazenie",
       hide_settings: "Skryť nastavenia spotrebiča",
       show_when_off: "Zobraziť ovládanie aj vo vypnutom stave",
+      hide_temperature: "Skryť teplotu prania",
+      hide_forecast: "Skryť prognózu energie a vody",
     },
     card: {
       washer: "Práčka",
@@ -1773,6 +1781,8 @@ const STRINGS = {
       hide_hero: "Compacte weergave",
       hide_settings: "Apparaatinstellingen verbergen",
       show_when_off: "Bediening ook tonen als het apparaat uit is",
+      hide_temperature: "Wastemperatuur verbergen",
+      hide_forecast: "Energie- en waterprognose verbergen",
     },
     card: {
       washer: "Wasmachine",
@@ -2113,6 +2123,8 @@ const STRINGS = {
       hide_hero: "Vue compacte",
       hide_settings: "Masquer les paramètres de l'appareil",
       show_when_off: "Afficher les commandes même à l'arrêt",
+      hide_temperature: "Masquer la température de lavage",
+      hide_forecast: "Masquer les prévisions d'énergie et d'eau",
     },
     card: {
       washer: "Lave-linge",
@@ -2453,6 +2465,8 @@ const STRINGS = {
       hide_hero: "Kompaktní zobrazení",
       hide_settings: "Skrýt nastavení spotřebiče",
       show_when_off: "Zobrazit ovládání i ve vypnutém stavu",
+      hide_temperature: "Skrýt teplotu praní",
+      hide_forecast: "Skrýt prognózu energie a vody",
     },
     card: {
       washer: "Pračka",
@@ -2815,6 +2829,8 @@ const STRINGS = {
       hide_hero: "Компактни приказ",
       hide_settings: "Сакриј подешавања апарата",
       show_when_off: "Прикажи команде када је апарат искључен",
+      hide_temperature: "Сакриј температуру прања",
+      hide_forecast: "Сакриј прогнозу енергије и воде",
     },
     card: {
       washer: "Машина за прање веша",
@@ -3177,6 +3193,8 @@ const STRINGS = {
       hide_hero: "Kompaktni prikaz",
       hide_settings: "Sakrij podešavanja aparata",
       show_when_off: "Prikaži komande kada je aparat isključen",
+      hide_temperature: "Sakrij temperaturu pranja",
+      hide_forecast: "Sakrij prognozu energije i vode",
     },
     card: {
       washer: "Mašina za pranje veša",
@@ -7224,6 +7242,17 @@ class CycleCard extends HomeConnectCard {
       });
   }
 
+  // The energy and water the program is expected to use, relative to the most a program uses
+  _forecastBadges(d) {
+    if (d.collapsed || this._config.hide_forecast) return [];
+    return [
+      ["sensor_energy_forecast", "mdi:lightning-bolt", "forecast_energy", "var(--amber-color, #ffc107)"],
+      ["sensor_water_forecast", "mdi:water", "forecast_water", "var(--blue-color, #2196f3)"],
+    ]
+      .filter(([key]) => this.ok(key))
+      .map(([key, icon, label, color]) => this._badge(icon, this._fmtState(this.st(key)), { key, label: this._t(label), color }));
+  }
+
   // Before the start, for the selected program
   _loadRecommendationBadge(d) {
     if (d.collapsed || d.running || !(this.numVal("sensor_laundry_load_recommendation") > 0)) return "";
@@ -7458,6 +7487,11 @@ class WasherCard extends CycleCard {
         }),
       );
     }
+    // While the program runs the temperature stepper is hidden
+    const temperature = "select_laundry_option_temperature";
+    if (d.running && !this._config.hide_temperature && this.ok(temperature)) {
+      badges.push(this._badge("mdi:thermometer", this._temperatureText(this.val(temperature)), { key: temperature, label: this._t("temperature") }));
+    }
     // With a spin speed select the stepper shows it already
     if (!d.collapsed && this.ok("sensor_laundry_spin_speed") && !this._changeable("select_laundry_spin_speed")) {
       badges.push(
@@ -7467,6 +7501,7 @@ class WasherCard extends CycleCard {
         }),
       );
     }
+    if (d.op === "Ready" || d.running) badges.push(...this._forecastBadges(d));
     badges.push(...(d.running ? this._optionBadges() : this._lastCycleBadges()));
     return badges;
   }
@@ -7703,26 +7738,7 @@ class DishwasherCard extends CycleCard {
       this._supplyBadge("sensor_rinse_aid", "mdi:water-outline", this._t("rinse_aid")),
       this._doorBadge(),
     ];
-    if (!d.collapsed && d.op === "Ready") {
-      if (this.ok("sensor_energy_forecast")) {
-        badges.push(
-          this._badge("mdi:lightning-bolt", this._fmtState(this.st("sensor_energy_forecast")), {
-            key: "sensor_energy_forecast",
-            label: this._t("forecast_energy"),
-            color: "var(--amber-color, #ffc107)",
-          }),
-        );
-      }
-      if (this.ok("sensor_water_forecast")) {
-        badges.push(
-          this._badge("mdi:water", this._fmtState(this.st("sensor_water_forecast")), {
-            key: "sensor_water_forecast",
-            label: this._t("forecast_water"),
-            color: "var(--blue-color, #2196f3)",
-          }),
-        );
-      }
-    }
+    if (d.op === "Ready") badges.push(...this._forecastBadges(d));
     // The other options turned on stay in sight while the program runs
     if (d.running) badges.push(...this._optionBadges());
     if (!d.running) badges.push(...this._lastCycleBadges());
@@ -8902,6 +8918,8 @@ class HomeConnectCardEditor extends HTMLElement {
         ],
       },
       { name: "hide_settings", selector: { boolean: {} } },
+      ...(kind === "washer" ? [{ name: "hide_temperature", selector: { boolean: {} } }] : []),
+      ...(["washer", "dishwasher"].includes(kind) ? [{ name: "hide_forecast", selector: { boolean: {} } }] : []),
       // The hood keeps its controls anyway
       ...(kind === "hood" ? [] : [{ name: "show_when_off", selector: { boolean: {} } }]),
     ];

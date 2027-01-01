@@ -347,7 +347,9 @@
       "color": "Color",
       "hide_hero": "Compact view",
       "hide_settings": "Hide the device settings",
-      "show_when_off": "Show the controls when off"
+      "show_when_off": "Show the controls when off",
+      "hide_temperature": "Hide the wash temperature",
+      "hide_forecast": "Hide the energy and water forecast"
     },
     "card": {
       "washer": "Washer",

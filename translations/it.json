@@ -347,7 +347,9 @@
       "color": "Colore",
       "hide_hero": "Vista compatta",
       "hide_settings": "Nascondi le impostazioni del dispositivo",
-      "show_when_off": "Mostra i controlli anche da spento"
+      "show_when_off": "Mostra i controlli anche da spento",
+      "hide_temperature": "Nascondi la temperatura di lavaggio",
+      "hide_forecast": "Nascondi le previsioni di energia e acqua"
     },
     "card": {
       "washer": "Lavatrice",
