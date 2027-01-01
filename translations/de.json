@@ -231,6 +231,26 @@
       "CleaningHeatExchanger": "Wärmetauscher reinigen",
       "LaundryRefreshing": "Auffrischen"
     },
+    "fridge": {
+      "fridge": "Kühlteil",
+      "freezer": "Gefrierteil",
+      "chiller": "Frischezone",
+      "chiller_left": "Frischezone links",
+      "chiller_right": "Frischezone rechts",
+      "mode": "Modus",
+      "humidity": "Feuchtigkeit",
+      "dispenser": "Spender",
+      "door_alarm": "{zone}: Tür zu lange offen",
+      "temp_alarm": "{zone}: Temperatur zu hoch",
+      "filter_full": "Wasserfilter wechseln",
+      "filter_soon": "Wasserfilter bald wechseln",
+      "water_expired": "Wasser im Spender ist alt: etwas ablaufen lassen",
+      "ice_expired": "Eis ist alt: Behälter leeren",
+      "ice_empty": "Eisbehälter ist leer",
+      "water_filter": "Wasserfilter",
+      "defrost": "Abtauen",
+      "sabbath": "Sabbatmodus"
+    },
     "hood": {
       "speed": "Stufe {n}",
       "speeds": "Lüfterstufe",
@@ -336,6 +356,7 @@
       "hob": "Induktionskochfeld",
       "hood": "Dunstabzugshaube",
       "coffee": "Kaffeevollautomat",
+      "fridge": "Kühlschrank",
       "description": "Status und Bedienung eines Bosch Home Connect Geräts"
     }
   },
@@ -530,6 +551,14 @@
     "light_cooking_ambient_lighting": "Umgebungslicht",
     "switch_hood_silence_mode": "Leisemodus",
     "switch_hood_boost": "Boost",
-    "switch_multiple_beverages": "Doppelte Tasse"
+    "switch_multiple_beverages": "Doppelte Tasse",
+    "switch_super_refrigerator": "Superkühlen",
+    "switch_super_freezer": "Supergefrieren",
+    "switch_refrigerator_eco": "Eco",
+    "switch_refrigerator_vacation": "Urlaub",
+    "switch_refrigerator_fresh_mode": "Frische",
+    "switch_refrigerator_dispenser_enabled": "Spender",
+    "switch_refrigerator_dispenser_party_mode": "Partymodus",
+    "light_internal": "Innenbeleuchtung"
   }
 }

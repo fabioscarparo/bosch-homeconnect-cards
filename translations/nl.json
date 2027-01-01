@@ -231,6 +231,26 @@
       "CleaningHeatExchanger": "Warmtewisselaar reinigen",
       "LaundryRefreshing": "Opfrissen"
     },
+    "fridge": {
+      "fridge": "Koelgedeelte",
+      "freezer": "Vriesgedeelte",
+      "chiller": "Versvak",
+      "chiller_left": "Versvak links",
+      "chiller_right": "Versvak rechts",
+      "mode": "Modus",
+      "humidity": "Vochtigheid",
+      "dispenser": "Dispenser",
+      "door_alarm": "{zone}: de deur staat te lang open",
+      "temp_alarm": "{zone}: de temperatuur is te hoog",
+      "filter_full": "Vervang het waterfilter",
+      "filter_soon": "Het waterfilter is bijna vol",
+      "water_expired": "Het water in de dispenser is oud: tap wat af",
+      "ice_expired": "Het ijs is oud: leeg het bakje",
+      "ice_empty": "Het ijsbakje is leeg",
+      "water_filter": "Waterfilter",
+      "defrost": "Ontdooien",
+      "sabbath": "Sabbatmodus"
+    },
     "hood": {
       "speed": "Stand {n}",
       "speeds": "Ventilatorstand",
@@ -336,6 +356,7 @@
       "hob": "Inductiekookplaat",
       "hood": "Afzuigkap",
       "coffee": "Koffiemachine",
+      "fridge": "Koelkast",
       "description": "Status en bediening van een Bosch Home Connect apparaat"
     }
   },
@@ -530,6 +551,14 @@
     "light_cooking_ambient_lighting": "Sfeerverlichting",
     "switch_hood_silence_mode": "Stille modus",
     "switch_hood_boost": "Boost",
-    "switch_multiple_beverages": "Dubbele kop"
+    "switch_multiple_beverages": "Dubbele kop",
+    "switch_super_refrigerator": "Superkoelen",
+    "switch_super_freezer": "Supervriezen",
+    "switch_refrigerator_eco": "Eco",
+    "switch_refrigerator_vacation": "Vakantie",
+    "switch_refrigerator_fresh_mode": "Vers",
+    "switch_refrigerator_dispenser_enabled": "Dispenser",
+    "switch_refrigerator_dispenser_party_mode": "Feestmodus",
+    "light_internal": "Binnenverlichting"
   }
 }

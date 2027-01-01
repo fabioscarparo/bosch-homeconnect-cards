@@ -64,6 +64,13 @@ const KINDS = {
     programIcon: "mdi:coffee",
     color: "brown",
   },
+  fridge: {
+    tag: "homeconnect-fridge-card",
+    models: ["FridgeFreezer", "Refrigerator", "Freezer", "Fridge", "WineCooler"],
+    icon: "mdi:fridge-outline",
+    programIcon: "mdi:fridge-outline",
+    color: "light-blue",
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -289,6 +296,26 @@ const STRINGS = {
       CleaningHeatExchanger: "Pulizia dello scambiatore di calore",
       LaundryRefreshing: "Rinfrescamento",
     },
+    fridge: {
+      fridge: "Frigo",
+      freezer: "Congelatore",
+      chiller: "Zona fresca",
+      chiller_left: "Zona fresca sinistra",
+      chiller_right: "Zona fresca destra",
+      mode: "Modalità",
+      humidity: "Umidità",
+      dispenser: "Erogatore",
+      door_alarm: "{zone}: porta aperta da troppo tempo",
+      temp_alarm: "{zone}: temperatura troppo alta",
+      filter_full: "Sostituisci il filtro dell'acqua",
+      filter_soon: "Il filtro dell'acqua è quasi esaurito",
+      water_expired: "L'acqua nell'erogatore è vecchia: erogane un po'",
+      ice_expired: "Il ghiaccio è vecchio: svuota il contenitore",
+      ice_empty: "Il contenitore del ghiaccio è vuoto",
+      water_filter: "Filtro acqua",
+      defrost: "Sbrinamento",
+      sabbath: "Modalità Sabbath",
+    },
     hood: {
       speed: "Velocità {n}",
       speeds: "Velocità",
@@ -394,6 +421,7 @@ const STRINGS = {
       hob: "Piano a induzione",
       hood: "Cappa",
       coffee: "Macchina del caffè",
+      fridge: "Frigorifero",
       description: "Stato e comandi di un elettrodomestico Bosch Home Connect",
     },
   },
@@ -607,6 +635,26 @@ const STRINGS = {
       CleaningHeatExchanger: "Cleaning the heat exchanger",
       LaundryRefreshing: "Refreshing",
     },
+    fridge: {
+      fridge: "Fridge",
+      freezer: "Freezer",
+      chiller: "Chiller",
+      chiller_left: "Left chiller",
+      chiller_right: "Right chiller",
+      mode: "Mode",
+      humidity: "Humidity",
+      dispenser: "Dispenser",
+      door_alarm: "{zone}: the door has been open too long",
+      temp_alarm: "{zone}: the temperature is too high",
+      filter_full: "Replace the water filter",
+      filter_soon: "The water filter is almost used up",
+      water_expired: "The water in the dispenser is old: draw some off",
+      ice_expired: "The ice is old: empty the container",
+      ice_empty: "The ice container is empty",
+      water_filter: "Water filter",
+      defrost: "Defrosting",
+      sabbath: "Sabbath mode",
+    },
     hood: {
       speed: "Speed {n}",
       speeds: "Speed",
@@ -712,6 +760,7 @@ const STRINGS = {
       hob: "Induction hob",
       hood: "Hood",
       coffee: "Coffee machine",
+      fridge: "Fridge",
       description: "Status and controls for a Bosch Home Connect appliance",
     },
   },
@@ -925,6 +974,26 @@ const STRINGS = {
       CleaningHeatExchanger: "Wärmetauscher reinigen",
       LaundryRefreshing: "Auffrischen",
     },
+    fridge: {
+      fridge: "Kühlteil",
+      freezer: "Gefrierteil",
+      chiller: "Frischezone",
+      chiller_left: "Frischezone links",
+      chiller_right: "Frischezone rechts",
+      mode: "Modus",
+      humidity: "Feuchtigkeit",
+      dispenser: "Spender",
+      door_alarm: "{zone}: Tür zu lange offen",
+      temp_alarm: "{zone}: Temperatur zu hoch",
+      filter_full: "Wasserfilter wechseln",
+      filter_soon: "Wasserfilter bald wechseln",
+      water_expired: "Wasser im Spender ist alt: etwas ablaufen lassen",
+      ice_expired: "Eis ist alt: Behälter leeren",
+      ice_empty: "Eisbehälter ist leer",
+      water_filter: "Wasserfilter",
+      defrost: "Abtauen",
+      sabbath: "Sabbatmodus",
+    },
     hood: {
       speed: "Stufe {n}",
       speeds: "Lüfterstufe",
@@ -1030,6 +1099,7 @@ const STRINGS = {
       hob: "Induktionskochfeld",
       hood: "Dunstabzugshaube",
       coffee: "Kaffeevollautomat",
+      fridge: "Kühlschrank",
       description: "Status und Bedienung eines Bosch Home Connect Geräts",
     },
   },
@@ -1243,6 +1313,26 @@ const STRINGS = {
       CleaningHeatExchanger: "Čistenie výmenníka tepla",
       LaundryRefreshing: "Osviežovanie bielizne",
     },
+    fridge: {
+      fridge: "Chladnička",
+      freezer: "Mraznička",
+      chiller: "Zóna čerstvosti",
+      chiller_left: "Ľavá zóna čerstvosti",
+      chiller_right: "Pravá zóna čerstvosti",
+      mode: "Režim",
+      humidity: "Vlhkosť",
+      dispenser: "Dávkovač",
+      door_alarm: "{zone}: dvierka sú otvorené príliš dlho",
+      temp_alarm: "{zone}: teplota je príliš vysoká",
+      filter_full: "Vymeňte vodný filter",
+      filter_soon: "Vodný filter je takmer vyčerpaný",
+      water_expired: "Voda v dávkovači je stará: časť odpustite",
+      ice_expired: "Ľad je starý: vyprázdnite nádobu",
+      ice_empty: "Nádoba na ľad je prázdna",
+      water_filter: "Vodný filter",
+      defrost: "Odmrazovanie",
+      sabbath: "Sabatný režim",
+    },
     hood: {
       speed: "Rýchlosť {n}",
       speeds: "Rýchlosť",
@@ -1348,6 +1438,7 @@ const STRINGS = {
       hob: "Indukčná varná doska",
       hood: "Digestor",
       coffee: "Kávovar",
+      fridge: "Chladnička",
       description: "Stav a ovládanie spotrebiča Bosch Home Connect",
     },
   },
@@ -1561,6 +1652,26 @@ const STRINGS = {
       CleaningHeatExchanger: "Warmtewisselaar reinigen",
       LaundryRefreshing: "Opfrissen",
     },
+    fridge: {
+      fridge: "Koelgedeelte",
+      freezer: "Vriesgedeelte",
+      chiller: "Versvak",
+      chiller_left: "Versvak links",
+      chiller_right: "Versvak rechts",
+      mode: "Modus",
+      humidity: "Vochtigheid",
+      dispenser: "Dispenser",
+      door_alarm: "{zone}: de deur staat te lang open",
+      temp_alarm: "{zone}: de temperatuur is te hoog",
+      filter_full: "Vervang het waterfilter",
+      filter_soon: "Het waterfilter is bijna vol",
+      water_expired: "Het water in de dispenser is oud: tap wat af",
+      ice_expired: "Het ijs is oud: leeg het bakje",
+      ice_empty: "Het ijsbakje is leeg",
+      water_filter: "Waterfilter",
+      defrost: "Ontdooien",
+      sabbath: "Sabbatmodus",
+    },
     hood: {
       speed: "Stand {n}",
       speeds: "Ventilatorstand",
@@ -1666,6 +1777,7 @@ const STRINGS = {
       hob: "Inductiekookplaat",
       hood: "Afzuigkap",
       coffee: "Koffiemachine",
+      fridge: "Koelkast",
       description: "Status en bediening van een Bosch Home Connect apparaat",
     },
   },
@@ -1879,6 +1991,26 @@ const STRINGS = {
       CleaningHeatExchanger: "Nettoyage de l'échangeur thermique",
       LaundryRefreshing: "Rafraîchissement",
     },
+    fridge: {
+      fridge: "Réfrigérateur",
+      freezer: "Congélateur",
+      chiller: "Compartiment fraîcheur",
+      chiller_left: "Compartiment fraîcheur gauche",
+      chiller_right: "Compartiment fraîcheur droit",
+      mode: "Mode",
+      humidity: "Humidité",
+      dispenser: "Distributeur",
+      door_alarm: "{zone} : la porte est ouverte depuis trop longtemps",
+      temp_alarm: "{zone} : la température est trop élevée",
+      filter_full: "Remplacez le filtre à eau",
+      filter_soon: "Le filtre à eau est bientôt à remplacer",
+      water_expired: "L'eau du distributeur est ancienne : faites-en couler",
+      ice_expired: "La glace est ancienne : videz le bac",
+      ice_empty: "Le bac à glaçons est vide",
+      water_filter: "Filtre à eau",
+      defrost: "Dégivrage",
+      sabbath: "Mode sabbat",
+    },
     hood: {
       speed: "Vitesse {n}",
       speeds: "Vitesse",
@@ -1984,6 +2116,7 @@ const STRINGS = {
       hob: "Table à induction",
       hood: "Hotte",
       coffee: "Machine à café",
+      fridge: "Réfrigérateur",
       description: "État et commandes pour un appareil Bosch Home Connect",
     },
   },
@@ -2197,6 +2330,26 @@ const STRINGS = {
       CleaningHeatExchanger: "Čištění výměníku tepla",
       LaundryRefreshing: "Osvěžování prádla",
     },
+    fridge: {
+      fridge: "Chladnička",
+      freezer: "Mraznička",
+      chiller: "Zóna čerstvosti",
+      chiller_left: "Levá zóna čerstvosti",
+      chiller_right: "Pravá zóna čerstvosti",
+      mode: "Režim",
+      humidity: "Vlhkost",
+      dispenser: "Dávkovač",
+      door_alarm: "{zone}: dvířka jsou otevřená příliš dlouho",
+      temp_alarm: "{zone}: teplota je příliš vysoká",
+      filter_full: "Vyměňte vodní filtr",
+      filter_soon: "Vodní filtr je téměř vyčerpaný",
+      water_expired: "Voda v dávkovači je stará: část odpusťte",
+      ice_expired: "Led je starý: vyprázdněte nádobu",
+      ice_empty: "Nádoba na led je prázdná",
+      water_filter: "Vodní filtr",
+      defrost: "Odmrazování",
+      sabbath: "Sabatový režim",
+    },
     hood: {
       speed: "Rychlost {n}",
       speeds: "Rychlost",
@@ -2302,6 +2455,7 @@ const STRINGS = {
       hob: "Indukční varná deska",
       hood: "Digestoř",
       coffee: "Kávovar",
+      fridge: "Chladnička",
       description: "Stav a ovládání spotřebiče Bosch Home Connect",
     },
   },
@@ -2537,6 +2691,26 @@ const STRINGS = {
       CleaningHeatExchanger: "Чишћење измењивача топлоте",
       LaundryRefreshing: "Освежавање веша",
     },
+    fridge: {
+      fridge: "Фрижидер",
+      freezer: "Замрзивач",
+      chiller: "Зона свежине",
+      chiller_left: "Лева зона свежине",
+      chiller_right: "Десна зона свежине",
+      mode: "Режим",
+      humidity: "Влажност",
+      dispenser: "Диспензер",
+      door_alarm: "{zone}: врата су предуго отворена",
+      temp_alarm: "{zone}: температура је превисока",
+      filter_full: "Замените филтер за воду",
+      filter_soon: "Филтер за воду је скоро истрошен",
+      water_expired: "Вода у диспензеру је стара: источите малo",
+      ice_expired: "Лед је стар: испразните посуду",
+      ice_empty: "Посуда за лед је празна",
+      water_filter: "Филтер за воду",
+      defrost: "Одмрзавање",
+      sabbath: "Сабат режим",
+    },
     hood: {
       speed: "Брзина {n}",
       speeds: "Брзина",
@@ -2642,6 +2816,7 @@ const STRINGS = {
       hob: "Индукциона плоча за кување",
       hood: "Аспиратор",
       coffee: "Апарат за кафу",
+      fridge: "Фрижидер",
       description: "Приказ стања и управљање Bosch Home Connect апаратом",
     },
   },
@@ -2877,6 +3052,26 @@ const STRINGS = {
       CleaningHeatExchanger: "Čišćenje izmenjivača toplote",
       LaundryRefreshing: "Osvežavanje veša",
     },
+    fridge: {
+      fridge: "Frižider",
+      freezer: "Zamrzivač",
+      chiller: "Zona svežine",
+      chiller_left: "Leva zona svežine",
+      chiller_right: "Desna zona svežine",
+      mode: "Režim",
+      humidity: "Vlažnost",
+      dispenser: "Dispenzer",
+      door_alarm: "{zone}: vrata su predugo otvorena",
+      temp_alarm: "{zone}: temperatura je previsoka",
+      filter_full: "Zamenite filter za vodu",
+      filter_soon: "Filter za vodu je skoro istrošen",
+      water_expired: "Voda u dispenzeru je stara: istočite malo",
+      ice_expired: "Led je star: ispraznite posudu",
+      ice_empty: "Posuda za led je prazna",
+      water_filter: "Filter za vodu",
+      defrost: "Odmrzavanje",
+      sabbath: "Sabat režim",
+    },
     hood: {
       speed: "Brzina {n}",
       speeds: "Brzina",
@@ -2982,6 +3177,7 @@ const STRINGS = {
       hob: "Indukciona ploča za kuvanje",
       hood: "Aspirator",
       coffee: "Aparat za kafu",
+      fridge: "Frižider",
       description: "Prikaz stanja i upravljanje Bosch Home Connect aparatom",
     },
   },
@@ -4727,6 +4923,14 @@ const OPTION_META = {
   switch_hood_silence_mode: { icon: "mdi:volume-low", it: "Silenzioso", en: "Silence mode", de: "Leisemodus", sk: "Tichý režim", nl: "Stille modus", fr: "Mode silencieux", cs: "Tichý režim", sr: "Тихи режим", "sr-Latn": "Tihi režim", live: true },
   switch_hood_boost: { icon: "mdi:fan-plus", it: "Boost", en: "Boost", de: "Boost", sk: "Boost", nl: "Boost", fr: "Intensif", cs: "Boost", sr: "Појачани режим", "sr-Latn": "Pojačani režim", live: true },
   switch_multiple_beverages: { icon: "mdi:coffee-outline", it: "Doppia tazza", en: "Double cup", de: "Doppelte Tasse", sk: "Dvojitá šálka", nl: "Dubbele kop", fr: "Deux tasses", cs: "Dvojitý šálek", sr: "Две шоље", "sr-Latn": "Dve šolje" },
+  switch_super_refrigerator: { icon: "mdi:snowflake", it: "Super raffreddamento", en: "Super cool", de: "Superkühlen", sk: "Super chladenie", nl: "Superkoelen", fr: "Super réfrigération", cs: "Super chlazení", sr: "Супер хлађење", "sr-Latn": "Super hlađenje" },
+  switch_super_freezer: { icon: "mdi:snowflake-variant", it: "Super congelamento", en: "Super freeze", de: "Supergefrieren", sk: "Super mrazenie", nl: "Supervriezen", fr: "Super congélation", cs: "Super mrazení", sr: "Супер замрзавање", "sr-Latn": "Super zamrzavanje" },
+  switch_refrigerator_eco: { icon: "mdi:leaf", it: "Eco", en: "Eco", de: "Eco", sk: "Eco", nl: "Eco", fr: "Eco", cs: "Eco", sr: "Еко", "sr-Latn": "Eko" },
+  switch_refrigerator_vacation: { icon: "mdi:palm-tree", it: "Vacanze", en: "Vacation", de: "Urlaub", sk: "Dovolenka", nl: "Vakantie", fr: "Vacances", cs: "Dovolená", sr: "Одмор", "sr-Latn": "Odmor" },
+  switch_refrigerator_fresh_mode: { icon: "mdi:food-apple-outline", it: "Fresco", en: "Fresh", de: "Frische", sk: "Čerstvosť", nl: "Vers", fr: "Fraîcheur", cs: "Čerstvost", sr: "Свежина", "sr-Latn": "Svežina" },
+  switch_refrigerator_dispenser_enabled: { icon: "mdi:water-pump", it: "Erogatore", en: "Dispenser", de: "Spender", sk: "Dávkovač", nl: "Dispenser", fr: "Distributeur", cs: "Dávkovač", sr: "Диспензер", "sr-Latn": "Dispenzer" },
+  switch_refrigerator_dispenser_party_mode: { icon: "mdi:party-popper", it: "Modalità festa", en: "Party mode", de: "Partymodus", sk: "Párty režim", nl: "Feestmodus", fr: "Mode fête", cs: "Párty režim", sr: "Режим за забаву", "sr-Latn": "Režim za zabavu" },
+  light_internal: { icon: "mdi:lightbulb-outline", it: "Luce interna", en: "Interior light", de: "Innenbeleuchtung", sk: "Vnútorné osvetlenie", nl: "Binnenverlichting", fr: "Éclairage intérieur", cs: "Vnitřní osvětlení", sr: "Унутрашње светло", "sr-Latn": "Unutrašnje svetlo" },
 };
 
 // Switches that are not program options
@@ -6023,6 +6227,73 @@ class HomeConnectCard extends HTMLElement {
   }
 
   // --- Building blocks -------------------------------------------------------
+
+  // One row for each light: the icon turns it on and off, the stepper sets the brightness
+  // from off to 100 % in steps of 10 %
+  _lightRows(keys = ["light_cooking_lighting", "light_cooking_ambient_lighting"]) {
+    return keys
+      .map((key) => {
+        const stateObj = this.st(key);
+        if (!stateObj || UNAVAILABLE.has(stateObj.state)) return "";
+        const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
+        const meta = OPTION_META[key];
+        const label = meta[this._lang] || meta.en;
+        const toggle = `<button class="light-btn ${on ? "on" : ""}" data-action="toggle" data-key="${esc(key)}" aria-pressed="${on}"
+          title="${esc(label)}" aria-label="${esc(label)}"><ha-icon icon="${esc(meta.icon)}"></ha-icon></button>`;
+        let stepper = "";
+        if ((stateObj.attributes.supported_color_modes || []).some((mode) => mode !== "onoff")) {
+          const pending = on ? this._pendingBrightness(stateObj) : undefined;
+          const pct = on ? (pending ?? this._brightness(stateObj, true)) : 0;
+          stepper = `
+            <div class="stepper ${pending !== undefined ? "pending" : ""}">
+              <button data-action="brightness" data-key="${esc(key)}" data-delta="-10" ${pct <= 0 ? "disabled" : ""} aria-label="-">
+                <ha-icon icon="mdi:minus"></ha-icon></button>
+              <span class="num">${esc(pct > 0 ? `${pct} %` : this._t("hood.light_off"))}</span>
+              <button data-action="brightness" data-key="${esc(key)}" data-delta="10" ${pct >= 100 ? "disabled" : ""} aria-label="+">
+                <ha-icon icon="mdi:plus"></ha-icon></button>
+            </div>`;
+        }
+        return `<div class="row"><div class="row-label">${toggle}<span>${esc(label)}</span></div>${stepper}</div>`;
+      })
+      .join("");
+  }
+
+  _brightness(stateObj, on) {
+    return on ? Math.round((Number(stateObj.attributes.brightness) || 255) / 2.55) : 0;
+  }
+
+  // The brightness being set, until the light reports it
+  _pendingBrightness(stateObj) {
+    const key = `${stateObj.entity_id}#brightness`;
+    const pending = this._pendingVal(key);
+    if (pending !== undefined && stateObj.state === "on" && Math.abs(this._brightness(stateObj, true) - pending) <= 1) {
+      delete this._pending[key];
+      return undefined;
+    }
+    return pending;
+  }
+
+  // Steps add up and the value is sent after a short pause, like the other steppers
+  _stepBrightness(key, delta) {
+    const stateObj = this.st(key);
+    if (!stateObj) return;
+    const pendingKey = `${stateObj.entity_id}#brightness`;
+    const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
+    const current = on ? (this._pendingBrightness(stateObj) ?? this._brightness(stateObj, true)) : 0;
+    // From off the first step turns the light on, below 10 % it turns it off
+    const next = clamp(Math.round((current + delta) / 10) * 10, 0, 100);
+    if (next === current) return;
+    this._pending[pendingKey] = { value: next, time: Date.now() };
+    this._pending[stateObj.entity_id] = { value: next > 0 ? "on" : "off", time: Date.now() };
+    this._render();
+    clearTimeout(this._timers[pendingKey]);
+    this._timers[pendingKey] = setTimeout(() => {
+      if (this._pending[pendingKey]?.value !== next) return;
+      this._pending[pendingKey].time = Date.now();
+      if (next === 0) this._call("light", "turn_off", { entity_id: stateObj.entity_id });
+      else this._call("light", "turn_on", { entity_id: stateObj.entity_id, brightness_pct: next });
+    }, 900);
+  }
 
   _alert(type, icon, text) {
     return `<div class="alert ${type}" role="status"><ha-icon icon="${esc(icon)}"></ha-icon><span>${esc(text)}</span></div>`;
@@ -8231,51 +8502,6 @@ class HoodCard extends HomeConnectCard {
     return html ? html.replace(/<\/div>$/, `${boost.join("")}</div>`) : `<div class="options">${boost.join("")}</div>`;
   }
 
-  // One row for each light: the icon turns it on and off, the stepper sets the brightness
-  // from off to 100 % in steps of 10 %
-  _lightRows() {
-    return ["light_cooking_lighting", "light_cooking_ambient_lighting"]
-      .map((key) => {
-        const stateObj = this.st(key);
-        if (!stateObj || UNAVAILABLE.has(stateObj.state)) return "";
-        const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
-        const meta = OPTION_META[key];
-        const label = meta[this._lang] || meta.en;
-        const toggle = `<button class="light-btn ${on ? "on" : ""}" data-action="toggle" data-key="${esc(key)}" aria-pressed="${on}"
-          title="${esc(label)}" aria-label="${esc(label)}"><ha-icon icon="${esc(meta.icon)}"></ha-icon></button>`;
-        let stepper = "";
-        if ((stateObj.attributes.supported_color_modes || []).some((mode) => mode !== "onoff")) {
-          const pending = on ? this._pendingBrightness(stateObj) : undefined;
-          const pct = on ? (pending ?? this._brightness(stateObj, true)) : 0;
-          stepper = `
-            <div class="stepper ${pending !== undefined ? "pending" : ""}">
-              <button data-action="brightness" data-key="${esc(key)}" data-delta="-10" ${pct <= 0 ? "disabled" : ""} aria-label="-">
-                <ha-icon icon="mdi:minus"></ha-icon></button>
-              <span class="num">${esc(pct > 0 ? `${pct} %` : this._t("hood.light_off"))}</span>
-              <button data-action="brightness" data-key="${esc(key)}" data-delta="10" ${pct >= 100 ? "disabled" : ""} aria-label="+">
-                <ha-icon icon="mdi:plus"></ha-icon></button>
-            </div>`;
-        }
-        return `<div class="row"><div class="row-label">${toggle}<span>${esc(label)}</span></div>${stepper}</div>`;
-      })
-      .join("");
-  }
-
-  _brightness(stateObj, on) {
-    return on ? Math.round((Number(stateObj.attributes.brightness) || 255) / 2.55) : 0;
-  }
-
-  // The brightness being set, until the light reports it
-  _pendingBrightness(stateObj) {
-    const key = `${stateObj.entity_id}#brightness`;
-    const pending = this._pendingVal(key);
-    if (pending !== undefined && stateObj.state === "on" && Math.abs(this._brightness(stateObj, true) - pending) <= 1) {
-      delete this._pending[key];
-      return undefined;
-    }
-    return pending;
-  }
-
   _alerts() {
     const alerts = [];
     if (this.numVal("sensor_grease_filter_saturation") >= 100) {
@@ -8328,27 +8554,6 @@ class HoodCard extends HomeConnectCard {
     }
   }
 
-  // Steps add up and the value is sent after a short pause, like the other steppers
-  _stepBrightness(key, delta) {
-    const stateObj = this.st(key);
-    if (!stateObj) return;
-    const pendingKey = `${stateObj.entity_id}#brightness`;
-    const on = (this._pendingVal(stateObj.entity_id) ?? stateObj.state) === "on";
-    const current = on ? (this._pendingBrightness(stateObj) ?? this._brightness(stateObj, true)) : 0;
-    // From off the first step turns the light on, below 10 % it turns it off
-    const next = clamp(Math.round((current + delta) / 10) * 10, 0, 100);
-    if (next === current) return;
-    this._pending[pendingKey] = { value: next, time: Date.now() };
-    this._pending[stateObj.entity_id] = { value: next > 0 ? "on" : "off", time: Date.now() };
-    this._render();
-    clearTimeout(this._timers[pendingKey]);
-    this._timers[pendingKey] = setTimeout(() => {
-      if (this._pending[pendingKey]?.value !== next) return;
-      this._pending[pendingKey].time = Date.now();
-      if (next === 0) this._call("light", "turn_off", { entity_id: stateObj.entity_id });
-      else this._call("light", "turn_on", { entity_id: stateObj.entity_id, brightness_pct: next });
-    }, 900);
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -8517,6 +8722,128 @@ class CoffeeCard extends HomeConnectCard {
 }
 
 // ---------------------------------------------------------------------------
+// Fridge and freezer
+// ---------------------------------------------------------------------------
+
+// The compartments with their temperature, and for the chillers their mode and humidity
+const COMPARTMENTS = [
+  { id: "fridge", icon: "mdi:fridge-top", setpoint: "number_setpoint_refrigerator" },
+  { id: "freezer", icon: "mdi:snowflake", setpoint: "number_setpoint_freezer" },
+  { id: "chiller", icon: "mdi:food-apple-outline", setpoint: "number_setpoint_chiller_common", preset: "select_chiller_common_preset" },
+  { id: "chiller_left", icon: "mdi:food-apple-outline", setpoint: "number_setpoint_chiller_left", preset: "select_chiller_left_preset", humidity: "select_chiller_left_humidity" },
+  { id: "chiller_right", icon: "mdi:food-apple-outline", setpoint: "number_setpoint_chiller_right", preset: "select_chiller_right_preset", humidity: "select_chiller_right_humidity" },
+];
+
+const COMPARTMENT_DOORS = {
+  fridge: "binary_sensor_fridge_door_state",
+  freezer: "binary_sensor_freezer_door_state",
+  chiller: "binary_sensor_chiller_common_door_state",
+};
+
+class FridgeCard extends HomeConnectCard {
+  static kind = "fridge";
+
+  getCardSize() {
+    return 5;
+  }
+
+  _zoneName(id) {
+    return this._t(`fridge.${id}`);
+  }
+
+  _doorOpen() {
+    return super._doorOpen() || Object.values(COMPARTMENT_DOORS).some((key) => this.val(key) === "on");
+  }
+
+  // No program to show: the modes that are on, else an open door
+  _statusText(d) {
+    if (d.offline || d.off) return super._statusText(d);
+    const modes = this._optionKeys()
+      .filter((key) => this.val(key) === "on" && key !== "switch_refrigerator_dispenser_enabled")
+      .map((key) => OPTION_META[key]?.[this._lang])
+      .filter(Boolean);
+    if (modes.length) return modes.join(" · ");
+    return this._t(this._doorOpen() ? "door.open" : "door.closed");
+  }
+
+  // No dial: the temperatures are rows
+  _body(d) {
+    const rows = COMPARTMENTS.map((zone) => {
+      const name = this._zoneName(zone.id);
+      const stateObj = this.st(zone.setpoint);
+      const unit = stateObj?.attributes.unit_of_measurement || "°C";
+      return [
+        this._stepper(zone.setpoint, { label: name, icon: zone.icon, step: 1, format: (v) => `${this._num(v, 0)} ${unit}` }),
+        zone.preset ? this._optionStepper(zone.preset, { label: `${name} · ${this._t("fridge.mode")}`, icon: "mdi:tune-variant" }) : "",
+        zone.humidity ? this._optionStepper(zone.humidity, { label: `${name} · ${this._t("fridge.humidity")}`, icon: "mdi:water-percent" }) : "",
+      ].join("");
+    });
+    const parts = [
+      ...rows,
+      this._segmented("select_refrigerator_dispenser_function", { label: this._t("fridge.dispenser"), icon: "mdi:cup-water" }),
+      this._lightRows(["light_internal"]),
+      this._options(d),
+      this._hints(d, { start: false }),
+      d.off ? this._powerOn() : "",
+    ];
+    return `<div class="controls">${parts.join("")}</div>`;
+  }
+
+  _alerts() {
+    const alerts = [];
+    const add = (on, type, icon, path, zone) => {
+      if (on) alerts.push(this._alert(type, icon, this._t(path, zone ? { zone: this._zoneName(zone) } : undefined)));
+    };
+    const doors = { fridge: "fridge", freezer: "freezer", chiller: "chiller_common" };
+    for (const [zone, key] of Object.entries(doors)) {
+      add(this.on(`binary_sensor_door_alarm_${key}`), "warning", "mdi:door-open", "fridge.door_alarm", zone);
+    }
+    const temperatures = { freezer: "freezer", chiller: "chiller_common", chiller_left: "chiller_left", chiller_right: "chiller_right" };
+    for (const [zone, key] of Object.entries(temperatures)) {
+      add(this.on(`binary_sensor_temperature_alarm_${key}`), "error", "mdi:thermometer-alert", "fridge.temp_alarm", zone);
+    }
+    add(this.on("binary_sensor_freezer_appliance_error"), "error", "mdi:alert-circle-outline", "alert.error");
+    add(this.on("binary_sensor_freezer_low_voltage"), "warning", "mdi:flash-alert-outline", "alert.low_voltage");
+    if (this.on("binary_sensor_water_filter_full")) add(true, "warning", "mdi:water-alert-outline", "fridge.filter_full");
+    else add(this.on("binary_sensor_water_filter_almost_full"), "info", "mdi:water-alert-outline", "fridge.filter_soon");
+    add(this.on("binary_sensor_water_expired"), "info", "mdi:water-sync", "fridge.water_expired");
+    add(this.on("binary_sensor_ice_expired"), "info", "mdi:cube-outline", "fridge.ice_expired");
+    add(this.on("binary_sensor_party_mode_empty_ice_hopper"), "info", "mdi:cube-off-outline", "fridge.ice_empty");
+    return alerts.join("");
+  }
+
+  _badges() {
+    const doors = Object.entries(COMPARTMENT_DOORS)
+      .filter(([, key]) => this.ok(key))
+      .map(([zone, key]) => {
+        const open = this.on(key);
+        return this._badge(open ? "mdi:door-open" : "mdi:door-closed", this._t(open ? "door.open" : "door.closed"), {
+          key,
+          label: this._zoneName(zone),
+          color: open ? "var(--accent)" : undefined,
+        });
+      });
+    // Appliances with a single door report only the door of the appliance
+    const badges = doors.length ? doors : [this._doorBadge()];
+    const saturation = this.numVal("sensor_water_filter_saturation");
+    if (saturation != null) {
+      badges.push(this._badge("mdi:water-check-outline", `${this._num(saturation, 0)} %`, { key: "sensor_water_filter_saturation", label: this._t("fridge.water_filter") }));
+    }
+    if (this.on("binary_sensor_refrigerator_defrost")) {
+      badges.push(this._badge("mdi:snowflake-melt", this._t("fridge.defrost"), { key: "binary_sensor_refrigerator_defrost" }));
+    }
+    if (this.on("switch_refrigerator_sabbath_mode")) {
+      badges.push(this._badge("mdi:candelabra", this._t("fridge.sabbath"), { key: "switch_refrigerator_sabbath_mode" }));
+    }
+    return badges;
+  }
+
+  _onAction(action, el) {
+    if (action === "brightness") this._stepBrightness(el.dataset.key, Number(el.dataset.delta));
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Visual editor
 // ---------------------------------------------------------------------------
 
@@ -8561,7 +8888,7 @@ class HomeConnectCardEditor extends HTMLElement {
         name: "",
         schema: [
           { name: "color", selector: { ui_color: { default_color: KINDS[kind].color } } },
-          ...(["hob", "hood", "coffee"].includes(kind) ? [] : [{ name: "hide_hero", selector: { boolean: {} } }]),
+          ...(["hob", "hood", "coffee", "fridge"].includes(kind) ? [] : [{ name: "hide_hero", selector: { boolean: {} } }]),
         ],
       },
       { name: "hide_settings", selector: { boolean: {} } },
@@ -8576,7 +8903,7 @@ class HomeConnectCardEditor extends HTMLElement {
 // Registration
 // ---------------------------------------------------------------------------
 
-const CARD_CLASSES = { washer: WasherCard, dryer: DryerCard, dishwasher: DishwasherCard, oven: OvenCard, hob: HobCard, hood: HoodCard, coffee: CoffeeCard };
+const CARD_CLASSES = { washer: WasherCard, dryer: DryerCard, dishwasher: DishwasherCard, oven: OvenCard, hob: HobCard, hood: HoodCard, coffee: CoffeeCard, fridge: FridgeCard };
 
 if (!customElements.get("homeconnect-card-editor")) {
   customElements.define("homeconnect-card-editor", HomeConnectCardEditor);

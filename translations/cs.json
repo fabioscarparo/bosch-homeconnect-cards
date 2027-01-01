@@ -231,6 +231,26 @@
       "CleaningHeatExchanger": "Čištění výměníku tepla",
       "LaundryRefreshing": "Osvěžování prádla"
     },
+    "fridge": {
+      "fridge": "Chladnička",
+      "freezer": "Mraznička",
+      "chiller": "Zóna čerstvosti",
+      "chiller_left": "Levá zóna čerstvosti",
+      "chiller_right": "Pravá zóna čerstvosti",
+      "mode": "Režim",
+      "humidity": "Vlhkost",
+      "dispenser": "Dávkovač",
+      "door_alarm": "{zone}: dvířka jsou otevřená příliš dlouho",
+      "temp_alarm": "{zone}: teplota je příliš vysoká",
+      "filter_full": "Vyměňte vodní filtr",
+      "filter_soon": "Vodní filtr je téměř vyčerpaný",
+      "water_expired": "Voda v dávkovači je stará: část odpusťte",
+      "ice_expired": "Led je starý: vyprázdněte nádobu",
+      "ice_empty": "Nádoba na led je prázdná",
+      "water_filter": "Vodní filtr",
+      "defrost": "Odmrazování",
+      "sabbath": "Sabatový režim"
+    },
     "hood": {
       "speed": "Rychlost {n}",
       "speeds": "Rychlost",
@@ -336,6 +356,7 @@
       "hob": "Indukční varná deska",
       "hood": "Digestoř",
       "coffee": "Kávovar",
+      "fridge": "Chladnička",
       "description": "Stav a ovládání spotřebiče Bosch Home Connect"
     }
   },
@@ -575,6 +596,14 @@
     "light_cooking_ambient_lighting": "Ambientní osvětlení",
     "switch_hood_silence_mode": "Tichý režim",
     "switch_hood_boost": "Boost",
-    "switch_multiple_beverages": "Dvojitý šálek"
+    "switch_multiple_beverages": "Dvojitý šálek",
+    "switch_super_refrigerator": "Super chlazení",
+    "switch_super_freezer": "Super mrazení",
+    "switch_refrigerator_eco": "Eco",
+    "switch_refrigerator_vacation": "Dovolená",
+    "switch_refrigerator_fresh_mode": "Čerstvost",
+    "switch_refrigerator_dispenser_enabled": "Dávkovač",
+    "switch_refrigerator_dispenser_party_mode": "Párty režim",
+    "light_internal": "Vnitřní osvětlení"
   }
 }

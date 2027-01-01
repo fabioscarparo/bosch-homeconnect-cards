@@ -231,6 +231,26 @@
       "CleaningHeatExchanger": "Cleaning the heat exchanger",
       "LaundryRefreshing": "Refreshing"
     },
+    "fridge": {
+      "fridge": "Fridge",
+      "freezer": "Freezer",
+      "chiller": "Chiller",
+      "chiller_left": "Left chiller",
+      "chiller_right": "Right chiller",
+      "mode": "Mode",
+      "humidity": "Humidity",
+      "dispenser": "Dispenser",
+      "door_alarm": "{zone}: the door has been open too long",
+      "temp_alarm": "{zone}: the temperature is too high",
+      "filter_full": "Replace the water filter",
+      "filter_soon": "The water filter is almost used up",
+      "water_expired": "The water in the dispenser is old: draw some off",
+      "ice_expired": "The ice is old: empty the container",
+      "ice_empty": "The ice container is empty",
+      "water_filter": "Water filter",
+      "defrost": "Defrosting",
+      "sabbath": "Sabbath mode"
+    },
     "hood": {
       "speed": "Speed {n}",
       "speeds": "Speed",
@@ -336,6 +356,7 @@
       "hob": "Induction hob",
       "hood": "Hood",
       "coffee": "Coffee machine",
+      "fridge": "Fridge",
       "description": "Status and controls for a Bosch Home Connect appliance"
     }
   },
@@ -575,6 +596,14 @@
     "light_cooking_ambient_lighting": "Ambient light",
     "switch_hood_silence_mode": "Silence mode",
     "switch_hood_boost": "Boost",
-    "switch_multiple_beverages": "Double cup"
+    "switch_multiple_beverages": "Double cup",
+    "switch_super_refrigerator": "Super cool",
+    "switch_super_freezer": "Super freeze",
+    "switch_refrigerator_eco": "Eco",
+    "switch_refrigerator_vacation": "Vacation",
+    "switch_refrigerator_fresh_mode": "Fresh",
+    "switch_refrigerator_dispenser_enabled": "Dispenser",
+    "switch_refrigerator_dispenser_party_mode": "Party mode",
+    "light_internal": "Interior light"
   }
 }

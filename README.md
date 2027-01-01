@@ -35,6 +35,9 @@ There is one card for each type of appliance:
   brightness, grease filter
 - **Coffee machine** - beverage, strength, quantity, milk and aroma,
   double cup, water tank, drip tray and care reminders
+- **Fridge and freezer** - temperature of each compartment, super cooling
+  and freezing, eco and vacation, interior light, door and temperature
+  alarms, water filter
 
 Pick the appliance and the card does the rest: **no entity ids to type**,
 and renamed entities keep working.
@@ -88,7 +91,7 @@ and renamed entities keep working.
 1. Open a dashboard and select **Edit dashboard** (pencil).
 2. Select **Add card** and search for **Home Connect**: you find
    **Home Connect Washer**, **Dryer**, **Dishwasher**, **Oven**,
-   **Induction hob**, **Hood** and **Coffee machine**.
+   **Induction hob**, **Hood**, **Coffee machine** and **Fridge**.
 3. Pick the appliance in the visual editor and save. The editor
    preselects the first appliance of the right type.
 
@@ -129,10 +132,11 @@ show_when_off: false       # optional: keep the controls in sight when the appli
 | Induction hob | `custom:homeconnect-hob-card` | `orange` |
 | Hood | `custom:homeconnect-hood-card` | `teal` |
 | Coffee machine | `custom:homeconnect-coffee-card` | `brown` |
+| Fridge and freezer | `custom:homeconnect-fridge-card` | `light-blue` |
 
 The compact view (`hide_hero`) is not available on the hob card, where the
-map of the zones is the card itself, and on the hood and coffee machine
-cards, which have no dial.
+map of the zones is the card itself, and on the hood, coffee machine and
+fridge cards, which have no dial.
 
 The ⋮ button opens the device page in the Home Assistant settings.
 `hide_settings` hides it, and it's always hidden for users who aren't
@@ -312,6 +316,14 @@ their names and leaves out the empty ones; before, they show as
   <source media="(prefers-color-scheme: dark)" srcset="images/coffee-dark.svg">
   <img alt="Coffee machine card: off, espresso, milk drink, hot water, favourite, brewing, water and beans to refill, cleaning and beverage picker" src="images/coffee-light.svg">
 </picture>
+
+### Fridge and freezer
+
+One row per compartment sets its temperature; chillers with modes also show
+mode and humidity. Below are the interior light, the dispenser and the modes
+the appliance has, such as super cooling, super freezing, eco and vacation.
+The card warns about a door left open, a compartment that is too warm and a
+water filter to replace. It has not been tried on a real appliance yet.
 
 ## Compatibility
 

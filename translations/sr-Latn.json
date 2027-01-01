@@ -231,6 +231,26 @@
       "CleaningHeatExchanger": "Čišćenje izmenjivača toplote",
       "LaundryRefreshing": "Osvežavanje veša"
     },
+    "fridge": {
+      "fridge": "Frižider",
+      "freezer": "Zamrzivač",
+      "chiller": "Zona svežine",
+      "chiller_left": "Leva zona svežine",
+      "chiller_right": "Desna zona svežine",
+      "mode": "Režim",
+      "humidity": "Vlažnost",
+      "dispenser": "Dispenzer",
+      "door_alarm": "{zone}: vrata su predugo otvorena",
+      "temp_alarm": "{zone}: temperatura je previsoka",
+      "filter_full": "Zamenite filter za vodu",
+      "filter_soon": "Filter za vodu je skoro istrošen",
+      "water_expired": "Voda u dispenzeru je stara: istočite malo",
+      "ice_expired": "Led je star: ispraznite posudu",
+      "ice_empty": "Posuda za led je prazna",
+      "water_filter": "Filter za vodu",
+      "defrost": "Odmrzavanje",
+      "sabbath": "Sabat režim"
+    },
     "hood": {
       "speed": "Brzina {n}",
       "speeds": "Brzina",
@@ -336,6 +356,7 @@
       "hob": "Indukciona ploča za kuvanje",
       "hood": "Aspirator",
       "coffee": "Aparat za kafu",
+      "fridge": "Frižider",
       "description": "Prikaz stanja i upravljanje Bosch Home Connect aparatom"
     }
   },
@@ -575,6 +596,14 @@
     "light_cooking_ambient_lighting": "Ambijentalno osvetljenje",
     "switch_hood_silence_mode": "Tihi režim",
     "switch_hood_boost": "Pojačani režim",
-    "switch_multiple_beverages": "Dve šolje"
+    "switch_multiple_beverages": "Dve šolje",
+    "switch_super_refrigerator": "Super hlađenje",
+    "switch_super_freezer": "Super zamrzavanje",
+    "switch_refrigerator_eco": "Eko",
+    "switch_refrigerator_vacation": "Odmor",
+    "switch_refrigerator_fresh_mode": "Svežina",
+    "switch_refrigerator_dispenser_enabled": "Dispenzer",
+    "switch_refrigerator_dispenser_party_mode": "Režim za zabavu",
+    "light_internal": "Unutrašnje svetlo"
   }
 }
