@@ -7632,6 +7632,14 @@ class CycleCard extends HomeConnectCard {
 class WasherCard extends CycleCard {
   static kind = "washer";
 
+  // While the program runs its temperature stepper is hidden: the header says it with the program
+  _statusText(d) {
+    const text = super._statusText(d);
+    const temperature = "select_laundry_option_temperature";
+    if (!d.running || d.offline || !this._config.show_temperature || !this.ok(temperature)) return text;
+    return `${text} · ${this._temperatureText(this.val(temperature))}`;
+  }
+
   // Spin speeds such as rpm1400 read the same in every language: 1400 U/min, not RPM1400
   _spinBadgeText() {
     const value = String(this.val("sensor_laundry_spin_speed")).toLowerCase();
@@ -7774,11 +7782,6 @@ class WasherCard extends CycleCard {
           label: this._t("laundry_load"),
         }),
       );
-    }
-    // While the program runs the temperature stepper is hidden
-    const temperature = "select_laundry_option_temperature";
-    if (d.running && this._config.show_temperature && this.ok(temperature)) {
-      badges.push(this._badge("mdi:thermometer", this._temperatureText(this.val(temperature)), { key: temperature, label: this._t("temperature") }));
     }
     // With a spin speed select the stepper shows it already
     if (!d.collapsed && this.ok("sensor_laundry_spin_speed") && !this._changeable("select_laundry_spin_speed")) {
