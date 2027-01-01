@@ -42,6 +42,8 @@
     "weight": "Gewicht",
     "level": "Stufe",
     "pyrolysis_level": "Pyrolyse-Stufe",
+    "probe": "Fleisch",
+    "probe_target": "Kerntemperatur",
     "preheating": "Vorheizen",
     "last_cycle": "Letztes Programm",
     "usage": "Verbrauch",

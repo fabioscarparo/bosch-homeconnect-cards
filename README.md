@@ -248,6 +248,10 @@ seconds up to five and then minutes, and the time left while it runs. A
 microwave doesn't count that time down, so the card works it out from the
 progress.
 
+With a meat probe plugged in, a badge shows its temperature. Programs that
+cook by core temperature let you set it before the start, and the badge
+then shows it next to the current one.
+
 The kitchen timer has its own row: set it with minus and plus, in steps of
 a minute up to 10, five minutes up to an hour and then a quarter of an
 hour, and start it with the play button. While it runs it counts down to

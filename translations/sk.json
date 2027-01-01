@@ -42,6 +42,8 @@
     "weight": "Hmotnosť",
     "level": "Úroveň",
     "pyrolysis_level": "Stupeň pyrolýzy",
+    "probe": "Sonda",
+    "probe_target": "Teplota jadra",
     "preheating": "Predhrievanie",
     "last_cycle": "Posledný cyklus",
     "usage": "Spotreba",

@@ -42,6 +42,8 @@
     "weight": "Poids",
     "level": "Niveau",
     "pyrolysis_level": "Niveau de pyrolyse",
+    "probe": "Sonde",
+    "probe_target": "Température à cœur",
     "preheating": "Préchauffage",
     "last_cycle": "Dernier cycle",
     "usage": "Consommation",

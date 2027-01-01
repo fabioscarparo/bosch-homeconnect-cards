@@ -42,6 +42,8 @@
     "weight": "Težina",
     "level": "Stepen",
     "pyrolysis_level": "Stepen pirolize",
+    "probe": "Sonda",
+    "probe_target": "Temperatura jezgra",
     "preheating": "Prethodno zagrevanje",
     "last_cycle": "Poslednji ciklus",
     "usage": "Potrošnja",

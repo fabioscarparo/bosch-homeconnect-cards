@@ -42,6 +42,8 @@
     "weight": "Peso",
     "level": "Livello",
     "pyrolysis_level": "Livello pirolisi",
+    "probe": "Sonda",
+    "probe_target": "Temperatura al cuore",
     "preheating": "Preriscaldamento",
     "last_cycle": "Ultimo ciclo",
     "usage": "Consumi",

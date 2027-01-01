@@ -42,6 +42,8 @@
     "weight": "Gewicht",
     "level": "Niveau",
     "pyrolysis_level": "Pyrolyseniveau",
+    "probe": "Vlees",
+    "probe_target": "Kerntemperatuur",
     "preheating": "Voorverwarmen",
     "last_cycle": "Laatste programma",
     "usage": "Verbruik",

@@ -122,6 +122,8 @@ const STRINGS = {
     weight: "Peso",
     level: "Livello",
     pyrolysis_level: "Livello pirolisi",
+    probe: "Sonda",
+    probe_target: "Temperatura al cuore",
     preheating: "Preriscaldamento",
     last_cycle: "Ultimo ciclo",
     usage: "Consumi",
@@ -438,6 +440,8 @@ const STRINGS = {
     weight: "Weight",
     level: "Level",
     pyrolysis_level: "Pyrolysis level",
+    probe: "Probe",
+    probe_target: "Core temperature",
     preheating: "Preheating",
     last_cycle: "Last cycle",
     usage: "Consumption",
@@ -754,6 +758,8 @@ const STRINGS = {
     weight: "Gewicht",
     level: "Stufe",
     pyrolysis_level: "Pyrolyse-Stufe",
+    probe: "Fleisch",
+    probe_target: "Kerntemperatur",
     preheating: "Vorheizen",
     last_cycle: "Letztes Programm",
     usage: "Verbrauch",
@@ -1070,6 +1076,8 @@ const STRINGS = {
     weight: "Hmotnosť",
     level: "Úroveň",
     pyrolysis_level: "Stupeň pyrolýzy",
+    probe: "Sonda",
+    probe_target: "Teplota jadra",
     preheating: "Predhrievanie",
     last_cycle: "Posledný cyklus",
     usage: "Spotreba",
@@ -1386,6 +1394,8 @@ const STRINGS = {
     weight: "Gewicht",
     level: "Niveau",
     pyrolysis_level: "Pyrolyseniveau",
+    probe: "Vlees",
+    probe_target: "Kerntemperatuur",
     preheating: "Voorverwarmen",
     last_cycle: "Laatste programma",
     usage: "Verbruik",
@@ -1702,6 +1712,8 @@ const STRINGS = {
     weight: "Poids",
     level: "Niveau",
     pyrolysis_level: "Niveau de pyrolyse",
+    probe: "Sonde",
+    probe_target: "Température à cœur",
     preheating: "Préchauffage",
     last_cycle: "Dernier cycle",
     usage: "Consommation",
@@ -2018,6 +2030,8 @@ const STRINGS = {
     weight: "Hmotnost",
     level: "Úroveň",
     pyrolysis_level: "Stupeň pyrolýzy",
+    probe: "Sonda",
+    probe_target: "Teplota jádra",
     preheating: "Předehřívání",
     last_cycle: "Poslední cyklus",
     usage: "Spotřeba",
@@ -2334,6 +2348,8 @@ const STRINGS = {
     weight: "Тежина",
     level: "Степен",
     pyrolysis_level: "Степен пиролизе",
+    probe: "Сонда",
+    probe_target: "Температура језгра",
     preheating: "Претходно загревање",
     last_cycle: "Последњи циклус",
     usage: "Потрошња",
@@ -2672,6 +2688,8 @@ const STRINGS = {
     weight: "Težina",
     level: "Stepen",
     pyrolysis_level: "Stepen pirolize",
+    probe: "Sonda",
+    probe_target: "Temperatura jezgra",
     preheating: "Prethodno zagrevanje",
     last_cycle: "Poslednji ciklus",
     usage: "Potrošnja",
@@ -4814,7 +4832,7 @@ const OPTION_STEPS = {
 // them sorted as text (min120 before min30), so the numbered ones are sorted by number.
 function stepOptions(key, options = []) {
   const allowed = options.filter(OPTION_STEPS[key] || (() => true));
-  const number = (option) => Number(String(option).match(/\d+$/)?.[0] ?? NaN);
+  const number = (option) => Number(String(option).match(/(\d+)(?:dc|df)?$/)?.[1] ?? NaN);
   const plain = allowed.filter((option) => Number.isNaN(number(option)));
   const numbered = allowed.filter((option) => !Number.isNaN(number(option))).sort((a, b) => number(a) - number(b));
   return [...plain, ...numbered];
@@ -7704,6 +7722,15 @@ class OvenCard extends HomeConnectCard {
           }),
         );
       }
+      // Offered by the programs that cook by core temperature, with the probe plugged in
+      if (this.val("binary_sensor_oven_meatprobe_plugged") !== "off") {
+        parts.push(
+          this._optionStepper("select_oven_meat_probe_temperature", {
+            label: this._t("probe_target"),
+            icon: "mdi:thermometer-probe",
+          }),
+        );
+      }
       parts.push(this._delayControl(900));
     } else if (this._canExtend(d)) {
       parts.push(
@@ -7752,8 +7779,19 @@ class OvenCard extends HomeConnectCard {
     return [...new Set(alerts)].join("");
   }
 
+  // The meat probe while it's plugged in, with the target while a program heads for it
+  _probeBadge(d) {
+    const key = "sensor_oven_current_meatprobe_temperature";
+    const current = this.numVal(key);
+    if (current == null || this.val("binary_sensor_oven_meatprobe_plugged") === "off") return "";
+    const select = this.st("select_oven_meat_probe_temperature");
+    const target = d.running && select && !UNAVAILABLE.has(select.state) && select.state !== "off" ? ` → ${this._fmtState(select)}` : "";
+    const unit = this.st(key).attributes.unit_of_measurement || "°C";
+    return this._badge("mdi:thermometer-probe", `${this._num(current, 0)} ${unit}${target}`, { key, label: this._t("probe") });
+  }
+
   _badges(d) {
-    const badges = [this._doorBadge()];
+    const badges = [this._doorBadge(), this._probeBadge(d)];
     if (d.collapsed && this.ok("sensor_oven_current_temperature")) {
       const current = this.numVal("sensor_oven_current_temperature");
       badges.push(

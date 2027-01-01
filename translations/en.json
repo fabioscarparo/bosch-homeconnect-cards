@@ -42,6 +42,8 @@
     "weight": "Weight",
     "level": "Level",
     "pyrolysis_level": "Pyrolysis level",
+    "probe": "Probe",
+    "probe_target": "Core temperature",
     "preheating": "Preheating",
     "last_cycle": "Last cycle",
     "usage": "Consumption",
