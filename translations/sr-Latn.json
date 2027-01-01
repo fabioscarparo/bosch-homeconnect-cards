@@ -45,6 +45,8 @@
     "probe": "Sonda",
     "probe_target": "Temperatura jezgra",
     "today": "Danas",
+    "stop_confirm": "Zaista zaustaviti?",
+    "done_waiting": "Završeno u {t}: vrata još nisu otvorena",
     "starts_one": "{n} pokretanje",
     "starts_few": "{n} pokretanja",
     "starts_other": "{n} pokretanja",
@@ -352,9 +354,11 @@
       "hide_hero": "Kompaktni prikaz",
       "hide_settings": "Sakrij podešavanja aparata",
       "show_when_off": "Prikaži komande kada je aparat isključen",
-      "hide_temperature": "Sakrij temperaturu pranja",
-      "hide_forecast": "Sakrij prognozu energije i vode",
-      "hide_today": "Sakrij današnje vreme rada"
+      "show_temperature": "Prikaži temperaturu pranja",
+      "show_forecast": "Prikaži prognozu energije i vode",
+      "show_today": "Prikaži današnje vreme rada",
+      "confirm_stop": "Pitaj pre zaustavljanja",
+      "show_done_alert": "Prikaži podsetnik o završetku"
     },
     "card": {
       "washer": "Mašina za pranje veša",

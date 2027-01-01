@@ -45,6 +45,8 @@
     "probe": "Sonda",
     "probe_target": "Teplota jádra",
     "today": "Dnes",
+    "stop_confirm": "Opravdu zastavit?",
+    "done_waiting": "Hotovo v {t}: dvířka ještě nebyla otevřena",
     "starts_one": "{n} spuštění",
     "starts_few": "{n} spuštění",
     "starts_other": "{n} spuštění",
@@ -352,9 +354,11 @@
       "hide_hero": "Kompaktní zobrazení",
       "hide_settings": "Skrýt nastavení spotřebiče",
       "show_when_off": "Zobrazit ovládání i ve vypnutém stavu",
-      "hide_temperature": "Skrýt teplotu praní",
-      "hide_forecast": "Skrýt prognózu energie a vody",
-      "hide_today": "Skrýt dnešní dobu chodu"
+      "show_temperature": "Zobrazit teplotu praní",
+      "show_forecast": "Zobrazit prognózu energie a vody",
+      "show_today": "Zobrazit dnešní dobu chodu",
+      "confirm_stop": "Před zastavením se zeptat",
+      "show_done_alert": "Zobrazit připomínku po dokončení"
     },
     "card": {
       "washer": "Pračka",

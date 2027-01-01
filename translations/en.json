@@ -45,6 +45,8 @@
     "probe": "Probe",
     "probe_target": "Core temperature",
     "today": "Today",
+    "stop_confirm": "Really stop?",
+    "done_waiting": "Finished at {t}: the door hasn't been opened yet",
     "starts_one": "{n} start",
     "starts_few": "{n} starts",
     "starts_other": "{n} starts",
@@ -352,9 +354,11 @@
       "hide_hero": "Compact view",
       "hide_settings": "Hide the device settings",
       "show_when_off": "Show the controls when off",
-      "hide_temperature": "Hide the wash temperature",
-      "hide_forecast": "Hide the energy and water forecast",
-      "hide_today": "Hide today's running time"
+      "show_temperature": "Show the wash temperature",
+      "show_forecast": "Show the energy and water forecast",
+      "show_today": "Show today's running time",
+      "confirm_stop": "Ask before stopping",
+      "show_done_alert": "Show the finished reminder"
     },
     "card": {
       "washer": "Washer",

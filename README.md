@@ -121,9 +121,11 @@ color: blue                # optional: a Home Assistant color name or any CSS co
 hide_hero: false           # optional: compact view, without the dial
 hide_settings: false       # optional: hide the device settings button
 show_when_off: false       # optional: keep the controls in sight when the appliance is off
-hide_temperature: false    # optional, washer: hide the temperature while a program runs
-hide_forecast: false       # optional, washer and dishwasher: hide the energy and water forecast
-hide_today: false          # optional, washer, dryer and dishwasher: hide today's running time
+show_temperature: false    # optional, washer: the temperature while a program runs
+show_forecast: false       # optional, washer and dishwasher: the energy and water forecast
+show_today: false          # optional, washer, dryer and dishwasher: today's running time
+show_done_alert: false     # optional, washer, dryer and dishwasher: a reminder after the end
+confirm_stop: false        # optional: ask before stopping a program
 ```
 
 | Card | Type | Default color |
@@ -193,9 +195,17 @@ energy and water of this month, a chart of the last six months, the date
 of the last cycle, the average per cycle, this year and the total, from the
 Home Assistant statistics.
 
-The **Today** badge, also on the dryer and the dishwasher, shows how long
+With `show_today` the **Today** badge, also on the dryer and the
+dishwasher, shows how long
 the appliance ran since midnight, pauses included, and how often it was
 started. The card reads it from the Home Assistant history.
+
+With `show_done_alert` the washer, dryer and dishwasher cards keep a reminder in
+sight until the door is opened, another program starts or you tap it away,
+for a day at most. A dishwasher that opens its door to dry ends it too.
+
+With `confirm_stop` a program stops only after **Stop** and then
+**Really stop?** within three seconds.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/washer-dark.svg">

@@ -45,6 +45,8 @@
     "probe": "Sonda",
     "probe_target": "Temperatura al cuore",
     "today": "Oggi",
+    "stop_confirm": "Confermi lo stop?",
+    "done_waiting": "Finito alle {t}: sportello non ancora aperto",
     "starts_one": "{n} avvio",
     "starts_few": "{n} avvii",
     "starts_other": "{n} avvii",
@@ -352,9 +354,11 @@
       "hide_hero": "Vista compatta",
       "hide_settings": "Nascondi le impostazioni del dispositivo",
       "show_when_off": "Mostra i controlli anche da spento",
-      "hide_temperature": "Nascondi la temperatura di lavaggio",
-      "hide_forecast": "Nascondi le previsioni di energia e acqua",
-      "hide_today": "Nascondi il riepilogo di oggi"
+      "show_temperature": "Mostra la temperatura di lavaggio",
+      "show_forecast": "Mostra le previsioni di energia e acqua",
+      "show_today": "Mostra il riepilogo di oggi",
+      "confirm_stop": "Chiedi conferma prima dello stop",
+      "show_done_alert": "Mostra l'avviso di fine programma"
     },
     "card": {
       "washer": "Lavatrice",

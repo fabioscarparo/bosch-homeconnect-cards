@@ -45,6 +45,8 @@
     "probe": "Sonde",
     "probe_target": "Température à cœur",
     "today": "Aujourd'hui",
+    "stop_confirm": "Vraiment arrêter ?",
+    "done_waiting": "Terminé à {t} : la porte n'a pas encore été ouverte",
     "starts_one": "{n} démarrage",
     "starts_few": "{n} démarrages",
     "starts_other": "{n} démarrages",
@@ -352,9 +354,11 @@
       "hide_hero": "Vue compacte",
       "hide_settings": "Masquer les paramètres de l'appareil",
       "show_when_off": "Afficher les commandes même à l'arrêt",
-      "hide_temperature": "Masquer la température de lavage",
-      "hide_forecast": "Masquer les prévisions d'énergie et d'eau",
-      "hide_today": "Masquer la durée d'aujourd'hui"
+      "show_temperature": "Afficher la température de lavage",
+      "show_forecast": "Afficher les prévisions d'énergie et d'eau",
+      "show_today": "Afficher la durée d'aujourd'hui",
+      "confirm_stop": "Demander confirmation avant d'arrêter",
+      "show_done_alert": "Afficher le rappel de fin"
     },
     "card": {
       "washer": "Lave-linge",

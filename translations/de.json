@@ -45,6 +45,8 @@
     "probe": "Fleisch",
     "probe_target": "Kerntemperatur",
     "today": "Heute",
+    "stop_confirm": "Wirklich stoppen?",
+    "done_waiting": "Fertig seit {t}: Tür noch nicht geöffnet",
     "starts_one": "{n} Start",
     "starts_few": "{n} Starts",
     "starts_other": "{n} Starts",
@@ -352,9 +354,11 @@
       "hide_hero": "Kompakte Ansicht",
       "hide_settings": "Geräteeinstellungen ausblenden",
       "show_when_off": "Bedienelemente auch im ausgeschalteten Zustand anzeigen",
-      "hide_temperature": "Waschtemperatur ausblenden",
-      "hide_forecast": "Energie- und Wasserprognose ausblenden",
-      "hide_today": "Laufzeit von heute ausblenden"
+      "show_temperature": "Waschtemperatur anzeigen",
+      "show_forecast": "Energie- und Wasserprognose anzeigen",
+      "show_today": "Laufzeit von heute anzeigen",
+      "confirm_stop": "Vor dem Stoppen nachfragen",
+      "show_done_alert": "Fertig-Hinweis anzeigen"
     },
     "card": {
       "washer": "Waschmaschine",

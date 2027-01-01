@@ -132,6 +132,8 @@ const STRINGS = {
     probe: "Sonda",
     probe_target: "Temperatura al cuore",
     today: "Oggi",
+    stop_confirm: "Confermi lo stop?",
+    done_waiting: "Finito alle {t}: sportello non ancora aperto",
     starts_one: "{n} avvio",
     starts_few: "{n} avvii",
     starts_other: "{n} avvii",
@@ -417,9 +419,11 @@ const STRINGS = {
       hide_hero: "Vista compatta",
       hide_settings: "Nascondi le impostazioni del dispositivo",
       show_when_off: "Mostra i controlli anche da spento",
-      hide_temperature: "Nascondi la temperatura di lavaggio",
-      hide_forecast: "Nascondi le previsioni di energia e acqua",
-      hide_today: "Nascondi il riepilogo di oggi",
+      show_temperature: "Mostra la temperatura di lavaggio",
+      show_forecast: "Mostra le previsioni di energia e acqua",
+      show_today: "Mostra il riepilogo di oggi",
+      confirm_stop: "Chiedi conferma prima dello stop",
+      show_done_alert: "Mostra l'avviso di fine programma",
     },
     card: {
       washer: "Lavatrice",
@@ -479,6 +483,8 @@ const STRINGS = {
     probe: "Probe",
     probe_target: "Core temperature",
     today: "Today",
+    stop_confirm: "Really stop?",
+    done_waiting: "Finished at {t}: the door hasn't been opened yet",
     starts_one: "{n} start",
     starts_few: "{n} starts",
     starts_other: "{n} starts",
@@ -764,9 +770,11 @@ const STRINGS = {
       hide_hero: "Compact view",
       hide_settings: "Hide the device settings",
       show_when_off: "Show the controls when off",
-      hide_temperature: "Hide the wash temperature",
-      hide_forecast: "Hide the energy and water forecast",
-      hide_today: "Hide today's running time",
+      show_temperature: "Show the wash temperature",
+      show_forecast: "Show the energy and water forecast",
+      show_today: "Show today's running time",
+      confirm_stop: "Ask before stopping",
+      show_done_alert: "Show the finished reminder",
     },
     card: {
       washer: "Washer",
@@ -826,6 +834,8 @@ const STRINGS = {
     probe: "Fleisch",
     probe_target: "Kerntemperatur",
     today: "Heute",
+    stop_confirm: "Wirklich stoppen?",
+    done_waiting: "Fertig seit {t}: Tür noch nicht geöffnet",
     starts_one: "{n} Start",
     starts_few: "{n} Starts",
     starts_other: "{n} Starts",
@@ -1111,9 +1121,11 @@ const STRINGS = {
       hide_hero: "Kompakte Ansicht",
       hide_settings: "Geräteeinstellungen ausblenden",
       show_when_off: "Bedienelemente auch im ausgeschalteten Zustand anzeigen",
-      hide_temperature: "Waschtemperatur ausblenden",
-      hide_forecast: "Energie- und Wasserprognose ausblenden",
-      hide_today: "Laufzeit von heute ausblenden",
+      show_temperature: "Waschtemperatur anzeigen",
+      show_forecast: "Energie- und Wasserprognose anzeigen",
+      show_today: "Laufzeit von heute anzeigen",
+      confirm_stop: "Vor dem Stoppen nachfragen",
+      show_done_alert: "Fertig-Hinweis anzeigen",
     },
     card: {
       washer: "Waschmaschine",
@@ -1173,6 +1185,8 @@ const STRINGS = {
     probe: "Sonda",
     probe_target: "Teplota jadra",
     today: "Dnes",
+    stop_confirm: "Naozaj zastaviť?",
+    done_waiting: "Hotovo o {t}: dvierka ešte neboli otvorené",
     starts_one: "{n} štart",
     starts_few: "{n} štarty",
     starts_other: "{n} štartov",
@@ -1458,9 +1472,11 @@ const STRINGS = {
       hide_hero: "Kompaktné zobrazenie",
       hide_settings: "Skryť nastavenia spotrebiča",
       show_when_off: "Zobraziť ovládanie aj vo vypnutom stave",
-      hide_temperature: "Skryť teplotu prania",
-      hide_forecast: "Skryť prognózu energie a vody",
-      hide_today: "Skryť dnešný čas chodu",
+      show_temperature: "Zobraziť teplotu prania",
+      show_forecast: "Zobraziť prognózu energie a vody",
+      show_today: "Zobraziť dnešný čas chodu",
+      confirm_stop: "Pred zastavením sa spýtať",
+      show_done_alert: "Zobraziť pripomienku po skončení",
     },
     card: {
       washer: "Práčka",
@@ -1520,6 +1536,8 @@ const STRINGS = {
     probe: "Vlees",
     probe_target: "Kerntemperatuur",
     today: "Vandaag",
+    stop_confirm: "Echt stoppen?",
+    done_waiting: "Klaar om {t}: de deur is nog niet geopend",
     starts_one: "{n} start",
     starts_few: "{n} starts",
     starts_other: "{n} starts",
@@ -1805,9 +1823,11 @@ const STRINGS = {
       hide_hero: "Compacte weergave",
       hide_settings: "Apparaatinstellingen verbergen",
       show_when_off: "Bediening ook tonen als het apparaat uit is",
-      hide_temperature: "Wastemperatuur verbergen",
-      hide_forecast: "Energie- en waterprognose verbergen",
-      hide_today: "Looptijd van vandaag verbergen",
+      show_temperature: "Wastemperatuur tonen",
+      show_forecast: "Energie- en waterprognose tonen",
+      show_today: "Looptijd van vandaag tonen",
+      confirm_stop: "Bevestiging vragen voor het stoppen",
+      show_done_alert: "Melding ‘klaar’ tonen",
     },
     card: {
       washer: "Wasmachine",
@@ -1867,6 +1887,8 @@ const STRINGS = {
     probe: "Sonde",
     probe_target: "Température à cœur",
     today: "Aujourd'hui",
+    stop_confirm: "Vraiment arrêter ?",
+    done_waiting: "Terminé à {t} : la porte n'a pas encore été ouverte",
     starts_one: "{n} démarrage",
     starts_few: "{n} démarrages",
     starts_other: "{n} démarrages",
@@ -2152,9 +2174,11 @@ const STRINGS = {
       hide_hero: "Vue compacte",
       hide_settings: "Masquer les paramètres de l'appareil",
       show_when_off: "Afficher les commandes même à l'arrêt",
-      hide_temperature: "Masquer la température de lavage",
-      hide_forecast: "Masquer les prévisions d'énergie et d'eau",
-      hide_today: "Masquer la durée d'aujourd'hui",
+      show_temperature: "Afficher la température de lavage",
+      show_forecast: "Afficher les prévisions d'énergie et d'eau",
+      show_today: "Afficher la durée d'aujourd'hui",
+      confirm_stop: "Demander confirmation avant d'arrêter",
+      show_done_alert: "Afficher le rappel de fin",
     },
     card: {
       washer: "Lave-linge",
@@ -2214,6 +2238,8 @@ const STRINGS = {
     probe: "Sonda",
     probe_target: "Teplota jádra",
     today: "Dnes",
+    stop_confirm: "Opravdu zastavit?",
+    done_waiting: "Hotovo v {t}: dvířka ještě nebyla otevřena",
     starts_one: "{n} spuštění",
     starts_few: "{n} spuštění",
     starts_other: "{n} spuštění",
@@ -2499,9 +2525,11 @@ const STRINGS = {
       hide_hero: "Kompaktní zobrazení",
       hide_settings: "Skrýt nastavení spotřebiče",
       show_when_off: "Zobrazit ovládání i ve vypnutém stavu",
-      hide_temperature: "Skrýt teplotu praní",
-      hide_forecast: "Skrýt prognózu energie a vody",
-      hide_today: "Skrýt dnešní dobu chodu",
+      show_temperature: "Zobrazit teplotu praní",
+      show_forecast: "Zobrazit prognózu energie a vody",
+      show_today: "Zobrazit dnešní dobu chodu",
+      confirm_stop: "Před zastavením se zeptat",
+      show_done_alert: "Zobrazit připomínku po dokončení",
     },
     card: {
       washer: "Pračka",
@@ -2561,6 +2589,8 @@ const STRINGS = {
     probe: "Сонда",
     probe_target: "Температура језгра",
     today: "Данас",
+    stop_confirm: "Заиста зауставити?",
+    done_waiting: "Завршено у {t}: врата још нису отворена",
     starts_one: "{n} покретање",
     starts_few: "{n} покретања",
     starts_other: "{n} покретања",
@@ -2868,9 +2898,11 @@ const STRINGS = {
       hide_hero: "Компактни приказ",
       hide_settings: "Сакриј подешавања апарата",
       show_when_off: "Прикажи команде када је апарат искључен",
-      hide_temperature: "Сакриј температуру прања",
-      hide_forecast: "Сакриј прогнозу енергије и воде",
-      hide_today: "Сакриј данашње време рада",
+      show_temperature: "Прикажи температуру прања",
+      show_forecast: "Прикажи прогнозу енергије и воде",
+      show_today: "Прикажи данашње време рада",
+      confirm_stop: "Питај пре заустављања",
+      show_done_alert: "Прикажи подсетник о завршетку",
     },
     card: {
       washer: "Машина за прање веша",
@@ -2930,6 +2962,8 @@ const STRINGS = {
     probe: "Sonda",
     probe_target: "Temperatura jezgra",
     today: "Danas",
+    stop_confirm: "Zaista zaustaviti?",
+    done_waiting: "Završeno u {t}: vrata još nisu otvorena",
     starts_one: "{n} pokretanje",
     starts_few: "{n} pokretanja",
     starts_other: "{n} pokretanja",
@@ -3237,9 +3271,11 @@ const STRINGS = {
       hide_hero: "Kompaktni prikaz",
       hide_settings: "Sakrij podešavanja aparata",
       show_when_off: "Prikaži komande kada je aparat isključen",
-      hide_temperature: "Sakrij temperaturu pranja",
-      hide_forecast: "Sakrij prognozu energije i vode",
-      hide_today: "Sakrij današnje vreme rada",
+      show_temperature: "Prikaži temperaturu pranja",
+      show_forecast: "Prikaži prognozu energije i vode",
+      show_today: "Prikaži današnje vreme rada",
+      confirm_stop: "Pitaj pre zaustavljanja",
+      show_done_alert: "Prikaži podsetnik o završetku",
     },
     card: {
       washer: "Mašina za pranje veša",
@@ -5528,6 +5564,7 @@ const STYLES = `
   .ctrl:hover:not(:disabled) { background: var(--control-hover); }
   .ctrl:disabled { opacity: 0.45; }
   .ctrl.primary { background: var(--accent); color: var(--on-accent); }
+  .ctrl.confirm { background: var(--error-color, #db4437); color: #fff; }
   .ctrl.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, var(--primary-text-color)); }
   .ctrl.tonal { background: color-mix(in srgb, var(--accent) 20%, transparent); }
   .ctrl.tonal ha-icon { color: var(--accent); }
@@ -6285,6 +6322,11 @@ class HomeConnectCard extends HTMLElement {
     return [];
   }
 
+  // Alerts shared by a group of cards, after their own
+  _extraAlerts() {
+    return "";
+  }
+
   // Badges shared by a group of cards, after their own
   _extraBadges() {
     return [];
@@ -6294,13 +6336,32 @@ class HomeConnectCard extends HTMLElement {
   // The sensor also counts the problems whose own entity is disabled, as most are
   _allAlerts(d) {
     const shown = (this._shown = new Set());
-    const alerts = this._alerts(d);
+    const alerts = this._alerts(d) + this._extraAlerts(d);
     this._shown = null;
     const problem = this.st("sensor_problem");
     if (!problem || UNAVAILABLE.has(problem.state) || problem.state === "ok" || shown.has(`binary_sensor_${problem.state}`)) {
       return alerts;
     }
     return alerts + this._alert("warning", "mdi:alert-outline", this._fmtState(problem));
+  }
+
+  // Stopping a program can't be undone: the first tap arms the button, a second one within
+  // three seconds stops. Too quick a second tap is a double click and doesn't count.
+  _stopConfirmed() {
+    if (!this._config.confirm_stop) return true;
+    const since = this._stopArmed ? Date.now() - this._stopArmed : null;
+    if (since !== null && since < 400) return false;
+    clearTimeout(this._timers.stop);
+    const confirmed = since !== null && since < 3000;
+    this._stopArmed = confirmed ? null : Date.now();
+    if (!confirmed) {
+      this._timers.stop = setTimeout(() => {
+        this._stopArmed = null;
+        this._render();
+      }, 3000);
+    }
+    this._render();
+    return confirmed;
   }
 
   // --- Building blocks -------------------------------------------------------
@@ -6669,9 +6730,11 @@ class HomeConnectCard extends HTMLElement {
     if (d.off) return this._powerOn();
     const buttons = [];
     const button = (action, icon, text, { key, primary = false, iconOnly = false, blocked = false } = {}) => {
+      const armed = key === "button_abort_program" && !!this._stopArmed;
+      if (armed) [text, iconOnly] = [this._t("stop_confirm"), false];
       const disabled = blocked || d.remoteControlOff || (key && (!this.st(key) || this.val(key) === "unavailable"));
       return `
-        <button class="ctrl ${primary ? "primary" : ""} ${iconOnly ? "icon-only" : ""}" data-action="${action}"
+        <button class="ctrl ${primary ? "primary" : ""} ${iconOnly ? "icon-only" : ""} ${armed ? "confirm" : ""}" data-action="${action}"
           ${key ? `data-key="${esc(key)}"` : ""} ${disabled ? "disabled" : ""}
           title="${esc(text)}" aria-label="${esc(text)}">
           <ha-icon icon="${esc(icon)}"></ha-icon>${iconOnly ? "" : `<span>${esc(text)}</span>`}
@@ -6993,6 +7056,7 @@ class HomeConnectCard extends HTMLElement {
         break;
       }
       case "press":
+        if (key === "button_abort_program" && !this._stopConfirmed()) break;
         if (entityId) this._call("button", "press", { entity_id: entityId });
         break;
       case "start":
@@ -7277,7 +7341,97 @@ function runsSince(rows, from, now) {
   return { ms, starts };
 }
 
+// A finished program is pointed out for a day at most
+const DONE_LOOKBACK = 24 * 60 * 60 * 1000;
+
+const rowTime = (row) => 1000 * (row.lc ?? row.lu);
+
+// When the last program finished, in milliseconds, unless another run began or the door was
+// opened since. States as { s, lu, lc } with times in seconds.
+function finishedSince(operation, door) {
+  let finished = null;
+  for (const row of operation) {
+    const state = String(row.s).toLowerCase();
+    // A lost connection doesn't finish the program a second time
+    if (UNAVAILABLE.has(state)) continue;
+    if (state === "finished") finished ??= rowTime(row);
+    else if (TODAY_ACTIVE.has(state) || state === "delayedstart") finished = null;
+  }
+  if (finished === null) return null;
+  const opened = door.some((row) => rowTime(row) > finished && ["open", "ajar", "on"].includes(String(row.s).toLowerCase()));
+  return opened ? null : finished;
+}
+
 class CycleCard extends HomeConnectCard {
+  // The history of the operation state and the door over the last day, read again after a change
+  _loadDone(states) {
+    const key = states.map((stateObj) => `${stateObj.entity_id}|${stateObj.last_changed}`).join();
+    const now = Date.now();
+    if (this._doneAsked?.key === key && now - this._doneAsked.at < TODAY_REFRESH) return;
+    this._doneAsked = { key, at: now };
+    this._hass
+      .callWS({
+        type: "history/history_during_period",
+        start_time: new Date(now - DONE_LOOKBACK).toISOString(),
+        end_time: new Date(now).toISOString(),
+        entity_ids: states.map((stateObj) => stateObj.entity_id),
+        include_start_time_state: true,
+        significant_changes_only: false,
+        minimal_response: true,
+        no_attributes: true,
+      })
+      .then((result) => {
+        this._done = { id: states[0].entity_id, rows: result ?? {} };
+        this._render();
+      })
+      // Without the recorder there's no reminder
+      .catch(() => {});
+  }
+
+  _doneKey() {
+    return `homeconnect-cards:done:${this._config.device_id}`;
+  }
+
+  // Stays until the door is opened, another program starts or it's tapped away
+  _extraAlerts() {
+    const operation = this.st("sensor_operation_state");
+    if (!this._config.show_done_alert || !operation || !this._hass.callWS) return "";
+    const door = this.st("sensor_door_state") || this.st("binary_sensor_door_state");
+    const states = door ? [operation, door] : [operation];
+    this._loadDone(states);
+    if (this._done?.id !== operation.entity_id) return "";
+    // The recorder writes late: add the current states when the history doesn't have them yet
+    const [rows, doorRows = []] = states.map((stateObj) => {
+      const list = [...(this._done.rows[stateObj.entity_id] ?? [])];
+      const changed = Date.parse(stateObj.last_changed) / 1000;
+      if (!list.length || changed > rowTime(list[list.length - 1]) / 1000) list.push({ s: stateObj.state, lc: changed });
+      return list;
+    });
+    const finished = finishedSince(rows, doorRows);
+    if (finished === null || ["open", "ajar", "on"].includes(door?.state) || Date.now() - finished > DONE_LOOKBACK) return "";
+    this._doneAt = Math.round(finished / 1000);
+    let dismissed = null;
+    try {
+      dismissed = Number(localStorage.getItem(this._doneKey()));
+    } catch {
+      // Storage can be blocked: the reminder then comes back after a reload
+    }
+    if (this._doneDismissed === this._doneAt || dismissed === this._doneAt) return "";
+    const text = this._t("done_waiting", { t: this._clock(0, finished) });
+    return `<div class="alert success" role="button" tabindex="0" data-action="done-dismiss"><ha-icon icon="mdi:basket-check-outline"></ha-icon><span>${esc(text)}</span></div>`;
+  }
+
+  _onAction(action) {
+    if (action !== "done-dismiss") return;
+    this._doneDismissed = this._doneAt;
+    try {
+      localStorage.setItem(this._doneKey(), String(this._doneAt));
+    } catch {
+      // Kept for as long as the card is open
+    }
+    this._render();
+  }
+
   // Today's states from the recorder, read again after a change and every five minutes
   _loadToday(stateObj, from) {
     const id = stateObj.entity_id;
@@ -7307,7 +7461,7 @@ class CycleCard extends HomeConnectCard {
   // Running time and starts since midnight
   _todayBadge() {
     const stateObj = this.st("sensor_operation_state");
-    if (this._config.hide_today || !stateObj || !this._hass.callWS) return "";
+    if (!this._config.show_today || !stateObj || !this._hass.callWS) return "";
     const midnight = new Date();
     midnight.setHours(0, 0, 0, 0);
     const from = midnight.getTime();
@@ -7378,7 +7532,7 @@ class CycleCard extends HomeConnectCard {
 
   // The energy and water the program is expected to use, relative to the most a program uses
   _forecastBadges(d) {
-    if (d.collapsed || this._config.hide_forecast) return [];
+    if (d.collapsed || !this._config.show_forecast) return [];
     return [
       ["sensor_energy_forecast", "mdi:lightning-bolt", "forecast_energy", "var(--amber-color, #ffc107)"],
       ["sensor_water_forecast", "mdi:water", "forecast_water", "var(--blue-color, #2196f3)"],
@@ -7623,7 +7777,7 @@ class WasherCard extends CycleCard {
     }
     // While the program runs the temperature stepper is hidden
     const temperature = "select_laundry_option_temperature";
-    if (d.running && !this._config.hide_temperature && this.ok(temperature)) {
+    if (d.running && this._config.show_temperature && this.ok(temperature)) {
       badges.push(this._badge("mdi:thermometer", this._temperatureText(this.val(temperature)), { key: temperature, label: this._t("temperature") }));
     }
     // With a spin speed select the stepper shows it already
@@ -7714,7 +7868,7 @@ class DryerCard extends CycleCard {
   }
 
   _onAction(action) {
-    if (action !== "wrinkle-toggle") return;
+    if (action !== "wrinkle-toggle") return super._onAction(action);
     const wrinkle = this._wrinkle();
     if (!wrinkle) return;
     if (wrinkle.current !== "off") {
@@ -8826,8 +8980,8 @@ class CoffeeCard extends HomeConnectCard {
     const disabled = !this.ok("button_abort_program") && this.val("button_abort_program") !== "unknown";
     return `
       <div class="actions">
-        <button class="ctrl" data-action="press" data-key="button_abort_program" ${disabled ? "disabled" : ""}>
-          <ha-icon icon="mdi:stop"></ha-icon><span>${esc(this._t("stop"))}</span>
+        <button class="ctrl ${this._stopArmed ? "confirm" : ""}" data-action="press" data-key="button_abort_program" ${disabled ? "disabled" : ""}>
+          <ha-icon icon="mdi:stop"></ha-icon><span>${esc(this._t(this._stopArmed ? "stop_confirm" : "stop"))}</span>
         </button>
       </div>`;
   }
@@ -9052,9 +9206,11 @@ class HomeConnectCardEditor extends HTMLElement {
         ],
       },
       { name: "hide_settings", selector: { boolean: {} } },
-      ...(kind === "washer" ? [{ name: "hide_temperature", selector: { boolean: {} } }] : []),
-      ...(["washer", "dishwasher"].includes(kind) ? [{ name: "hide_forecast", selector: { boolean: {} } }] : []),
-      ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "hide_today", selector: { boolean: {} } }] : []),
+      ...(kind === "washer" ? [{ name: "show_temperature", selector: { boolean: {} } }] : []),
+      ...(["washer", "dishwasher"].includes(kind) ? [{ name: "show_forecast", selector: { boolean: {} } }] : []),
+      ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "show_today", selector: { boolean: {} } }] : []),
+      ...(["washer", "dryer", "dishwasher"].includes(kind) ? [{ name: "show_done_alert", selector: { boolean: {} } }] : []),
+      ...(["hob", "hood", "fridge"].includes(kind) ? [] : [{ name: "confirm_stop", selector: { boolean: {} } }]),
       // The hood keeps its controls anyway
       ...(kind === "hood" ? [] : [{ name: "show_when_off", selector: { boolean: {} } }]),
     ];
